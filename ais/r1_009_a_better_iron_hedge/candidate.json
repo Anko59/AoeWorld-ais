@@ -1,0 +1,17 @@
+{
+ "id": "r1_009_a_better_iron_hedge",
+ "name": "Harvest and hammer",
+ "idea": "A hunting, farm-safe Steward economy funds a mixed archer and ram army instead of trickling archers into a losing fight. The army keeps a home guard, commits only with a local advantage, retargets refused or vanished buildings, and sweeps systematically until the last enemy realm is gone.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r0_010_one_deadly_ball"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

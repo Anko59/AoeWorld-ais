@@ -1,0 +1,18 @@
+{
+ "id": "r2_034_bell_and_lance_and_iron_tide",
+ "name": "Bell Lance Iron Tide",
+ "idea": "A farm-backed Steward economy grows while an early feudal bow screen buys time for a fast Castle Age knight tide. Local location-grouped hosts keep pressure on one realm, while rams and map-wide seekers finish its last trainers and survivors.",
+ "family": "barracks rush",
+ "kind": "combine",
+ "parents": [
+  "r1_018_second_bell_rebuilt_and_bett",
+  "r1_010_a_better_iron_hedge"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

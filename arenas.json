@@ -1,0 +1,350 @@
+{
+ "duel": [
+  {
+   "name": "Anatolian plateau",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    672,
+    672,
+    160,
+    160
+   ]
+  },
+  {
+   "name": "Kizilirmak hills",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    1088,
+    672,
+    160,
+    160
+   ]
+  },
+  {
+   "name": "Cappadocian heights",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    1088,
+    1088,
+    160,
+    160
+   ]
+  },
+  {
+   "name": "Taurus foothills",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    1472,
+    1088,
+    160,
+    160
+   ]
+  },
+  {
+   "name": "Thracian hills",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    288,
+    672,
+    160,
+    160
+   ]
+  },
+  {
+   "name": "Bithynian valleys",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    1088,
+    1472,
+    160,
+    160
+   ]
+  },
+  {
+   "name": "Phrygian uplands",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    1472,
+    1472,
+    160,
+    160
+   ]
+  },
+  {
+   "name": "Alpine foothills",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    288,
+    288,
+    160,
+    160
+   ]
+  },
+  {
+   "name": "Upper Po plain",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    672,
+    288,
+    160,
+    160
+   ]
+  },
+  {
+   "name": "Apennine slopes",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    672,
+    672,
+    160,
+    160
+   ]
+  },
+  {
+   "name": "Lake country",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    1088,
+    672,
+    160,
+    160
+   ]
+  }
+ ],
+ "ffa4": [
+  {
+   "name": "Anatolian plateau",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    672,
+    672,
+    224,
+    224
+   ]
+  },
+  {
+   "name": "Western Anatolia",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    288,
+    672,
+    224,
+    224
+   ]
+  },
+  {
+   "name": "Kizilirmak hills",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    1088,
+    672,
+    224,
+    224
+   ]
+  },
+  {
+   "name": "Thracian hills",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    288,
+    672,
+    224,
+    224
+   ]
+  },
+  {
+   "name": "Bithynian valleys",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    1088,
+    1472,
+    224,
+    224
+   ]
+  },
+  {
+   "name": "Phrygian uplands",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    1472,
+    1472,
+    224,
+    224
+   ]
+  },
+  {
+   "name": "Taurus foothills",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    1472,
+    1088,
+    224,
+    224
+   ]
+  },
+  {
+   "name": "Apennine slopes",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    672,
+    672,
+    224,
+    224
+   ]
+  }
+ ],
+ "ffa8": [
+  {
+   "name": "Anatolian plateau",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    672,
+    672,
+    320,
+    320
+   ]
+  },
+  {
+   "name": "Konya basin",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    672,
+    1088,
+    320,
+    320
+   ]
+  },
+  {
+   "name": "Kizilirmak hills",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    1088,
+    672,
+    320,
+    320
+   ]
+  },
+  {
+   "name": "Eastern highlands",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    1472,
+    672,
+    320,
+    320
+   ]
+  },
+  {
+   "name": "Western Anatolia",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    288,
+    672,
+    320,
+    320
+   ]
+  },
+  {
+   "name": "Thracian hills",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    288,
+    672,
+    320,
+    320
+   ]
+  },
+  {
+   "name": "Bithynian valleys",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    1088,
+    1472,
+    320,
+    320
+   ]
+  }
+ ],
+ "ffa20": [
+  {
+   "name": "Anatolian plateau",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    672,
+    672,
+    480,
+    480
+   ]
+  },
+  {
+   "name": "Western Anatolia",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    288,
+    672,
+    480,
+    480
+   ]
+  },
+  {
+   "name": "Kizilirmak hills",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    1088,
+    672,
+    480,
+    480
+   ]
+  },
+  {
+   "name": "Eastern highlands",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    1472,
+    672,
+    480,
+    480
+   ]
+  },
+  {
+   "name": "Thracian hills",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    288,
+    672,
+    480,
+    480
+   ]
+  },
+  {
+   "name": "Bithynian valleys",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    1088,
+    1472,
+    480,
+    480
+   ]
+  },
+  {
+   "name": "Syrian edge",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    1472,
+    1472,
+    480,
+    480
+   ]
+  },
+  {
+   "name": "Taurus and plain",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    1472,
+    1088,
+    480,
+    480
+   ]
+  }
+ ]
+}

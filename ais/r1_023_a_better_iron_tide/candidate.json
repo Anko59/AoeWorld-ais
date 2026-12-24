@@ -1,0 +1,17 @@
+{
+ "id": "r1_023_a_better_iron_tide",
+ "name": "Iron Tide with trained Stewards",
+ "idea": "Iron Tide used to run one Town Center at a time, so its Villager count stalled at 20 to 26 while stock piled up unspent. Now the seated Steward trains Villagers himself up to an age goal, a second Town Center comes early in Feudal Age, and each Castle Age Town Center gets its own bought Steward. Stock that still piles up buys more schools and rams, and a spear screen is added when foes that counter Knights are in sight, because a Knight-only mass died to crossbows and halberds.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r1_010_a_better_iron_hedge"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "r2_025_harvest_guard_and_feudal_arc",
+ "name": "Orchard Raiders",
+ "idea": "Archers circle enemy towns to catch exposed workers while a guard covers our harvest. Reinforcements and rams join the raiders to destroy training buildings and hunt survivors, while the growing towns build castles over their fields.",
+ "family": "one deadly ball",
+ "kind": "combine",
+ "parents": [
+  "r1_017_a_better_iron_tide",
+  "r0_000_feudal_archers"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "by": ""
+ }
+}

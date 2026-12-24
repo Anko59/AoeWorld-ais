@@ -1,0 +1,17 @@
+{
+ "id": "r3_043_a_better_harvest_ledger",
+ "name": "Harvest Ledger, Iron Harvest",
+ "idea": "Harvest Ledger that keeps a larger home guard and never stops training while saving for the Castle Age, answers enemy cavalry with a real spear line instead of skirmishers, and founds new Town Centers on conquered ground with their own Stewards. It also grows past five towns by planting colonies where enemy Town Centers fell, so its economy and reinforcement distance keep improving after the first conquest.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r2_024_a_better_harvest_guard_bad_s"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "effort": "medium",
+  "by": ""
+ }
+}

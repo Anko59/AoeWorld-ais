@@ -1,0 +1,15 @@
+{
+ "id": "r0_011_castle_creep",
+ "name": "castle creep",
+ "idea": "It mines stone early, plants two Towers and then a chain of Castles along the land route toward the enemy, with a crew of builders that moves forward with them. Knights, rams and Trebuchets gather under the Castles' fire before going for the enemy's buildings, so attacks against it are costly and its own advance is hard to push back.",
+ "family": "castle creep",
+ "kind": "scratch",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

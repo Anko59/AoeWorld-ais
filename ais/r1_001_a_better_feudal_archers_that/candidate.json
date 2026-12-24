@@ -1,0 +1,17 @@
+{
+ "id": "r1_001_a_better_feudal_archers_that",
+ "name": "Fedual archers with a real farm economy",
+ "idea": "Keep the Steward managing the idle economy and farms while directing sheep, boar and deer by hand, so food never stalls. Fix the site refusal/claim logic and push a steady archer plus ram army into the enemy's production buildings until the realm is eliminated.",
+ "family": "feudal archers",
+ "kind": "improve",
+ "parents": [
+  "r0_000_feudal_archers"
+ ],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "effort": "medium",
+  "by": ""
+ }
+}

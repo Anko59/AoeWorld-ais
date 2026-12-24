@@ -1,0 +1,18 @@
+{
+ "id": "r1_011_castle_creep_and_fedual_arch",
+ "name": "Steward castle archers",
+ "idea": "Keep the Steward's reliable farm economy while hand-hunting the starting animals, then add massed Feudal archers to the castle-creep advance. Towers and Castles protect the marching archers and rams, which finish one enemy position after another instead of turtling until time expires.",
+ "family": "castle creep",
+ "kind": "combine",
+ "parents": [
+  "r0_011_castle_creep",
+  "r1_001_a_better_feudal_archers_that"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "r1_trial_of_luna_6",
+ "name": "Bad Start Bypass",
+ "idea": "Keeps the archer campaign, finds the civilization's actual starting scout, and checks whether Farms are available before assigning workers or building a Market plan. When a roster cannot farm, it avoids endless refused Farm orders and gets a food trading route started earlier, so the army can keep training after huntables run out.",
+ "family": "feudal archers",
+ "kind": "improve",
+ "parents": [
+  "r0_000_feudal_archers"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "by": ""
+ }
+}

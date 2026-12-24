@@ -1,0 +1,15 @@
+{
+ "id": "r1_020_steward_realm",
+ "name": "Steward Realm",
+ "idea": "Up to five Town Centers, each on its own land with a Steward, whose resource shares are set from a shopping list of what the realm will buy next. Feudal Archers starve the nearest town meanwhile, and whatever the bows cannot spend goes into Knights for one big host that finishes realms.",
+ "family": "steward realm",
+ "kind": "scratch",
+ "parents": [],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

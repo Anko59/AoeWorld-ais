@@ -1,0 +1,18 @@
+{
+ "id": "r1_005_knight_wave_and_cut_the_life",
+ "name": "Break the gates",
+ "idea": "Build a farm reserve while racing to Castle Age, then send rams and packs of knights against a single town. The rams keep hitting its Town Centers and training buildings while the knights cut down defenders and workers, then both groups finish the same realm.",
+ "family": "knight wave",
+ "kind": "combine",
+ "parents": [
+  "r0_002_knight_wave",
+  "r1_trial_of_sol_6_2"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "by": ""
+ }
+}

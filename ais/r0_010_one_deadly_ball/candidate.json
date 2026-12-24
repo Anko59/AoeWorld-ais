@@ -1,0 +1,15 @@
+{
+ "id": "r0_010_one_deadly_ball",
+ "name": "Iron Hedge",
+ "idea": "Crossbows gather around rams and march at their pace. The bows divide their volleys among nearby defenders while the rams break the Town Center, then the whole army hunts down the same realm's remaining troops and training buildings.",
+ "family": "one deadly ball",
+ "kind": "scratch",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "by": ""
+ }
+}

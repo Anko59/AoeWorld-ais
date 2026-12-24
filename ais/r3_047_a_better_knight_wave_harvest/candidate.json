@@ -1,0 +1,17 @@
+{
+ "id": "r3_047_a_better_knight_wave_harvest",
+ "name": "Knight and Bow Harvest",
+ "idea": "Build a larger ranged force alongside the knight army to defend the economy and fight infantry. Expand fishing on weak food starts while retaining the existing siege and expansion plan.",
+ "family": "knight wave",
+ "kind": "improve",
+ "parents": [
+  "r2_039_guarded_knight_wave_and_harv"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "by": ""
+ }
+}

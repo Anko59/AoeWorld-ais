@@ -1,0 +1,15 @@
+{
+ "id": "r0_000_feudal_archers",
+ "name": "Feudal archers that starve the town",
+ "idea": "Goes to the Feudal Age with 18 Villagers and puts everything into Archers from several Archery Ranges behind a thin line of infantry. The army hunts Villagers and soldiers outside the reach of the enemy Town Center, retreats from fights it would lose, and takes the Town Center only once it is 24 strong. After that small squads sweep the map for the last buildings, so realms are finished instead of merely beaten.",
+ "family": "feudal archers",
+ "kind": "scratch",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

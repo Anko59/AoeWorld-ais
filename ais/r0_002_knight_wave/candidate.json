@@ -1,0 +1,15 @@
+{
+ "id": "r0_002_knight_wave",
+ "name": "knight wave",
+ "idea": "Skips all early fighting and takes the shortest road to the Castle Age with villagers hiding in the Town Center if raided. Then it booms on three Town Centers and many Stables and throws growing waves of knights at whichever enemy base looks weakest, down to the last building.",
+ "family": "knight wave",
+ "kind": "scratch",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

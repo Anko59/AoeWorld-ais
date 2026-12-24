@@ -1,0 +1,18 @@
+{
+ "id": "r2_039_guarded_knight_wave_and_harv",
+ "name": "Knight Wave Harvest",
+ "idea": "A Guarded Knight Wave fed by Harvest Guard's economy: fields round every drop-off, up to 230 Villagers, five Town Centers with training Stewards, and camp crews that move before wood or gold runs out. The big town then throws ever larger Knight or bow waves with rams at one realm until it can train nobody, while a home guard covers the fields.",
+ "family": "knight wave",
+ "kind": "combine",
+ "parents": [
+  "r1_019_a_better_better_knight_wave",
+  "r1_017_a_better_iron_tide"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

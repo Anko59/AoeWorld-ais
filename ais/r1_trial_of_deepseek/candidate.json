@@ -1,0 +1,17 @@
+{
+ "id": "r1_trial_of_deepseek",
+ "name": "Farms before Feudal",
+ "idea": "An economic opening with a Mill, farms, lumber and mining camps, and a balanced villager split funds an early Feudal age and Man-at-Arms. Barracks keep producing a rolling army that defends the town, clears remembered enemy buildings, and sweeps map corners for the last hidden one.",
+ "family": "trial of DeepSeek",
+ "kind": "improve",
+ "parents": [
+  "reference"
+ ],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "effort": "medium",
+  "by": ""
+ }
+}

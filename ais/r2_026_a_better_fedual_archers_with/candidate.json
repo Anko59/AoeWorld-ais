@@ -1,0 +1,17 @@
+{
+ "id": "r2_026_a_better_fedual_archers_with",
+ "name": "Hearth and Hedge",
+ "idea": "The town reads its start at once (sparse wood or gold, steep or closed ground, a close neighbour) and puts fields and safe wood income before extra military buildings, with a Market that trades surplus for food or wood. The Steward is steered by resource deliveries, wolves and boars are struck together, lost walkers are rescued, and the Feudal archer army waits out a strong neighbour before starving one realm at a time.",
+ "family": "feudal archers",
+ "kind": "improve",
+ "parents": [
+  "r1_001_a_better_feudal_archers_that"
+ ],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "effort": "medium",
+  "by": ""
+ }
+}

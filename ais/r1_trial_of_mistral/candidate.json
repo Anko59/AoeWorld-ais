@@ -1,0 +1,17 @@
+{
+ "id": "r1_trial_of_mistral",
+ "name": "Persistent finishing army",
+ "idea": "Keeps today's AI economy and battle decisions, then adds a persistent army-wide attack-move toward remembered enemy buildings. This targets scattered soldiers and forgotten last buildings so a won fight becomes an eliminated realm.",
+ "family": "trial of Mistral",
+ "kind": "improve",
+ "parents": [
+  "reference"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "r1_trial_of_sol_6_2",
+ "name": "Cut the Lifeline",
+ "idea": "It keeps the first Town Center recruiting and replaces farms when food falls short of military upkeep and villager training. Its field army focuses on enemy Town Centers and training buildings to cut off replacements.",
+ "family": "trial of Sol 6.2",
+ "kind": "improve",
+ "parents": [
+  "reference"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "by": ""
+ }
+}

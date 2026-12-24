@@ -1,0 +1,17 @@
+{
+ "id": "r2_030_a_better_steward_realm",
+ "name": "Steward Realm, Castle first",
+ "idea": "The parent's losses stall in Feudal Age: the Blacksmith and Market that the Castle Age needs are starved of wood by fields, camps and archers, while food piles up unspent. This version sets aside the wood for those two buildings before anything else, has the Stewards gather wood until they stand, and lets Feudal Villagers grow to 80 when food is plentiful. It should reach the Castle Age on time and keep the economy growing.",
+ "family": "steward realm",
+ "kind": "improve",
+ "parents": [
+  "r1_020_steward_realm"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

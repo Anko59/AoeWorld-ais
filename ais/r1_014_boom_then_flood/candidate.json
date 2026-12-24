@@ -1,0 +1,15 @@
+{
+ "id": "r1_014_boom_then_flood",
+ "name": "Counter Flood",
+ "idea": "Stewards and several Town Centers grow a huge farm-backed economy while every barracks, range and stable continuously trains the best counter to recently seen enemies. One growing army finishes a victim's production and then sweeps for its last building instead of stopping at the first victory.",
+ "family": "boom then flood",
+ "kind": "scratch",
+ "parents": [],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

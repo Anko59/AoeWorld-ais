@@ -1,0 +1,18 @@
+{
+ "id": "r1_018_second_bell_rebuilt_and_bett",
+ "name": "Bell and Lance",
+ "idea": "Bows guard a farm-first town that grows to 150 Villagers on several Town Centers, and only then does the surplus food become masses of Knights with rams, while a Market turns whatever lies idle into what is missing. A first host hunts one realm to its last training building, a second one marches at another realm once both are strong, and an army whose home is overrun really walks back. It should win because it out-grows both parents before it fights and then finishes realms instead of raiding them.",
+ "family": "barracks rush",
+ "kind": "combine",
+ "parents": [
+  "r1_003_a_better_second_bell",
+  "r1_004_a_better_knight_wave"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

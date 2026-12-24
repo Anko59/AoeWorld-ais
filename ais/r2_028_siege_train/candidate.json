@@ -1,0 +1,15 @@
+{
+ "id": "r2_028_siege_train",
+ "name": "Siege Train",
+ "idea": "A short road to the Castle Age and Siege Workshops, then a train of rams with an infantry and bow escort. It takes enemy bases apart building by building, nearest first, with the escort standing off from forts and tearing down the soft buildings itself.",
+ "family": "siege train",
+ "kind": "scratch",
+ "parents": [],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

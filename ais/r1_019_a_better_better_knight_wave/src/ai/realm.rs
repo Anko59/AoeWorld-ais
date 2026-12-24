@@ -1,0 +1,1322 @@
+//! The realm: the Steward's weights, the straight road to the Castle Age, Town Centers, Stables,
+//! research and Knights. Steward and hunting code grew out of `r1_000_feudal_archers`.
+use super::{Ai, Ask, HuntParty, Turn, around, near};
+use aoe_sdk::{
+    Age, AnimalKind, Building, BuildingKind, Economy, EntityId, Order, ResourceKind, Tech,
+    TileCoord, TradeResource, Unit, UnitKind, UnitTask, distance_squared, rules,
+};
+use std::collections::{BTreeMap, BTreeSet};
+
+const FEUDAL_AT: usize = 19;
+const CASTLE_AT: usize = 24;
+
+const ECONOMY: [Tech; 9] = [
+    Tech::DoubleBitAxe, Tech::HorseCollar, Tech::GoldMining, Tech::BowSaw,
+    Tech::HeavyPlow, Tech::Wheelbarrow, Tech::GoldShaftMining, Tech::HandCart, Tech::TwoManSaw,
+];
+const RIDERS: [Tech; 10] = [
+    Tech::Bloodlines, Tech::ScaleBardingArmor, Tech::ChainBardingArmor, Tech::Forging,
+    Tech::Husbandry, Tech::Cavalier, Tech::PlateBardingArmor, Tech::IronCasting,
+    Tech::Paladin, Tech::BlastFurnace,
+];
+const BOWS: [Tech; 9] = [
+    Tech::Fletching, Tech::Crossbowman, Tech::BodkinArrow, Tech::PaddedArcherArmor,
+    Tech::Arbalester, Tech::Bracer, Tech::Ballistics, Tech::LeatherArcherArmor, Tech::Chemistry,
+];
+
+impl Ai {
+    pub fn run_realm(&mut self, turn: &mut Turn<'_>, eco: &Economy) {
+        let world = turn.world;
+        let Some(home) = self.home else { return };
+        let buildings = world.my_buildings(None);
+        let villagers = world.my_units(Some(UnitKind::Villager));
+        let hidden: usize = buildings
+            .iter()
+            .flat_map(|b| b.garrison())
+            .filter(|g| g.kind == UnitKind::Villager)
+            .count();
+        let count = villagers.len() + hidden;
+        let soldiers = world.my_units(None).iter().filter(|u| u.is_military()).count();
+        let studying = |tech: Tech| {
+            buildings
+                .iter()
+                .any(|b| b.state.queued_technologies().any(|t| t == tech))
+        };
+        let dark = eco.age() == Age::Dark;
+        let castle = matches!(eco.age(), Age::Castle | Age::Imperial);
+        let advancing = studying(Tech::FeudalAge) || studying(Tech::CastleAge);
+        let total = |kind: BuildingKind| buildings.iter().filter(|b| b.kind() == kind).count();
+        let done = |kind: BuildingKind| {
+            buildings
+                .iter()
+                .filter(|b| b.kind() == kind && b.complete())
+                .count()
+        };
+        // A realm without Knights masses Archers from Ranges instead.
+        let riders = *self.riders.get_or_insert_with(|| {
+            world.civilisation().is_none_or(|c| {
+                c.training_options(BuildingKind::Stable, Age::Castle, &[])
+                    .contains(&UnitKind::Knight)
+            })
+        });
+        let school = if riders { BuildingKind::Stable } else { BuildingKind::ArcheryRange };
+        let mut busy: BTreeSet<EntityId> = BTreeSet::new();
+
+        self.shelter(turn, home, &buildings);
+        self.wildlife_guard(turn, &villagers, &mut busy);
+        self.stage_hunt(turn, eco, home, &villagers, &mut busy);
+        let threats = world.visible_enemies();
+        let alarm = threats.iter().filter(|e| e.is_military() && near(e.tile(), home, 38)).count();
+        let enemy_side = threats.iter().filter(|e| e.is_military() && near(e.tile(), home, 38))
+            .min_by_key(|e| (distance_squared(home, e.tile()), e.id())).map(Unit::tile);
+        self.evacuate(turn, home, &villagers, &buildings, &threats, &mut busy);
+        let farmless = world.civilisation().is_some_and(|c| !c.building_available(BuildingKind::Farm));
+        let established = done(BuildingKind::Market) > 0 && done(BuildingKind::Blacksmith) > 0;
+        let bow_screen = done(BuildingKind::ArcheryRange) > 0 && soldiers >= 5;
+        let secure = castle || bow_screen
+            || (established && count >= 29 && (alarm < 3 || turn.bank.food >= 950));
+
+
+        // --- The next age, then Villagers without a pause.
+        let table = world.civilisation().map_or_else(
+            || self.table.get_or_insert_with(rules::technologies).as_slice(),
+            |c| c.technologies(),
+        );
+        let ready = |tech: Tech| {
+            table.iter().find(|row| row.tech == tech).is_some_and(|row| {
+                row.building_kinds.iter().filter(|k| done(**k) > 0).count() >= row.building_count
+            })
+        };
+        let feudal_ready = ready(Tech::FeudalAge);
+        let has_loom = table.iter().any(|r| r.tech == Tech::Loom);
+        let next_age = match eco.age() {
+            Age::Dark if count >= FEUDAL_AT || (count >= 8 && turn.bank.food >= 630) => Some(Tech::FeudalAge),
+            Age::Feudal if secure && (count >= CASTLE_AT || (count >= 14 && turn.bank.food >= 800)) => Some(Tech::CastleAge),
+            Age::Castle if count >= 65 && soldiers >= 28 => Some(Tech::ImperialAge),
+            _ => None,
+        }
+        .filter(|tech| {
+            ready(*tech) && !studying(*tech) && !self.bad_techs.contains_key(&(*tech as u8))
+        });
+        let saving = next_age.is_some();
+        self.steward(turn, eco, &buildings, advancing, saving, count);
+        if !dark {
+            self.trade(turn, eco, &buildings, saving);
+        }
+
+        let queued: usize = buildings
+            .iter()
+            .map(|b| b.state.queued_units().filter(|k| *k == UnitKind::Villager).count())
+            .sum();
+        let cap = match eco.age() {
+            Age::Dark => FEUDAL_AT + 5,
+            Age::Feudal => 38,
+            _ => if soldiers >= 26 || !riders { 155 } else { 72 },
+        };
+        let mut wanted = cap.saturating_sub(count + queued);
+        let mut aged = false;
+        let mut room = eco.free_population() as usize;
+        for town in buildings
+            .iter()
+            .filter(|b| b.kind() == BuildingKind::TownCenter && b.complete())
+        {
+            let queue = town.state.production_queue.len();
+            if dark && count >= 6 && count < FEUDAL_AT && queue == 0
+                && !eco.has_researched(Tech::Loom)
+                && !self.bad_techs.contains_key(&(Tech::Loom as u8))
+                && has_loom
+                && turn.pay(turn.tech_cost(Tech::Loom))
+            {
+                self.send(turn, Order::Research { building: town.id(), tech: Tech::Loom }, Ask::Study(Tech::Loom));
+                continue;
+            }
+            if let Some(tech) = next_age
+                && !aged
+            {
+                aged = true;
+                let cost = turn.tech_cost(tech);
+                if queue == 0 && turn.pay(cost) {
+                    let order = Order::Research {
+                        building: town.id(),
+                        tech,
+                    };
+                    eprintln!("{}s {tech:?} with {count} Villagers", world.seconds());
+                    self.send(turn, order, Ask::Study(tech));
+                    continue;
+                }
+                // While the price is far off, another Villager pays for itself.
+                let far = turn.bank.food * 2 < cost.food && count < CASTLE_AT + 6;
+                if !far {
+                    turn.save(cost);
+                    continue;
+                }
+            }
+            let fund_defence = castle && riders && alarm >= 3 && soldiers < alarm + 8
+                && done(BuildingKind::Stable) > 0 && turn.bank.gold >= 80;
+            if queue < 1 + usize::from(turn.bank.food > 150 && !saving)
+                && (!fund_defence || turn.bank.food >= 125)
+                && wanted > 0 && room > 0
+                && turn.pay(turn.unit_cost(UnitKind::Villager))
+            {
+                wanted -= 1;
+                room -= 1;
+                let order = Order::Train {
+                    building: town.id(),
+                    kind: UnitKind::Villager,
+                };
+                self.send(turn, order, Ask::Other("villager"));
+            }
+        }
+
+        // --- Buildings the Steward does not plan, the most wanted first.
+        self.finish_foundations(turn, &villagers, &buildings, &mut busy);
+        if total(BuildingKind::TownCenter) == 0 && castle {
+            self.build(turn, BuildingKind::TownCenter, home, 24, 8, &villagers, &mut busy);
+        }
+        let open_house = buildings
+            .iter()
+            .filter(|b| b.kind() == BuildingKind::House && !b.complete())
+            .count();
+        let makers = done(school) + done(BuildingKind::TownCenter);
+        let margin = 2 + 2 * makers as u32;
+        let most = if castle { 4 } else { 2 };
+        if eco.free_population() + 5 * (open_house as u32) < margin && open_house < most {
+            self.build(turn, BuildingKind::House, home, 18, 1, &villagers, &mut busy);
+        }
+        let weak_wood = eco.state.recent_deliveries[1] < 70 && eco.stockpile().wood < 175;
+        if total(BuildingKind::LumberCamp) == 0
+            || (weak_wood && count >= 14 && self.due("wood recovery", turn.now, 40 * turn.hz))
+        {
+            if let Some(at) = self.wood_line(turn, home, &buildings) {
+                let hands = if count < 6 { 1 } else { 2 };
+                self.build(turn, BuildingKind::LumberCamp, at, 6, hands, &villagers, &mut busy);
+            }
+        }
+        if count >= 8 && total(BuildingKind::Mill) == 0 {
+            let at = world
+                .resources_in(Some(ResourceKind::Food), around(home, 16))
+                .into_iter()
+                .filter(|n| !world.known_water(n.tile))
+                .min_by_key(|n| (distance_squared(n.tile, home), n.id))
+                .map_or(home, |n| n.tile);
+            self.build(turn, BuildingKind::Mill, at, 8, 1, &villagers, &mut busy);
+        }
+        let farms = total(BuildingKind::Farm);
+        let low_food_flow = eco.state.recent_deliveries[0] < (count as u64 * 8).max(85);
+        let food_crisis = eco.stockpile().food < 155 && low_food_flow;
+        let seed_goal = if dark || !established { count / 4 } else { count * 2 / 5 };
+        let need_seed = !farmless && count >= 9 && farms < seed_goal.min(24)
+            && done(BuildingKind::Mill) > 0 && farms < done(BuildingKind::Farm) + 2;
+        if need_seed && food_crisis && self.due("seed", turn.now, 10 * turn.hz) {
+            self.seed(turn, home, &villagers, &buildings, &mut busy);
+        }
+        let stranded = dark && count >= 14 && !feudal_ready;
+        let market_first = !dark && (farmless || (weak_wood && eco.stockpile().gold >= 250));
+        if market_first && done(BuildingKind::Mill) > 0 && total(BuildingKind::Market) == 0 {
+            self.build(turn, BuildingKind::Market, home, 24, 3, &villagers, &mut busy);
+        }
+        if advancing || !dark || stranded {
+            if total(BuildingKind::Barracks) == 0 {
+                self.build(turn, BuildingKind::Barracks, home, 22, 3, &villagers, &mut busy);
+            }
+            if total(BuildingKind::MiningCamp) == 0
+                && let Some(gold) = world.nearest_resource(ResourceKind::Gold, home)
+                && near(gold.tile, home, 45)
+            {
+                self.build(turn, BuildingKind::MiningCamp, gold.tile, 5, 2, &villagers, &mut busy);
+            }
+        }
+        if !dark {
+            if let Some(raid) = enemy_side && alarm >= 4
+                && total(BuildingKind::WatchTower) == 0 && total(BuildingKind::GuardTower) == 0
+                && turn.has(turn.building_cost(BuildingKind::WatchTower))
+            {
+                let post = super::toward(home, raid, 8);
+                self.build(turn, BuildingKind::WatchTower, post, 5, 4, &villagers, &mut busy);
+            }
+            if done(BuildingKind::Barracks) > 0 && (total(BuildingKind::ArcheryRange) == 0
+                || (!castle && alarm >= 4 && total(BuildingKind::ArcheryRange) == 1
+                    && done(BuildingKind::Market) > 0))
+            {
+                self.build(turn, BuildingKind::ArcheryRange, home, 22, 3, &villagers, &mut busy);
+            }
+            if !market_first && done(BuildingKind::Mill) > 0 && total(BuildingKind::Market) == 0 {
+                self.build(turn, BuildingKind::Market, home, 24, 3, &villagers, &mut busy);
+            }
+            if total(BuildingKind::Blacksmith) == 0 {
+                self.build(turn, BuildingKind::Blacksmith, home, 24, 3, &villagers, &mut busy);
+            }
+            if castle || studying(Tech::CastleAge) {
+                if total(school) < 2 && total(school) == done(school) {
+                    self.build(turn, school, home, 25, 3, &villagers, &mut busy);
+                }
+            }
+        }
+        if need_seed && !food_crisis && low_food_flow && turn.bank.food < 620
+            && turn.bank.wood >= 110 && self.due("seed", turn.now, 12 * turn.hz)
+        {
+            self.seed(turn, home, &villagers, &buildings, &mut busy);
+        }
+        if castle {
+            if count >= 40 && turn.bank.wood >= 220 && eco.stockpile().gold < 280
+                && eco.state.recent_deliveries[2] < count as u64 * 3
+                && total(BuildingKind::MiningCamp) == done(BuildingKind::MiningCamp)
+                && self.due("new gold", turn.now, 32 * turn.hz)
+            {
+                let vein = turn.world.resources_in(Some(ResourceKind::Gold), around(home, 45))
+                    .into_iter().filter(|n| !buildings.iter().any(|b| matches!(b.kind(),
+                        BuildingKind::TownCenter | BuildingKind::MiningCamp) && near(b.center(), n.tile, 7)))
+                    .filter(|n| !self.known.values().any(|k| k.kind == BuildingKind::TownCenter && near(k.center(), n.tile, 20)))
+                    .min_by_key(|n| (distance_squared(n.tile, home), n.id));
+                if let Some(vein) = vein {
+                    self.build(turn, BuildingKind::MiningCamp, vein.tile, 6, 3, &villagers, &mut busy);
+                }
+            }
+            let towns = total(BuildingKind::TownCenter);
+            let schools = total(school);
+            if towns < 3 && towns == done(BuildingKind::TownCenter) && count >= 26
+                && (towns < 2 || soldiers >= 12 || !riders)
+                && turn.bank.stone >= turn.building_cost(BuildingKind::TownCenter).stone
+            {
+                let at = self.new_town(turn, home, towns, enemy_side);
+                self.build(turn, BuildingKind::TownCenter, at, 12, 5, &villagers, &mut busy);
+            }
+            if total(BuildingKind::SiegeWorkshop) == 0 && soldiers >= 10 {
+                self.build(turn, BuildingKind::SiegeWorkshop, home, 25, 3, &villagers, &mut busy);
+            }
+            let want = (count / 11).clamp(2, 12);
+            if schools < want && schools == done(school) && schools >= 2
+                && (schools <= soldiers / 5 + 2 || turn.bank.food >= 500)
+                && turn.bank.wood >= 240
+            {
+                self.build(turn, school, home, 30, 3, &villagers, &mut busy);
+            }
+            if riders && soldiers >= 18 && total(BuildingKind::ArcheryRange) < 2 {
+                self.build(turn, BuildingKind::ArcheryRange, home, 24, 3, &villagers, &mut busy);
+            }
+            if towns >= 2 && count >= 65 && total(BuildingKind::Castle) == 0
+                && turn.has(turn.building_cost(BuildingKind::Castle))
+            {
+                let approach = enemy_side.or_else(|| self.known.values()
+                    .filter(|k| k.kind == BuildingKind::TownCenter)
+                    .map(|k| k.center()).min_by_key(|t| distance_squared(*t, home)));
+                let at = approach.map_or(home, |t| super::toward(home, t, 14));
+                self.build(turn, BuildingKind::Castle, at, 12, 6, &villagers, &mut busy);
+            }
+            if total(BuildingKind::University) == 0 && count >= 55 && soldiers >= 20 {
+                self.build(turn, BuildingKind::University, home, 26, 3, &villagers, &mut busy);
+            }
+        }
+
+        if !dark {
+            self.study(turn, eco, &buildings, count, soldiers, riders, saving);
+        }
+        self.train(turn, eco, &buildings, soldiers, count, school);
+        if count >= 12 && self.due("critical supplies", turn.now, 17 * turn.hz) {
+            let resource = if weak_wood && done(BuildingKind::LumberCamp) > 0 {
+                Some(ResourceKind::Wood)
+            } else if (advancing || !dark) && eco.stockpile().gold < 225
+                && eco.state.recent_deliveries[2] < 55 && done(BuildingKind::MiningCamp) > 0
+            {
+                Some(ResourceKind::Gold)
+            } else {
+                None
+            };
+            if let Some(resource) = resource {
+                self.recover_supply(turn, resource, &villagers, &buildings, &mut busy);
+            }
+        }
+        self.hands(turn, home, &villagers, &buildings, dark, &mut busy);
+    }
+
+    /// Where another Town Center goes: beside gold a little away from the towns there are.
+    fn new_town(&self, turn: &Turn<'_>, home: TileCoord, towns: usize, threat: Option<TileCoord>) -> TileCoord {
+        let world = turn.world;
+        let mine = world.my_buildings(Some(BuildingKind::TownCenter));
+        world
+            .resources_in(Some(ResourceKind::Gold), around(home, 45))
+            .into_iter()
+            .filter(|n| {
+                !near(n.tile, home, 19)
+                    && !mine.iter().any(|t| near(t.center(), n.tile, 18))
+                    && !self.known.values().any(|k| near(k.center(), n.tile, 25))
+                    && threat.is_none_or(|t| !near(n.tile, t, 25))
+            })
+            .min_by_key(|n| (distance_squared(n.tile, home), n.id))
+            .map_or(
+                threat.map_or(TileCoord::new(home.x + if towns == 1 { 16 } else { -16 }, home.y),
+                    |t| super::toward(home, t, -17)),
+                |n| n.tile,
+            )
+    }
+
+    /// Restart a dead supply line beside a working drop-off. Ordinary workers
+    /// return to the Steward as their short jobs finish.
+    fn recover_supply(
+        &mut self,
+        turn: &mut Turn<'_>,
+        resource: ResourceKind,
+        villagers: &[Unit],
+        buildings: &[Building],
+        busy: &mut BTreeSet<EntityId>,
+    ) {
+        let camp = if resource == ResourceKind::Wood { BuildingKind::LumberCamp } else { BuildingKind::MiningCamp };
+        let world = turn.world;
+        let Some(home) = self.home else { return };
+        let preferred = if resource == ResourceKind::Wood { ResourceKind::Gold } else { ResourceKind::Wood };
+        let mut camps: Vec<_> = buildings.iter()
+            .filter(|b| b.kind() == camp && b.complete()).map(Building::center).collect();
+        camps.sort_by_key(|t| distance_squared(*t, home));
+        let mut filled = 0;
+        let mut probes = 0;
+        for at in camps.into_iter().take(6) {
+            let mut nodes = world.resources_in(Some(resource), around(at, 9));
+            nodes.sort_by_key(|n| (distance_squared(n.tile, at), n.id));
+            for node in nodes.iter().filter(|n| n.remaining > 10).take(16) {
+                if self.bad_nodes.contains_key(&node.id) || villagers.iter()
+                    .filter(|v| v.state.gathering == Some(resource) && near(v.tile(), node.tile, 1))
+                    .count() >= 2
+                {
+                    continue;
+                }
+                if probes == 18 {
+                    return;
+                }
+                probes += 1;
+                let mut hands: Vec<_> = villagers.iter().filter(|v| available(v, busy)
+                    && near(v.tile(), at, 22)
+                    && (v.idle() || v.state.gathering == Some(preferred))
+                    && v.state.carried.is_none_or(|load| load.amount <= 4))
+                    .collect();
+                hands.sort_by_key(|v| (!v.idle(), distance_squared(v.tile(), node.tile), v.id()));
+                let worker = hands.into_iter().take(5).find(|u| {
+                    [(0, 1), (0, -1), (1, 0), (-1, 0)].into_iter().any(|(x, y)| {
+                        let edge = TileCoord::new(node.tile.x + x, node.tile.y + y);
+                        world.passable(edge) == Some(true) && world.land_reachable(u.tile(), edge)
+                    })
+                });
+                if let Some(worker) = worker {
+                    busy.insert(worker.id());
+                    self.bad_nodes.insert(node.id, turn.now + 35 * turn.hz);
+                    self.send(turn, Order::Gather { unit: worker.id(), resource: node.id }, Ask::Node(node.id));
+                    filled += 1;
+                    if filled == 3 { return; }
+                }
+            }
+        }
+    }
+
+    fn seed(
+        &mut self,
+        turn: &mut Turn<'_>,
+        home: TileCoord,
+        villagers: &[Unit],
+        buildings: &[Building],
+        busy: &mut BTreeSet<EntityId>,
+    ) {
+        let field = buildings.iter().filter(|b| b.complete()
+            && matches!(b.kind(), BuildingKind::TownCenter | BuildingKind::Mill))
+            .map(Building::center)
+            .filter(|t| !self.known.values().any(|k| k.kind == BuildingKind::TownCenter && near(k.center(), *t, 18)))
+            .min_by_key(|t| {
+                let crowded = buildings.iter().filter(|b| b.kind() == BuildingKind::Farm && near(*t, b.center(), 8)).count();
+                (crowded, distance_squared(*t, home), *t)
+            });
+        if let Some(at) = field {
+            self.build(turn, BuildingKind::Farm, at, 7, 1, villagers, busy);
+        }
+    }
+
+    fn wood_line(&self, turn: &Turn<'_>, home: TileCoord, buildings: &[Building]) -> Option<TileCoord> {
+        let world = turn.world;
+        world.resources_in(Some(ResourceKind::Wood), around(home, 35))
+            .into_iter()
+            .filter(|n| !buildings.iter().any(|b| b.kind() == BuildingKind::LumberCamp && near(b.center(), n.tile, 7)))
+            .filter(|n| !self.known.values().any(|k| k.kind == BuildingKind::TownCenter && near(k.center(), n.tile, 18)))
+            .min_by_key(|n| (distance_squared(n.tile, home), n.id))
+            .map(|n| n.tile)
+    }
+
+    /// The Steward spreads Villagers over the resources by these weights.
+    fn steward(
+        &mut self,
+        turn: &mut Turn<'_>,
+        eco: &Economy,
+        buildings: &[Building],
+        advancing: bool,
+        saving: bool,
+        count: usize,
+    ) {
+        let s = eco.stockpile();
+        let farmless = turn.world.civilisation().is_some_and(|c| !c.building_available(BuildingKind::Farm));
+        let flow = eco.state.recent_deliveries;
+        let castle = eco.age() >= Age::Castle;
+        let market = buildings.iter().any(|b| b.kind() == BuildingKind::Market && b.complete());
+        let wood_floor = if castle { (count as u64 * 4).max(130) } else { 110 };
+        let wood_short = s.wood < 175 && flow[1] < wood_floor && (eco.age() >= Age::Feudal || count >= 12);
+        let dry_gold = s.gold < 250 && flow[2] < (count as u64 * 3).clamp(70, 260);
+        let dry_food = s.food < 235 && flow[0] < (count as u64 * 8).max(140);
+        let weights: [u8; 4] = match eco.age() {
+            Age::Dark if advancing => [38, 48, 14, 0],
+            Age::Dark if saving => [74, 26, 0, 0],
+            Age::Dark if turn.world.seconds() >= 180 && s.food < 100
+                && eco.state.recent_deliveries[0] < 30 => [28, 72, 0, 0],
+            Age::Dark => [60, 40, 0, 0],
+            _ if farmless => [10, 41, 47, 2],
+            Age::Feudal if !market && wood_short => [30, 55, 15, 0],
+            _ if dry_food && s.gold > 300 => [63, 26, 11, 0],
+            _ if dry_gold && !wood_short => [43, 26, 31, 0],
+            _ if wood_short => [39, 43, 18, 0],
+            Age::Feudal if saving => [57, 27, 16, 0],
+            Age::Feudal => [49, 35, 16, 0],
+            _ if s.food < 380 && s.gold > 850 => [63, 30, 7, 0],
+            _ if s.food > 1300 && s.gold < 450 => [30, 29, 39, 2],
+            _ if s.wood > 1000 => [54, 10, 34, 2],
+            _ => [47, 29, 22, 2],
+        };
+        let towns: Vec<_> = buildings.iter()
+            .filter(|b| b.kind() == BuildingKind::TownCenter && b.complete()).collect();
+        if self.due("steward", turn.now, 4 * turn.hz) {
+            for seat in towns.iter().flat_map(|t| t.garrison()) {
+                if let Some(report) = seat.steward
+                    && (report.weights != weights || report.training || report.cap != 100)
+                {
+                    self.send(turn, Order::StewardSettings {
+                        unit: seat.id, weights, cap: 100, training: false,
+                    }, Ask::Other("steward"));
+                }
+            }
+        }
+        let empty: Vec<_> = towns.into_iter()
+            .filter(|t| !t.garrison().iter().any(|g| g.kind == UnitKind::Steward)).collect();
+        if empty.is_empty() || !self.due("seat", turn.now, 6 * turn.hz) {
+            return;
+        }
+        let roaming = turn.world.my_units(Some(UnitKind::Steward));
+        if let Some(steward) = roaming.iter().find(|u| u.idle()) {
+            if let Some(town) = empty.iter().min_by_key(|t| distance_squared(t.center(), steward.tile())) {
+                self.send(turn, Order::Garrison { unit: steward.id(), building: town.id() }, Ask::Other("seat"));
+            }
+        } else if eco.age() >= Age::Castle && count >= 45 && !saving && roaming.is_empty()
+            && let Some(town) = empty.iter().find(|t| t.state.production_queue.is_empty())
+        {
+            let cost = turn.unit_cost(UnitKind::Steward);
+            if turn.has(aoe_sdk::Stockpile { food: cost.food + 400, gold: cost.gold + 350, ..cost })
+                && turn.pay(cost)
+            {
+                self.send(turn, Order::Train { building: town.id(), kind: UnitKind::Steward }, Ask::Other("new steward"));
+            }
+        }
+    }
+
+    /// When a raid is killing workers, send the exposed workers to a quiet
+    /// drop-off so the next wave still has an economy to return to.
+    fn evacuate(
+        &mut self,
+        turn: &mut Turn<'_>,
+        home: TileCoord,
+        villagers: &[Unit],
+        buildings: &[Building],
+        enemies: &[Unit],
+        busy: &mut BTreeSet<EntityId>,
+    ) {
+        if self.worker_losses.len() < 4 || !self.due("evacuate", turn.now, 8 * turn.hz) {
+            return;
+        }
+        let Some(&(_, struck)) = self.worker_losses.back() else { return };
+        let raiders: Vec<_> = enemies.iter()
+            .filter(|e| e.is_military() && near(e.tile(), struck, 20)).collect();
+        if raiders.len() < 4 { return; }
+        let drops = buildings.iter().filter(|b| b.complete()
+            && matches!(b.kind(), BuildingKind::TownCenter | BuildingKind::Mill | BuildingKind::LumberCamp))
+            .map(Building::center).filter(|t| raiders.iter().all(|e| !near(e.tile(), *t, 19)));
+        let goal = drops.min_by_key(|t| (distance_squared(*t, struck), *t))
+            .unwrap_or_else(|| {
+                let raider = raiders.iter().min_by_key(|e| distance_squared(e.tile(), home)).unwrap();
+                super::toward(home, raider.tile(), -23)
+            });
+        let to = self.standable(turn.world, goal);
+        let mut escapees: Vec<_> = villagers.iter()
+            .filter(|v| !busy.contains(&v.id()) && near(v.tile(), struck, 14)
+                && raiders.iter().any(|e| near(v.tile(), e.tile(), 10))
+                && turn.world.land_reachable(v.tile(), to))
+            .collect();
+        escapees.sort_by_key(|v| (v.state.hp, distance_squared(v.tile(), struck), v.id()));
+        for v in escapees.into_iter().take(14) {
+            busy.insert(v.id());
+            self.send(turn, Order::Move { unit: v.id(), to }, Ask::Goal(to));
+        }
+    }
+
+    /// The bell for real raids, back to work as soon as it is quiet.
+    fn shelter(&mut self, turn: &mut Turn<'_>, home: TileCoord, buildings: &[Building]) {
+        let Some(town) = buildings
+            .iter()
+            .find(|b| b.kind() == BuildingKind::TownCenter && b.complete())
+        else {
+            return;
+        };
+        let raiders = turn
+            .world
+            .visible_enemies()
+            .iter()
+            .filter(|e| e.is_military() && near(e.tile(), home, 18))
+            .count();
+        let guards = turn.world.my_units(None).iter()
+            .filter(|u| u.is_military() && near(u.tile(), home, 24)).count();
+        let at_door = turn.world.visible_enemies().iter()
+            .filter(|e| e.is_military() && near(e.tile(), home, 9)).count();
+        let hit = self.home_hit > 0 && turn.now < self.home_hit + 6 * turn.hz;
+        if !self.belled {
+            if hit
+                && raiders >= 3
+                && guards < raiders
+                && self.due("bell", turn.now, 35 * turn.hz)
+            {
+                self.belled = true;
+                self.bell_at = turn.now;
+                let order = Order::TownBell { building: town.id() };
+                self.send(turn, order, Ask::Other("bell"));
+            }
+        } else if (raiders < 2 || guards > raiders + 2
+            || (at_door < 2 && turn.now >= self.bell_at + 32 * turn.hz))
+            && self.due("work", turn.now, 6 * turn.hz)
+        {
+            let inside: Vec<EntityId> = buildings
+                .iter()
+                .filter(|b| b.garrison().iter().any(|g| g.kind == UnitKind::Villager))
+                .map(Building::id)
+                .collect();
+            if inside.is_empty() {
+                self.belled = false;
+            }
+            for building in inside {
+                self.send(turn, Order::BackToWork { building }, Ask::Other("back to work"));
+            }
+        }
+    }
+
+    fn trade(&mut self, turn: &mut Turn<'_>, eco: &Economy, buildings: &[Building], saving: bool) {
+        let Some(market) = buildings
+            .iter()
+            .find(|b| b.kind() == BuildingKind::Market && b.complete())
+        else {
+            return;
+        };
+        if !self.due("market", turn.now, 3 * turn.hz) {
+            return;
+        }
+        let towns = buildings
+            .iter()
+            .filter(|b| b.kind() == BuildingKind::TownCenter)
+            .count();
+        let s = eco.stockpile();
+        let prices = eco.market_prices();
+        let building = market.id();
+        let farmless = turn.world.civilisation().is_some_and(|c| !c.building_available(BuildingKind::Farm));
+        let castle_ready = saving && s.food >= 750 && s.gold >= 190;
+        let food_goal = if eco.age() == Age::Feudal && (farmless || saving) { 800 } else { 350 };
+        let gold_floor = if eco.age() == Age::Feudal { 210 } else { 100 };
+        let scarce_food = farmless || eco.state.recent_deliveries[0] < 130 || s.food < 110;
+        let fee = if eco.has_researched(Tech::Guilds) { 115 } else { 130 };
+        let price = |base| u32::from(base) * fee / 100;
+        let rebuild = towns == 0 && eco.age() >= Age::Castle;
+        if rebuild && s.stone < turn.building_cost(BuildingKind::TownCenter).stone {
+            if s.gold >= price(prices.stone) {
+                turn.bank.gold = turn.bank.gold.saturating_sub(price(prices.stone));
+                self.send(turn, Order::MarketBuy { building, resource: TradeResource::Stone }, Ask::Other("rebuild stone"));
+            } else if s.wood >= 160 {
+                turn.bank.wood = turn.bank.wood.saturating_sub(100);
+                self.send(turn, Order::MarketSell { building, resource: TradeResource::Wood }, Ask::Other("rebuild stone"));
+            }
+            return;
+        }
+        let buy = if s.wood < 130 && s.gold >= price(prices.wood) + gold_floor && !castle_ready {
+            Some((TradeResource::Wood, price(prices.wood)))
+        } else if s.food < food_goal && scarce_food && !castle_ready
+            && s.gold >= price(prices.food) + gold_floor
+        {
+            Some((TradeResource::Food, price(prices.food)))
+        } else if s.stone < 100 && towns < 3 && eco.age() >= Age::Castle
+            && s.gold > price(prices.stone) + 600
+        {
+            Some((TradeResource::Stone, price(prices.stone)))
+        } else {
+            None
+        };
+        let order = if let Some((resource, price)) = buy {
+            turn.bank.gold = turn.bank.gold.saturating_sub(price);
+            Some(Order::MarketBuy { building, resource })
+        } else if s.wood > (if farmless || (s.gold < 120 && eco.state.recent_deliveries[2] < 60) { 275 } else { 750 })
+            && s.gold < 900 && prices.wood >= 20
+        {
+            turn.bank.wood = turn.bank.wood.saturating_sub(100);
+            Some(Order::MarketSell { building, resource: TradeResource::Wood })
+        } else if s.stone >= 200 && eco.age() == Age::Feudal && s.gold < 410
+            && (farmless || s.wood < 160)
+        {
+            turn.bank.stone = turn.bank.stone.saturating_sub(100);
+            Some(Order::MarketSell { building, resource: TradeResource::Stone })
+        } else if (s.food > 1500 || (s.food > 650 && eco.state.recent_deliveries[0] > 420))
+            && s.gold < 350 && prices.food > 30
+        {
+            turn.bank.food = turn.bank.food.saturating_sub(100);
+            Some(Order::MarketSell { building, resource: TradeResource::Food })
+        } else {
+            None
+        };
+        if let Some(order) = order {
+            self.send(turn, order, Ask::Other("trade"));
+        }
+    }
+
+    fn train(
+        &mut self,
+        turn: &mut Turn<'_>,
+        eco: &Economy,
+        buildings: &[Building],
+        soldiers: usize,
+        count: usize,
+        school: BuildingKind,
+    ) {
+        let world = turn.world;
+        let pick = |building: BuildingKind, line: UnitKind| {
+            let options = match world.civilisation() {
+                Some(c) => c.training_options(building, eco.age(), &turn.researched),
+                None => rules::training_options(building, eco.age(), &turn.researched),
+            };
+            options.into_iter().find(|k| rules::unit_profile(*k).line == line)
+        };
+        let dark = eco.age() == Age::Dark;
+        let castle = eco.age() >= Age::Castle;
+        let home = self.home.unwrap_or(TileCoord::new(0, 0));
+        let mut lines = BTreeMap::<u16, usize>::new();
+        for kind in world.my_units(None).iter().filter(|u| u.is_military()).map(Unit::kind)
+            .chain(buildings.iter().flat_map(|b| b.state.queued_units()))
+        {
+            *lines.entry(rules::unit_profile(kind).line as u16).or_insert(0) += 1;
+        }
+        let of_line = |line: UnitKind| lines.get(&(line as u16)).copied().unwrap_or(0);
+        let threats = world.visible_enemies();
+        let raiders = threats.iter().filter(|e| e.is_military() && near(e.tile(), home, 38)).count();
+        let antirider = threats.iter().filter(|e| e.is_military()
+            && rules::unit_profile(e.kind()).line == UnitKind::Spearman).count();
+        let cavalry = threats.iter().filter(|e| e.is_military()
+            && rules::unit_counter_bonus(UnitKind::Spearman, e.kind()) > 5).count();
+        let ranged = threats.iter().filter(|e| e.is_military()
+            && rules::unit_profile(e.kind()).range >= 3).count();
+        let bowmen = of_line(UnitKind::Archer);
+        let bow_goal = if !castle {
+            if school == BuildingKind::ArcheryRange { 10.max(raiders.min(20)) } else { 6.max(raiders.min(16)) }
+        } else if school == BuildingKind::ArcheryRange {
+            usize::MAX
+        } else {
+            (soldiers / 6 + antirider / 2).clamp(6, 32)
+        };
+        let bow = pick(BuildingKind::ArcheryRange, UnitKind::Archer);
+        let knight = pick(BuildingKind::Stable, UnitKind::Knight);
+        let ram = pick(BuildingKind::SiegeWorkshop, UnitKind::BatteringRam);
+        let skirm = pick(BuildingKind::ArcheryRange, UnitKind::Skirmisher);
+        let spear = pick(BuildingKind::Barracks, if dark { UnitKind::Militia } else { UnitKind::Spearman });
+        let galley = [UnitKind::Galley, UnitKind::FireGalley]
+            .into_iter().find_map(|line| pick(BuildingKind::Dock, line));
+        let fish = pick(BuildingKind::Dock, UnitKind::FishingShip);
+        let fleet = world.my_units(Some(UnitKind::FishingShip)).len();
+        let farms = buildings.iter().filter(|b| b.kind() == BuildingKind::Farm && b.complete()).count();
+        let farmless = world.civilisation().is_some_and(|c| !c.building_available(BuildingKind::Farm));
+        let fish_goal = if farmless { 10 } else if farms < count / 4 { 4 } else { 0 };
+        let fish_needed = fleet < fish_goal && turn.bank.wood > 180
+            && buildings.iter().filter(|b| b.kind() == BuildingKind::Dock && b.complete())
+                .any(|b| world.resources_in(Some(ResourceKind::Food), around(b.center(), 22))
+                    .iter().any(|n| world.known_water(n.tile)));
+        let naval_target = self.known.values().any(|k| k.kind == BuildingKind::Dock);
+        let warships = world.my_units(None).iter().filter(|u| u.is_military() && rules::unit_profile(u.kind()).naval).count();
+        let crowded = eco.state.food_upkeep_shortage || soldiers > 28 + count * 2;
+        let mut room = eco.free_population() as usize;
+        let mut makers: Vec<&Building> = buildings.iter().filter(|b| b.complete()).collect();
+        makers.sort_by_key(|b| {
+            (b.state.production_queue.len(), b.kind() != school, b.id())
+        });
+        for b in makers {
+            let queue = b.state.production_queue.len();
+            if room == 0 || queue > 1 || (queue == 1 && (turn.bank.wood < 280 || turn.bank.gold < 300)) {
+                continue;
+            }
+            let kind = match b.kind() {
+                BuildingKind::SiegeWorkshop if of_line(UnitKind::BatteringRam) < (soldiers / 18 + 2).min(10)
+                    && soldiers >= 9 => ram,
+                BuildingKind::Dock if fish_needed => fish,
+                BuildingKind::Dock if naval_target && soldiers >= 28 && warships < 8 && turn.bank.wood > 260 => galley,
+                _ if crowded => None,
+                BuildingKind::Stable => knight,
+                BuildingKind::ArcheryRange
+                    if (ranged >= 4 || turn.bank.gold < 45)
+                        && of_line(UnitKind::Skirmisher) < (ranged / 3 + 2).min(24) => skirm.or(bow),
+                BuildingKind::ArcheryRange if bowmen < bow_goal => bow.or(skirm),
+                BuildingKind::Barracks if (raiders >= 2 && soldiers < raiders + 4
+                        || school == BuildingKind::ArcheryRange && cavalry >= 5)
+                    && of_line(UnitKind::Spearman) + of_line(UnitKind::Militia) < (cavalry / 2 + 3).min(24)
+                    && (!dark || raiders >= 4) => spear,
+                _ => None,
+            };
+            if let Some(kind) = kind && turn.pay(turn.unit_cost(kind)) {
+                room -= 1;
+                self.send(turn, Order::Train { building: b.id(), kind }, Ask::Other("soldier"));
+            }
+        }
+    }
+
+    fn study(
+        &mut self,
+        turn: &mut Turn<'_>,
+        eco: &Economy,
+        buildings: &[Building],
+        count: usize,
+        soldiers: usize,
+        riders: bool,
+        saving: bool,
+    ) {
+        let civ = turn.world.civilisation();
+        let rows = civ.map_or_else(
+            || self.table.get_or_insert_with(rules::technologies).as_slice(),
+            |c| c.technologies(),
+        );
+        let army = turn.world.my_units(None);
+        let line_count = |line| army.iter().filter(|u| u.is_military() && rules::unit_profile(u.kind()).line == line).count();
+        let counter_studies = [
+            (Tech::Pikeman, UnitKind::Spearman),
+            (Tech::Halberdier, UnitKind::Spearman),
+            (Tech::EliteSkirmisher, UnitKind::Skirmisher),
+        ];
+        let upgrades: Vec<Tech> = if riders && eco.age() >= Age::Castle {
+            RIDERS.into_iter().chain(BOWS).collect()
+        } else {
+            BOWS.into_iter().collect()
+        };
+        let ranked = upgrades.into_iter().filter(|_| soldiers >= 5)
+            .chain(counter_studies.into_iter().filter(|(_, line)| line_count(*line) >= 5).map(|(tech, _)| tech))
+            .chain(ECONOMY.into_iter().filter(|_| count >= 17 && !saving))
+            .chain([Tech::CappedRam, Tech::SiegeRam].into_iter().filter(|_| soldiers >= 18));
+        for tech in ranked {
+            if eco.has_researched(tech) || self.bad_techs.contains_key(&(tech as u8))
+                || buildings.iter().any(|b| b.state.queued_technologies().any(|t| t == tech)) {
+                continue;
+            }
+            let Some(row) = rows.iter().find(|r| r.tech == tech) else { continue };
+            if row.age > eco.age()
+                || !civ.map_or_else(
+                    || row.prerequisite.is_none_or(|p| eco.has_researched(p)),
+                    |c| c.meets_technology_prerequisite(row, &turn.researched),
+                )
+            {
+                continue;
+            }
+            if saving && !matches!(tech, Tech::Crossbowman | Tech::Cavalier | Tech::Arbalester) {
+                continue;
+            }
+            let Some(place) = buildings.iter()
+                .find(|b| b.kind() == row.building && b.complete() && b.state.production_queue.is_empty())
+            else { continue };
+            let cost = turn.tech_cost(tech);
+            if turn.pay(cost) {
+                self.send(turn, Order::Research { building: place.id(), tech }, Ask::Study(tech));
+                break;
+            }
+            if matches!(tech, Tech::Crossbowman | Tech::Cavalier | Tech::Fletching | Tech::Arbalester) {
+                turn.save(cost);
+                break;
+            }
+        }
+    }
+
+    /// Somebody goes back to every foundation that made no progress for a while.
+    fn finish_foundations(
+        &mut self,
+        turn: &mut Turn<'_>,
+        villagers: &[Unit],
+        buildings: &[Building],
+        busy: &mut BTreeSet<EntityId>,
+    ) {
+        if !self.due("foundations", turn.now, 12 * turn.hz) {
+            return;
+        }
+        let mut progress = BTreeMap::new();
+        for b in buildings.iter().filter(|b| !b.complete()) {
+            let at = b.state.progress_permille;
+            progress.insert(b.id(), at);
+            if self.progress.get(&b.id()) != Some(&at) {
+                continue;
+            }
+            if let Some(v) = free_hand(villagers, b.center(), busy) {
+                busy.insert(v.id());
+                let order = Order::Construct {
+                    builders: vec![v.id()],
+                    building: b.id(),
+                };
+                self.send(turn, order, Ask::Other("construct"));
+            }
+        }
+        self.progress = progress;
+    }
+
+    /// Find a site with an approach for the worker selected to start it.
+    fn site(
+        &self,
+        turn: &Turn<'_>,
+        kind: BuildingKind,
+        at: TileCoord,
+        radius: i32,
+        walker: TileCoord,
+    ) -> Option<(TileCoord, TileCoord)> {
+        let world = turn.world;
+        let camp = matches!(kind, BuildingKind::LumberCamp | BuildingKind::MiningCamp);
+        let layers = if camp {
+            [(radius, 0), (radius + 5, 0), (radius + 10, 0)]
+        } else {
+            [(radius, 1), (radius + 10, 1), (radius + 18, 0)]
+        };
+        let mut avoid: Vec<_> = self.bad_sites.iter().map(|(tile, _)| *tile).collect();
+        let (w, h) = (kind.side(), kind.depth());
+        for plot in &turn.planned_sites {
+            for y in (plot.min.y - h)..=plot.max.y {
+                for x in (plot.min.x - w)..=plot.max.x {
+                    avoid.push(TileCoord::new(x, y));
+                }
+            }
+        }
+        for (reach, space) in layers {
+            for _ in 0..4 {
+                let Some(site) = world.find_build_site(kind, at, reach, space, &avoid) else { break };
+                let wet = kind != BuildingKind::Dock && (0..w).any(|x| (0..h)
+                    .any(|y| world.known_water(TileCoord::new(site.x + x, site.y + y))));
+                let approach = (!wet).then(|| (-1..=w).flat_map(|x| (-1..=h).map(move |y| (x, y)))
+                    .filter(|&(x, y)| ((0..w).contains(&x) && (y == -1 || y == h))
+                        || ((0..h).contains(&y) && (x == -1 || x == w)))
+                    .map(|(x, y)| TileCoord::new(site.x + x, site.y + y))
+                    .filter(|p| world.passable(*p) == Some(true))
+                    .find(|p| !world.land_known(walker) || world.land_reachable(walker, *p))).flatten();
+                if let Some(approach) = approach {
+                    return Some((site, approach));
+                }
+                for dy in -3..=3 {
+                    for dx in -3..=3 {
+                        avoid.push(TileCoord::new(site.x + dx, site.y + dy));
+                    }
+                }
+            }
+        }
+        None
+    }
+
+    /// Places a building near a tile, or saves for it.
+    #[allow(clippy::too_many_arguments)]
+    fn build(
+        &mut self,
+        turn: &mut Turn<'_>,
+        kind: BuildingKind,
+        at: TileCoord,
+        radius: i32,
+        hands: usize,
+        villagers: &[Unit],
+        busy: &mut BTreeSet<EntityId>,
+    ) -> bool {
+        if self.no_site.get(&kind).is_some_and(|until| *until > turn.now)
+            || turn.world.civilisation().is_some_and(|c| !c.building_available(kind))
+        {
+            return false;
+        }
+        let Some(lead) = free_hand(villagers, at, busy) else { return false };
+        let cost = turn.building_cost(kind);
+        if turn.bank.stone < cost.stone {
+            return false;
+        }
+        let needed = cost.wood.saturating_sub(turn.bank.wood);
+        let mill_refund = turn.building_cost(BuildingKind::Farm).wood;
+        let emergency = matches!(kind, BuildingKind::Market | BuildingKind::LumberCamp
+            | BuildingKind::Barracks | BuildingKind::Blacksmith | BuildingKind::ArcheryRange);
+        let mut refunds = Vec::new();
+        if needed > 0 && emergency && !turn.refunded && mill_refund > 0 {
+            let lots = needed.div_ceil(mill_refund) as usize;
+            refunds = turn.world.my_complete_buildings(Some(BuildingKind::Mill)).iter()
+                .flat_map(|m| std::iter::repeat_n(m.id(), usize::from(m.state.farm_reseeds)))
+                .take(lots).collect();
+            if refunds.len() < lots {
+                refunds.clear();
+            }
+        }
+        let mut salvage = Vec::new();
+        if kind == BuildingKind::Market && needed > 0 && !turn.refunded
+            && turn.world.my_complete_buildings(Some(BuildingKind::LumberCamp)).len() >= 2
+        {
+            let from_reseeds = mill_refund * refunds.len() as u32;
+            let mut covered = from_reseeds;
+            let camp_wood = turn.building_cost(BuildingKind::LumberCamp).wood;
+            for camp in turn.world.my_buildings(Some(BuildingKind::LumberCamp)).into_iter()
+                .filter(|b| !b.complete() && b.state.progress_permille <= 100)
+            {
+                if covered >= needed { break; }
+                let refund = camp_wood * (975 - u32::from(camp.state.progress_permille)) / 1000;
+                salvage.push((camp.id(), refund));
+                covered += refund;
+            }
+            if covered < needed {
+                salvage.clear();
+            }
+        }
+        let salvaged = salvage.iter().map(|(_, wood)| *wood).sum::<u32>();
+        if turn.bank.wood + salvaged + mill_refund * (refunds.len() as u32) < cost.wood
+            || turn.bank.food < cost.food || turn.bank.gold < cost.gold
+        {
+            turn.save(cost);
+            return false;
+        }
+        self.no_site.insert(kind, turn.now + 3 * turn.hz);
+        let Some((origin, approach)) = self.site(turn, kind, at, radius, lead.tile()) else {
+            self.no_site.insert(kind, turn.now + 12 * turn.hz);
+            *self.refusals.entry(format!("no accessible site {kind:?}")).or_insert(0) += 1;
+            return false;
+        };
+        busy.insert(lead.id());
+        let mut builders = vec![lead.id()];
+        if hands > 1 {
+            let mut candidates: Vec<_> = villagers.iter()
+                .filter(|v| available(v, busy)).collect();
+            candidates.sort_by_key(|v| work_distance(v, origin));
+            for v in candidates.into_iter().take(hands + 3) {
+                if builders.len() >= hands { break; }
+                if turn.world.land_reachable(v.tile(), approach) || !turn.world.land_known(v.tile()) {
+                    busy.insert(v.id());
+                    builders.push(v.id());
+                }
+            }
+        }
+        for (building, wood) in salvage {
+            self.send(turn, Order::CancelConstruction { building }, Ask::Other("salvage wood"));
+            turn.bank.wood += wood;
+            turn.refunded = true;
+        }
+        for building in refunds {
+            self.send(turn, Order::FarmReseed { building, add: false }, Ask::Other("refund"));
+            turn.bank.wood += mill_refund;
+            turn.refunded = true;
+        }
+        turn.pay(cost);
+        turn.planned_sites.push(aoe_sdk::TileRect::new(origin,
+            TileCoord::new(origin.x + kind.side(), origin.y + kind.depth())));
+        let order = Order::Build {
+            builders,
+            kind,
+            origin,
+        };
+        self.send(turn, order, Ask::Site(kind, origin));
+        true
+    }
+
+    /// Early sheep, and work for whoever the Steward leaves standing.
+    fn hands(
+        &mut self,
+        turn: &mut Turn<'_>,
+        home: TileCoord,
+        villagers: &[Unit],
+        buildings: &[Building],
+        dark: bool,
+        busy: &mut BTreeSet<EntityId>,
+    ) {
+        let world = turn.world;
+        if dark && self.due("sheep", turn.now, 2 * turn.hz) {
+            let me = world.me();
+            let herd: Vec<_> = world
+                .animals()
+                .into_iter()
+                .filter(|a| {
+                    let at = a.position.tile_floor();
+                    let mine = a.owner.is_none() || a.owner == me;
+                    a.food_remaining > 0
+                        && !self.bad_target(a.id)
+                        && ((a.kind == AnimalKind::Sheep && mine && near(at, home, 14))
+                            || (a.hp == 0 && a.kind != AnimalKind::Wolf && near(at, home, 16)))
+                })
+                .collect();
+            let shepherds = villagers
+                .iter()
+                .filter(|v| v.state.hunt_target.is_some())
+                .count();
+            let wanted = if villagers.len() < 5 { 3 } else { 6 }.min(herd.len() * 5);
+            if shepherds < wanted {
+                let mut free: Vec<&Unit> = villagers
+                    .iter()
+                    .filter(|v| {
+                        v.state.hunt_target.is_none()
+                            && !busy.contains(&v.id())
+                            && v.state.carried.is_none_or(|c| c.amount < 3)
+                            && !matches!(v.state.task, UnitTask::Building | UnitTask::Seeding)
+                            && v.state.gathering != Some(ResourceKind::Wood)
+                            && near(v.tile(), home, 20)
+                    })
+                    .collect();
+                free.sort_by_key(|v| (!v.idle(), distance_squared(v.tile(), home), v.id()));
+                for v in free.into_iter().take(wanted - shepherds) {
+                    let best = herd.iter().min_by_key(|a| {
+                        let alive = i64::from(a.hp > 0) * 60;
+                        (distance_squared(a.position.tile_floor(), v.tile()) + alive, a.id)
+                    });
+                    if let Some(a) = best {
+                        busy.insert(v.id());
+                        let order = Order::Hunt {
+                            units: vec![v.id()],
+                            animal: a.id,
+                        };
+                        self.send(turn, order, Ask::Animal(a.id));
+                    }
+                }
+            }
+        }
+        self.big_game(turn, home, villagers, busy);
+        // The Steward gives idle Villagers work within seconds; the rest gather wood or gold.
+        if !self.due("idle", turn.now, 12 * turn.hz) {
+            return;
+        }
+        let seated = buildings
+            .iter()
+            .flat_map(|b| b.garrison())
+            .any(|g| g.steward.is_some());
+        let mut idle: Vec<&Unit> = villagers
+            .iter()
+            .filter(|v| v.idle() && !busy.contains(&v.id()))
+            .collect();
+        if seated {
+            let towns = buildings.iter().filter(|b| b.kind() == BuildingKind::TownCenter)
+                .filter(|b| b.garrison().iter().any(|g| g.steward.is_some())).collect::<Vec<_>>();
+            idle.retain(|v| !towns.iter().any(|t| near(t.center(), v.tile(), 30)));
+        }
+        for (at, v) in idle.into_iter().take(12).enumerate() {
+            let kind = match at % 3 {
+                0 => ResourceKind::Food,
+                1 => ResourceKind::Wood,
+                _ => ResourceKind::Gold,
+            };
+            let from = v.tile();
+            let node = [kind, ResourceKind::Wood].into_iter().find_map(|kind| {
+                let mut nodes = world.resources_in(Some(kind), around(from, 30));
+                nodes.sort_by_key(|n| (distance_squared(n.tile, from), n.id));
+                nodes
+                    .into_iter()
+                    .filter(|n| !self.bad_nodes.contains_key(&n.id) && !world.known_water(n.tile))
+                    .filter(|n| [(1, 0), (-1, 0), (0, 1), (0, -1)].iter().any(|(x, y)| {
+                        world.land_reachable(from, TileCoord::new(n.tile.x + x, n.tile.y + y))
+                    }))
+                    .nth(at / 2)
+            });
+            if let Some(node) = node {
+                let order = Order::Gather {
+                    unit: v.id(),
+                    resource: node.id,
+                };
+                self.send(turn, order, Ask::Node(node.id));
+            }
+        }
+    }
+
+    fn wildlife_guard(&mut self, turn: &mut Turn<'_>, villagers: &[Unit], busy: &mut BTreeSet<EntityId>) {
+        if !self.due("wildlife", turn.now, 2 * turn.hz) {
+            return;
+        }
+        for a in turn.world.animals() {
+            let at = a.position.tile_floor();
+            let attacked = a.target.is_some_and(|id| villagers.iter().any(|v| v.id() == id));
+            if a.hp == 0 || self.bad_target(a.id)
+                || !(a.kind == AnimalKind::Boar && attacked
+                    || a.kind == AnimalKind::Wolf && villagers.iter().any(|v| near(v.tile(), at, 6)))
+            {
+                continue;
+            }
+            let mut defenders: Vec<_> = villagers.iter()
+                .filter(|v| v.state.hp >= 12 && near(v.tile(), at, 12)).collect();
+            defenders.sort_by_key(|v| (distance_squared(v.tile(), at), v.id()));
+            let mut units = Vec::new();
+            for v in defenders.into_iter().take(8) {
+                busy.insert(v.id());
+                if v.state.hunt_target != Some(a.id) {
+                    units.push(v.id());
+                }
+            }
+            if !units.is_empty() {
+                self.send(turn, Order::Hunt { units, animal: a.id }, Ask::Animal(a.id));
+            }
+            break;
+        }
+    }
+
+    /// On a slow food start, assemble the whole hunting party before anyone
+    /// shoots. Nearby hunters then turn the carcass into the age-up fund.
+    fn stage_hunt(
+        &mut self,
+        turn: &mut Turn<'_>,
+        eco: &Economy,
+        home: TileCoord,
+        villagers: &[Unit],
+        busy: &mut BTreeSet<EntityId>,
+    ) {
+        let world = turn.world;
+        if let Some(party) = self.hunt_party.take() {
+            if let Some(boar) = world.animals().into_iter()
+                .find(|a| a.id == party.animal && a.food_remaining > 0)
+            {
+                let at = boar.position.tile_floor();
+                let arrived: Vec<_> = villagers.iter().filter(|v| party.workers.contains(&v.id())
+                    && !busy.contains(&v.id()) && near(v.tile(), at, 4))
+                    .map(Unit::id).collect();
+                if arrived.len() >= 6 || (boar.hp == 0 && arrived.len() >= 3) {
+                    busy.extend(arrived.iter().copied());
+                    self.send(turn, Order::Hunt { units: arrived, animal: boar.id }, Ask::Animal(boar.id));
+                } else if turn.now < party.expires && boar.target.is_none() {
+                    busy.extend(party.workers.iter().copied());
+                    self.hunt_party = Some(party);
+                }
+            }
+            return;
+        }
+
+        if world.seconds() < 260 || world.seconds() > 1070 || villagers.len() < 12
+            || !eco.has_researched(Tech::Loom)
+            || eco.stockpile().food >= 360 || eco.state.recent_deliveries[0] >= 175
+            || (self.home_hit != 0 && turn.now < self.home_hit + 25 * turn.hz)
+            || villagers.iter().filter(|v| v.state.hunt_target.is_some()).count() >= 5
+            || !self.due("hunt rendezvous", turn.now, 58 * turn.hz)
+        {
+            return;
+        }
+        let Some(boar) = world.animals().into_iter().filter(|a| a.kind == AnimalKind::Boar && a.hp > 0
+            && a.target.is_none() && !self.bad_target(a.id) && near(a.position.tile_floor(), home, 18))
+            .min_by_key(|a| (distance_squared(a.position.tile_floor(), home), a.id))
+        else { return };
+        let at = boar.position.tile_floor();
+        let unavailable = world.resources_in(None, around(at, 5));
+        let footprints: Vec<_> = world.my_buildings(None).iter().map(Building::footprint).collect();
+        let mut posts: Vec<_> = (-3..=3).flat_map(|x| (-3..=3).map(move |y| TileCoord::new(at.x+x, at.y+y)))
+            .filter(|t| near(*t, at, 3) && *t != at && !near(*t, at, 1)
+                && world.passable(*t) == Some(true) && !self.bad_goals.contains_key(t)
+                && !unavailable.iter().any(|n| n.tile == *t)
+                && !footprints.iter().any(|r| r.contains(*t)))
+            .collect();
+        let mut hunters: Vec<_> = villagers.iter().filter(|v| available(v, busy)
+            && v.health() >= 0.8 && near(v.tile(), at, 17)
+            && v.state.hunt_target.is_none() && v.state.task != UnitTask::Farming
+            && v.state.carried.is_none_or(|load| load.amount <= 5))
+            .collect();
+        hunters.sort_by_key(|v| (v.state.gathering == Some(ResourceKind::Wood), distance_squared(v.tile(), at), v.id()));
+        let mut assignments = Vec::new();
+        for v in hunters.into_iter().take(11) {
+            posts.sort_by_key(|t| (distance_squared(*t, v.tile()), *t));
+            if let Some(i) = posts.iter().position(|t| world.land_reachable(v.tile(), *t)) {
+                assignments.push((v.id(), posts.remove(i)));
+            }
+            if assignments.len() == 7 { break; }
+        }
+        if assignments.len() < 6 { return; }
+        let workers: Vec<_> = assignments.iter().map(|(id, _)| *id).collect();
+        for (unit, to) in assignments {
+            busy.insert(unit);
+            self.send(turn, Order::Move { unit, to }, Ask::Goal(to));
+        }
+        self.hunt_party = Some(HuntParty { animal: boar.id, workers, expires: turn.now + 28 * turn.hz });
+    }
+
+    /// The Steward never hunts. A party takes one boar or deer at a time: together, because a
+    /// boar kills Villagers who arrive one by one.
+    fn big_game(
+        &mut self,
+        turn: &mut Turn<'_>,
+        home: TileCoord,
+        villagers: &[Unit],
+        busy: &mut BTreeSet<EntityId>,
+    ) {
+        let quiet = self.home_hit == 0 || turn.now > self.home_hit + 30 * turn.hz;
+        if self.hunt_party.is_some() || villagers.len() < 10 || turn.world.seconds() > 1400 || !quiet || !self.due("hunt", turn.now, 10 * turn.hz) {
+            return;
+        }
+        let game: Vec<_> = turn
+            .world
+            .animals()
+            .into_iter()
+            .filter(|a| {
+                matches!(a.kind, AnimalKind::Boar | AnimalKind::Deer)
+                    && (a.kind != AnimalKind::Boar || a.hp == 0 || villagers.iter()
+                        .filter(|v| v.state.hp >= 24 && near(v.tile(), a.position.tile_floor(), 5)).count() >= 6)
+                    && a.food_remaining > 0
+                    && !self.bad_target(a.id)
+                    && near(a.position.tile_floor(), home, 20)
+            })
+            .collect();
+        let hunting = villagers
+            .iter()
+            .filter(|v| game.iter().any(|a| v.state.hunt_target == Some(a.id)))
+            .count();
+        if hunting >= 3 {
+            return;
+        }
+        let Some(prey) = game.iter().min_by_key(|a| {
+            // An open carcass rots, so it comes first.
+            let alive = i64::from(a.hp > 0) * 400;
+            (distance_squared(a.position.tile_floor(), home) + alive, a.id)
+        }) else {
+            return;
+        };
+        let at = prey.position.tile_floor();
+        let size = if prey.kind == AnimalKind::Boar && prey.hp > 0 { 6 } else { 4 };
+        let mut party: Vec<&Unit> = villagers
+            .iter()
+            .filter(|v| {
+                v.state.hp >= 20
+                    && !busy.contains(&v.id())
+                    && v.state.carried.is_none_or(|c| c.amount < 5)
+                    && !matches!(
+                        v.state.task,
+                        UnitTask::Building | UnitTask::Seeding | UnitTask::Farming
+                    )
+                    && near(v.tile(), home, 24)
+                    && (prey.kind != AnimalKind::Boar || prey.hp == 0 || near(v.tile(), at, 6))
+            })
+            .collect();
+        if party.len() < size {
+            return;
+        }
+        party.sort_by_key(|v| (distance_squared(v.tile(), at), v.id()));
+        let units: Vec<EntityId> = party.iter().take(size).map(|v| v.id()).collect();
+        busy.extend(units.iter().copied());
+        let order = Order::Hunt {
+            units,
+            animal: prey.id,
+        };
+        self.send(turn, order, Ask::Animal(prey.id));
+    }
+}
+
+/// The best Villager to call away: idle or on wood, near, not already building.
+fn free_hand<'a>(
+    villagers: &'a [Unit],
+    at: TileCoord,
+    busy: &BTreeSet<EntityId>,
+) -> Option<&'a Unit> {
+    villagers.iter()
+        .filter(|v| available(v, busy))
+        .min_by_key(|v| work_distance(v, at))
+}
+
+fn available(v: &Unit, busy: &BTreeSet<EntityId>) -> bool {
+    !busy.contains(&v.id())
+        && !matches!(v.state.task, UnitTask::Building | UnitTask::Seeding)
+}
+
+fn work_distance(v: &Unit, at: TileCoord) -> (i64, EntityId) {
+    let extra = if v.idle() {
+        0
+    } else if v.state.task == UnitTask::Farming {
+        500
+    } else if v.state.gathering == Some(ResourceKind::Wood) {
+        60
+    } else {
+        140
+    };
+    (distance_squared(v.tile(), at) + extra, v.id())
+}

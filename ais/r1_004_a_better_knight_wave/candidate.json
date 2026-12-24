@@ -1,0 +1,17 @@
+{
+ "id": "r1_004_a_better_knight_wave",
+ "name": "better knight wave",
+ "idea": "Hunts and farms its way fast to the Castle Age, then masses knights. The waves pull back from losing fights, take rams along for the Town Center and finish one realm at a time.",
+ "family": "knight wave",
+ "kind": "improve",
+ "parents": [
+  "r0_002_knight_wave"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

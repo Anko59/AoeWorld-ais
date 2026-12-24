@@ -1,0 +1,15 @@
+{
+ "id": "r2_033_vulture",
+ "name": "Vulture",
+ "idea": "A Steward-run town keeps a ledger of every rival's soldiers and fresh losses, waits until clearly stronger, and drops at once on whoever another realm has just bled. A broken raid on us is answered with an immediate counter-attack, and new Town Centers rise where enemy ones fell.",
+ "family": "vulture",
+ "kind": "scratch",
+ "parents": [],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

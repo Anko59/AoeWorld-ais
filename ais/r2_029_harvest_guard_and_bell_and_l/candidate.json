@@ -1,0 +1,18 @@
+{
+ "id": "r2_029_harvest_guard_and_bell_and_l",
+ "name": "Three Lances",
+ "idea": "The farm-first town of Bell and Lance, with Harvest Guard's prepaid timber and real prices, grows past 160 Villagers and puts a Castle over each of its towns. Full stores turn into Knights, bows and rams with no ceiling, and up to three hosts march at three different realms, each staying until its victim can train nobody. It should win because the Castles break the raids that killed both parents and the surplus they left lying becomes armies.",
+ "family": "one deadly ball",
+ "kind": "combine",
+ "parents": [
+  "r1_017_a_better_iron_tide",
+  "r1_018_second_bell_rebuilt_and_bett"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

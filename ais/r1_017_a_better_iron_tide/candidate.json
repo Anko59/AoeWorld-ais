@@ -1,0 +1,17 @@
+{
+ "id": "r1_017_a_better_iron_tide",
+ "name": "Harvest Guard",
+ "idea": "Counts the workers and deliveries behind each resource and shifts crews to nearby camps before the town runs out of wood or food. The first ranges defend a growing belt of farms while the Market pays for expansion. Scouts fan out ahead of the crossbows and rams to find the next town and catch survivors.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r1_007_a_better_iron_hedge"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "by": ""
+ }
+}

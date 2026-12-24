@@ -1,0 +1,17 @@
+{
+ "id": "r2_027_a_better_harvest_guard_finis",
+ "name": "Harvest Conquest",
+ "idea": "Keeps Harvest Guard's resilient farm economy, but adds two coordinated conquest hosts and permanent survivor hunting. Each host stays on one realm until its trainers and last Villagers are gone, while independent seekers and bridges find hidden remnants.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r1_017_a_better_iron_tide"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

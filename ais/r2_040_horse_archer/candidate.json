@@ -1,0 +1,15 @@
+{
+ "id": "r2_040_horse_archer",
+ "name": "Steppe Wind",
+ "idea": "Town Centers come before fields and soldiers, with the missing stone bought at the Market, until about 200 Villagers pay for a huge mounted army. Horse archers, where the civilisation has them, are led by the clock of their own bows: they shoot, ride away from infantry while the weapon reloads, and turn when they can draw again. Light cavalry that costs only food, Skirmishers and rams make up the mass and break one town after another, the bows standing back from Castles and Town Centers.",
+ "family": "horse archer",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 4.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "r1_007_a_better_iron_hedge",
+ "name": "Iron Tide",
+ "idea": "An Iron Hedge of crossbows and rams fed by an empire: up to four Town Centers, each with a bought Steward, grow 150 or more Villagers and a dozen Ranges. The army searches the map as one body, bridges water if it must, and takes one realm apart building by building.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r0_010_one_deadly_ball"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

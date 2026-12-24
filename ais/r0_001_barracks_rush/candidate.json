@@ -1,0 +1,15 @@
+{
+ "id": "r0_001_barracks_rush",
+ "name": "Second Bell",
+ "idea": "The first two Militia head across the map while the Scout looks for the enemy town. Two Barracks feed a line of raiders just outside arrow range to keep workers hiding instead of gathering. When a ram reaches the town, the line closes in and hunts down the remaining troops and training buildings.",
+ "family": "barracks rush",
+ "kind": "scratch",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "by": ""
+ }
+}

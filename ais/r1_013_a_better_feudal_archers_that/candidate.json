@@ -1,0 +1,17 @@
+{
+ "id": "r1_013_a_better_feudal_archers_that",
+ "name": "Famine and Flood",
+ "idea": "A pack of Feudal Archers lives around the nearest enemy town, just outside its arrows, and shoots everybody who comes out to work, while wood for farms is put aside at home before any soldier is paid, so its own town never stops growing. In the Castle Age several Town Centers with Stewards pay for one big host of bows and rams that finishes the starved realm first, then the next: training buildings, then the last Villagers, and houses last.",
+ "family": "feudal archers",
+ "kind": "improve",
+ "parents": [
+  "r0_000_feudal_archers"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

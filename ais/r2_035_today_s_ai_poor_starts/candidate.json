@@ -1,0 +1,17 @@
+{
+ "id": "r2_035_today_s_ai_poor_starts",
+ "name": "Hardscrabble",
+ "idea": "Today's AI under a warden that sees from the ground and from each minute's deliveries what a poor start lacks, and pays for that first: a Lumber Camp out of the starting stock, meat from the hunt, a Market, and new towns beside the missing wood or gold. The town keeps growing where today's AI stops at 28 Villagers, and its army must grow with it. Seekers find a realm before the host leaves, and the host then breaks one realm at a time down to its last training building.",
+ "family": "today's AI, poor starts",
+ "kind": "improve",
+ "parents": [
+  "reference"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

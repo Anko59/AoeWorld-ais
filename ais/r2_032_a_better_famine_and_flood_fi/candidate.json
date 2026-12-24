@@ -1,0 +1,17 @@
+{
+ "id": "r2_032_a_better_famine_and_flood_fi",
+ "name": "Flood Tide",
+ "idea": "Feudal Archers starve the nearest town while farms and Stewards grow our own; then up to five hosts take one realm each and hunt it down to its last man. Where an enemy Town Center falls a crew founds ours, with a Steward, Stables, siege and a Castle, so the next host starts beside the next realm instead of a ten-minute walk away. It should win large games because every finished realm makes it bigger, no ceiling leaves stores unused, and ruins of dead realms cost no time.",
+ "family": "feudal archers",
+ "kind": "improve",
+ "parents": [
+  "r1_013_a_better_feudal_archers_that"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

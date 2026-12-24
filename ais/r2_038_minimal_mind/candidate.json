@@ -1,0 +1,15 @@
+{
+ "id": "r2_038_minimal_mind",
+ "name": "Steward wave",
+ "idea": "The Steward is given standing weights, a cap of 100 villagers and training once, and then runs the farms, houses and camps himself, so almost no orders are needed. Barracks and Archery Ranges rally at home, and the whole army marches in one wave every 30 seconds on the nearest enemy building it knows, searching the map when none is known. Anything that comes near home is met at once, which keeps the army alive while it grows.",
+ "family": "minimal mind",
+ "kind": "scratch",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

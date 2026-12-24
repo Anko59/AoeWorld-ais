@@ -1,0 +1,17 @@
+{
+ "id": "r2_036_a_better_bell_and_lance_bad",
+ "name": "Warden of Bad Ground",
+ "idea": "Bell and Lance that reads its start and keeps watching: threatened Villagers take the nearest roof, Watch Towers rise over raided camps from the starting stone, and a poor or stalled town founds its second Town Center early on rich, safe ground. It puts the Barracks, first Range and Castle Age buildings ahead of fields and boats, gets a Market out of closed starts where gold piles up with no wood, and grows to far more Villagers than its parent.",
+ "family": "barracks rush",
+ "kind": "improve",
+ "parents": [
+  "r1_018_second_bell_rebuilt_and_bett"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

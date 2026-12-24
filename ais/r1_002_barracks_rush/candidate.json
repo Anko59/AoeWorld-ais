@@ -1,0 +1,15 @@
+{
+ "id": "r1_002_barracks_rush",
+ "name": "Two Bell Rush",
+ "idea": "Dismiss the starting Steward and manually protect wood for two immediate Barracks, then keep both queues feeding soldiers without pause. The first soldiers scout and raid the enemy Town Center while later Villagers, farms and houses follow only after the rush is rolling.",
+ "family": "barracks rush",
+ "kind": "scratch",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

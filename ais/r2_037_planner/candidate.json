@@ -1,0 +1,15 @@
+{
+ "id": "r2_037_planner",
+ "name": "Timetable",
+ "idea": "Every Villager, field, age, building, study and soldier stands on one agenda with a date and a price. A goal is bought as soon as no earlier date slips by it, the forecast of the next minutes tells the Stewards where hands are needed and frees those in the wrong place, and what the scouts see moves the dates and sets the strength of the first strike. It should win because nothing waits for a price that income will cover anyway, so the Castle Age, the second and third town and the first host all come earlier.",
+ "family": "planner",
+ "kind": "scratch",
+ "parents": [],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

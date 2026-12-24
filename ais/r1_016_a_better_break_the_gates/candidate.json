@@ -1,0 +1,17 @@
+{
+ "id": "r1_016_a_better_break_the_gates",
+ "name": "Break the gates",
+ "idea": "Build a Feudal ranged screen while saving for Castle, then keep every available production building feeding a mobile army. This should prevent early raids from snowballing into an empty town and give the army enough mass to finish realms.",
+ "family": "knight wave",
+ "kind": "improve",
+ "parents": [
+  "r1_005_knight_wave_and_cut_the_life"
+ ],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "by": ""
+ }
+}

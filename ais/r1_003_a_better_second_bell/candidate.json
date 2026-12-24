@@ -1,0 +1,17 @@
+{
+ "id": "r1_003_a_better_second_bell",
+ "name": "Second Bell, Rebuilt",
+ "idea": "A Steward-driven villager split funds a fast Feudal Age and massed archers with a Men-at-Arms screen, then rations food properly while rams and siege break Town Centers. One victim at a time is hunted down to its last training building, with remembered buildings, refusal cooldowns and a map sweep for hidden remnants.",
+ "family": "barracks rush",
+ "kind": "improve",
+ "parents": [
+  "r0_001_barracks_rush"
+ ],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "effort": "medium",
+  "by": ""
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "r0_009_numbers_of_today_s_ai",
+ "name": "big boom siege push",
+ "idea": "Today's AI with more Villagers and Town Centers, no Castles, managers or forts, and the saved resources put into a larger army with many more rams. It waits for 20 soldiers, rarely retreats, and pushes on to the last building.",
+ "family": "numbers of today's AI",
+ "kind": "improve",
+ "parents": [
+  "reference"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "low",
+  "by": ""
+ }
+}

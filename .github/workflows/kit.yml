@@ -1,0 +1,69 @@
+name: guest kit
+
+# Builds the image guests write their AIs with, for x86-64 and arm64, and tries the kit where they work: on a Mac with Colima,
+# on arm64 and on x86-64. By hand, or when the kit itself changes; never for a pull request. The images are the run's artifacts.
+on:
+  push:
+    branches: [main]
+    paths: [game.tar.xz, tool, try.sh, .github/workflows/kit.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: kit
+  cancel-in-progress: true
+
+jobs:
+  image:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { persist-credentials: false }
+      - id: engine
+        run: echo "id=$(head -1 engine.txt)" >> "$GITHUB_OUTPUT"
+      - run: test "$(sha256sum game.tar.xz | cut -c1-16)" = "$(head -1 engine.txt)" && mkdir game && tar xf game.tar.xz -C game
+      - run: docker build -f game/ai/league/guest/Dockerfile -t aoeworld-ai-kit:${{ matrix.arch }} game
+      - run: docker save aoeworld-ai-kit:${{ matrix.arch }} | gzip > image.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: { name: 'guest-kit-${{ matrix.arch }}-${{ steps.engine.outputs.id }}', path: image.tar.gz, retention-days: 90, compression-level: 0 }
+
+  try:
+    needs: image
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - if: runner.os == 'macOS'
+        run: brew install colima docker
+      - run: git clone --quiet --depth 1 https://github.com/${{ github.repository }} ~/aoeworld-ai
+      - run: sh ~/aoeworld-ai/try.sh
+      - if: always()
+        run: cat ~/aoeworld-ai/.work/start.log; docker logs aoeworld-ai-kit
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: { name: 'same-${{ matrix.runner }}', path: ~/aoeworld-ai/same.txt, retention-days: 90 }
+
+  compare:
+    needs: try
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - run: |
+          gh run download ${{ github.run_id }} -p 'same-*'
+          tail -n +1 same-*/same.txt
+          test "$(cat same-*/same.txt | sort -u | wc -l)" = 1 || echo '::warning::the same game went differently on different processors'

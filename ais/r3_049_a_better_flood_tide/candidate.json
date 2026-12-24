@@ -1,0 +1,17 @@
+{
+ "id": "r3_049_a_better_flood_tide",
+ "name": "Flood Ledger",
+ "idea": "Flood Tide's growing towns and five hosts, but the town now keeps a ledger of the one thing it owes itself next and saves for an age only when the price is near. Fields, wood and gold crews, early Town Centers and refuge under roofs keep the town growing through raids so the flood can actually leave.",
+ "family": "feudal archers",
+ "kind": "improve",
+ "parents": [
+  "r2_032_a_better_famine_and_flood_fi"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "effort": "medium",
+  "by": ""
+ }
+}

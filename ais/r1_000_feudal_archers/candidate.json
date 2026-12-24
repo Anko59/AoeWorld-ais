@@ -1,0 +1,15 @@
+{
+ "id": "r1_000_feudal_archers",
+ "name": "Woodline hunters",
+ "idea": "The seated Steward runs the Villagers while the AI steers his weights and rushes to the Feudal Age. One army of Archers behind Men-at-Arms picks a single realm, circles its Town Center outside the arrows and shoots everybody who comes out to work, so that realm earns nothing. Rams then break the Town Center, and the army stays on that realm until its last known building is gone before it turns to the next.",
+ "family": "feudal archers",
+ "kind": "scratch",
+ "parents": [],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

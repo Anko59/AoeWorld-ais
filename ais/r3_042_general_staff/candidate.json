@@ -1,0 +1,15 @@
+{
+ "id": "r3_042_general_staff",
+ "name": "Field Marshals",
+ "idea": "Mine stone during the climb to Castle Age and raise a General beside the training yards. Each General recruits a mixed army, then takes it after one rival\u2019s towns while a successor guards the fields and raises the next army. Separate fronts let us keep conquering without sending new soldiers across the map one by one.",
+ "family": "general staff",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "by": ""
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "r1_019_a_better_better_knight_wave",
+ "name": "Guarded Knight Wave",
+ "idea": "Feudal archers guard the workers while farms and an early Market finance the Castle Age. A home reserve stays behind as the knight and ram army destroys enemy production and scouts hunt the survivors.",
+ "family": "knight wave",
+ "kind": "improve",
+ "parents": [
+  "r1_004_a_better_knight_wave"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "by": ""
+ }
+}

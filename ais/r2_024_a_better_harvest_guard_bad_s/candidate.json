@@ -1,0 +1,17 @@
+{
+ "id": "r2_024_a_better_harvest_guard_bad_s",
+ "name": "Harvest Ledger",
+ "idea": "The town keeps a ledger of the one building it owes itself next: fields first come up to a small floor, then the Steward plants nothing, reseeds are refunded and spare gold buys timber until that building stands. It saves for an age only when the price is near at the present income, so a poor start keeps making Villagers; it looks for forests from every Town Center, and a town boxed in on closed ground bridges its way out. Once grown it keeps two soldiers for five Villagers. Up to three hosts then each hunt one realm down to its last Villager while a guard and towers cover the fields.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r1_017_a_better_iron_tide"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

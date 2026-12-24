@@ -1,0 +1,15 @@
+{
+ "id": "r2_031_counter_everything",
+ "name": "Read the Ranks",
+ "idea": "Scouts keep a count of each rival's troops and production buildings. The town trains from its own roster to fill gaps against the most immediate threats, and the army steers each troop toward favorable fights while its rams take down the buildings that keep a rival alive.",
+ "family": "counter everything",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "by": ""
+ }
+}

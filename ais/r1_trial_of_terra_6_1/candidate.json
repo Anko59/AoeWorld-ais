@@ -1,0 +1,17 @@
+{
+ "id": "r1_trial_of_terra_6_1",
+ "name": "Gather the flock",
+ "idea": "The standard brain runs the realm while idle villagers gather nearby sheep and deer early. This adds food from animals the steward otherwise overlooks and supports continued growth.",
+ "family": "barracks rush",
+ "kind": "improve",
+ "parents": [
+  "r0_001_barracks_rush"
+ ],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "by": ""
+ }
+}

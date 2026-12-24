@@ -1,0 +1,17 @@
+{
+ "id": "r1_trial_of_haiku_5_5",
+ "name": "Second Bell with gather memory",
+ "idea": "It keeps the Second Bell barracks rush as it is, and changes how idle Villagers pick work. When the engine refuses a gather order, such as an occupied farm, that node is held back for 30 seconds, and the idle Villager takes the nearest free node or wood instead of repeating the same refused order every decision. Idle workers were the first economic loss in earlier games, so keeping them working should feed the rush with more soldiers.",
+ "family": "barracks rush",
+ "kind": "improve",
+ "parents": [
+  "r0_001_barracks_rush"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

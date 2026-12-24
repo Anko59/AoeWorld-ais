@@ -1,0 +1,15 @@
+{
+ "id": "r1_008_knight_wave",
+ "name": "Relays of Knights",
+ "idea": "The Steward keeps the town growing while sheep, farms and market trades fund a direct climb to Castle Age. Knights assemble in waves, relieve the force already fighting, and cut down exposed production first, with rams for the strongholds and mounted scouts to find survivors.",
+ "family": "knight wave",
+ "kind": "scratch",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "by": ""
+ }
+}

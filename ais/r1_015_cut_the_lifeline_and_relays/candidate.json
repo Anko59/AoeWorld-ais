@@ -1,0 +1,18 @@
+{
+ "id": "r1_015_cut_the_lifeline_and_relays",
+ "name": "Knight lifeline",
+ "idea": "Build a strong economy and send waves of knights with siege support. Keep attacking one realm, prioritizing its town centers and training buildings before clearing its remaining structures.",
+ "family": "trial of Sol 6.2",
+ "kind": "combine",
+ "parents": [
+  "r1_trial_of_sol_6_2",
+  "r1_008_knight_wave"
+ ],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "by": ""
+ }
+}

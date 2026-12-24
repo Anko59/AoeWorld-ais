@@ -1,0 +1,18 @@
+{
+ "id": "r3_045_knight_wave_harvest_and_thre",
+ "name": "Three Harvest Lances",
+ "idea": "Farms and fresh camps feed a Knight or bow army, with towers and Castles covering the exposed towns. A home reserve stays behind as up to three armies attack separate rivals and hunt down the workers who escape.",
+ "family": "knight wave",
+ "kind": "combine",
+ "parents": [
+  "r2_039_guarded_knight_wave_and_harv",
+  "r2_029_harvest_guard_and_bell_and_l"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "by": ""
+ }
+}
