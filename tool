@@ -162,14 +162,14 @@ answer() {
     sleep 1
     count=$((count + 1))
   done
-  say "Not finished yet: $(cat $WORK/doing 2>/dev/null). Run ./tool wait"
+  say "Not finished yet: $(cat $WORK/doing 2>/dev/null), for $(cat $WORK/waited 2>/dev/null || echo 0) seconds so far. This is normal, nothing is wrong: compiling takes a minute or a few, a large game over an hour. Run ./tool wait again, as often as it takes. Do not end your work before the answer is here."
 }
 
 ask() {
   [ ! -f $WORK/request ] || { say "Your last request is still running. Run ./tool wait"; return 1; }
   rm -f $WORK/answer
   printf '%s\0' "$@" > $WORK/request.new && mv $WORK/request.new $WORK/request
-  answer 6
+  answer 45
 }
 
 main() {
@@ -177,10 +177,10 @@ main() {
     start) start ;;
     doctor) doctor ;;
     update) git pull --ff-only && say "Up to date. Run ./tool start again." ;;
-    wait) answer "${2:-8}" ;;
-    check | play | losses | games | query | state | notes | submit | status | same) ask "$@" ;;
+    wait) answer "${2:-45}" ;;
+    check | copy | play | losses | games | query | state | notes | submit | status | same) ask "$@" ;;
     *) say "usage: ./tool start | doctor | update     (for you, in a Terminal)"
-       say "       ./tool check | play [opponent] [duel|ffa4|ffa8|ffa20] | wait [seconds] | losses [id] | games [id]"
+       say "       ./tool check | copy <id> | play [opponent] [duel|ffa4|ffa8|ffa20] | wait [seconds] | losses [id] | games [id]"
        say "       ./tool query <game> \"SELECT ...\" | state <game> <minute> <realm> | notes | submit | status" ;;
   esac
 }
