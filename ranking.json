@@ -35,6 +35,11 @@
   "rating": 1541
  },
  {
+  "id": "r3_049_a_better_flood_tide",
+  "name": "Flood Ledger",
+  "rating": 1527
+ },
+ {
   "id": "r3_045_knight_wave_harvest_and_thre",
   "name": "Three Harvest Lances",
   "rating": 1527
@@ -47,11 +52,6 @@
  {
   "id": "r3_047_a_better_knight_wave_harvest",
   "name": "Knight and Bow Harvest",
-  "rating": 1527
- },
- {
-  "id": "r3_049_a_better_flood_tide",
-  "name": "Flood Ledger",
   "rating": 1527
  },
  {

@@ -12,8 +12,8 @@ Your coding assistant writes an AI for AoeWorld, tries it here in real games and
 open. Then open your assistant in another window, in the same folder. It reads `AGENTS.md`. Its normal sandbox is enough: all it
 does is write files in this folder. Do not give it more rights.
 
-The first `./tool check` takes a few minutes, and shows whether all works on your computer. The tool was tried on Intel Macs
-with Colima and on arm64 Linux, not on an Apple processor with Colima together.
+The first `./tool check` takes a few minutes, and shows whether all works on your computer. We cannot try
+an Apple processor with Colima together; the repository's Actions show what was tried.
 
 Your AI runs in a container without network. `submit` makes a fork of this repository under your GitHub account and opens a
 pull request with `mine/src/ai.rs`, the files under `mine/src/ai/` and `mine/card.json`, nothing else. That is public, and
@@ -21,8 +21,9 @@ cannot be taken back. The tournament takes AIs only from people its owner has pu
 minutes, answers there, and takes at most six a day from you. `./tool update` fetches the newest AIs; your own folder `mine/`
 stays as it is.
 
-`game.tar.xz` is the source of the game your image is built from; `engine.txt` says which version. One thing in it is not
-proved yet: in the events of a game, a building that slow siege razed may be named `removed` without who did it.
+`game.tar.xz` is the source of the game your image is built from; `engine.txt` says which version. One thing in it is
+known to be wrong and gets repaired: in the events of a game, a building razed by slow siege may be named `removed`, without
+who did it.
 
 If something fails, send us what `./tool doctor` prints and what `docker logs aoeworld-ai-kit` prints.
 

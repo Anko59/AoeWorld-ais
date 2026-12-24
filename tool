@@ -67,7 +67,7 @@ doctor() {
     else say "ok: containers, with $memory MB of memory"; fi
     if docker image inspect "$IMAGE" >/dev/null 2>&1; then
       say "ok: the tournament's image is here"
-      if docker run --rm --network none -v "$HERE:/kit" "$IMAGE" test -f /kit/image.txt 2>/dev/null; then say "ok: containers see this folder"
+      if docker run --rm --network none -v "$HERE:/kit" "$IMAGE" test -f /kit/engine.txt 2>/dev/null; then say "ok: containers see this folder"
       else bad "containers do not see this folder." "colima stop && colima start --mount \"$HERE:w\""; fi
       free=$(docker run --rm --network none "$IMAGE" df -Pm /league | awk 'NR==2 {print $4}')
       [ "${free:-0}" -gt 3000 ] || bad "containers have only ${free:-0} MB of disk left." "docker system prune"
@@ -123,16 +123,25 @@ send() {
   echo "commit $commit"
 }
 
+runs() { [ "$(docker inspect -f '{{.State.Running}}' $NAME 2>/dev/null)" = true ]; }
+
 start() {
   doctor || return 1
   fetch_image || return 1
   docker rm -f $NAME >/dev/null 2>&1
-  rm -f $WORK/request $WORK/network $WORK/said $WORK/alive
-  docker run -d --rm --init --name $NAME --network none --cap-drop ALL --security-opt no-new-privileges \
+  rm -f $WORK/request $WORK/network $WORK/said $WORK/alive $WORK/ready
+  docker run -d --init --name $NAME --network none --cap-drop ALL --security-opt no-new-privileges \
     --user "$(id -u):$(id -g)" -v "$HERE:/kit" "$IMAGE" >/dev/null || return 1
   trap 'docker rm -f $NAME >/dev/null 2>&1; rm -f $WORK/alive; say "Stopped."; exit 0' INT TERM HUP
+  while [ ! -f $WORK/ready ]; do
+    sleep 1
+    runs && continue
+    docker logs $NAME 2>&1 | tail -20
+    say "PROBLEM: the container ended at once. Please send us the lines above."
+    return 1
+  done
   say "READY. Leave this window open and work with your assistant in another one. Ctrl-C stops it."
-  while docker inspect $NAME >/dev/null 2>&1; do
+  while runs; do
     count=0
     while [ $count -lt 15 ]; do
       [ ! -f $WORK/network ] || network "$(cat $WORK/network)"
@@ -140,6 +149,7 @@ start() {
       count=$((count + 1))
     done
   done
+  docker logs $NAME 2>&1 | tail -20
   say "PROBLEM: the container ended. Repair it with: ./tool start"
   return 1
 }
