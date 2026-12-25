@@ -1,0 +1,15 @@
+{
+ "id": "r3_062_horse_archer",
+ "name": "Arrow and Hoof",
+ "idea": "A wide many-Town-Center economy pays for an army of horse archers, lancers and light riders with rams. Every rider weighs the fight around him several times a second: he stays only where his side is stronger, steps away from foot soldiers between shots, and hunts bows and workers, so it should lose fewer men per fight than armies that march in and stand.",
+ "family": "horse archer",
+ "kind": "scratch",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 4.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

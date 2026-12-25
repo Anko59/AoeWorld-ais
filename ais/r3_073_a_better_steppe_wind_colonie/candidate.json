@@ -1,0 +1,17 @@
+{
+ "id": "r3_073_a_better_steppe_wind_colonie",
+ "name": "Steppe Wind, Home Guard",
+ "idea": "Steppe Wind that guards before it booms: schools are paid before fields until one soldier stands beside every third Villager, camps stay near the towns, idle farms get farmers, and horse archers leave home only as a large pack. It should stop losing its woodcutters and its army piece by piece.",
+ "family": "horse archer",
+ "kind": "improve",
+ "parents": [
+  "r3_059_a_better_steppe_wind"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

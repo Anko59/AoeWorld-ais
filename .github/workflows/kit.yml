@@ -51,10 +51,11 @@ jobs:
     steps:
       - if: runner.os == 'macOS'
         run: brew install colima docker
-      - run: git clone --quiet --depth 1 https://github.com/${{ github.repository }} ~/aoeworld-ai
+      - run: git clone --quiet --depth 1 --branch ${{ github.ref_name }} https://github.com/${{ github.repository }} ~/aoeworld-ai
       - run: sh ~/aoeworld-ai/try.sh
+        env: { AOE_KIT_BRANCH: '${{ github.ref_name }}' }
       - if: always()
-        run: cat ~/aoeworld-ai/.work/start.log; docker logs aoeworld-ai-kit
+        run: cat ~/aoeworld-ai/.work/start.log; docker logs aoeworld-ai-kit; cat ~/aoeworld-ai/.work/watch.log
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with: { name: 'same-${{ matrix.runner }}', path: ~/aoeworld-ai/same.txt, retention-days: 90 }
 

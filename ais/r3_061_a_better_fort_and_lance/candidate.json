@@ -7,7 +7,7 @@
  "parents": [
   "r3_051_harvest_ledger_and_knight_wa"
  ],
- "state": "trial",
+ "state": "active",
  "decision_hz": 2.0,
  "author": {
   "model": "deepseek/deepseek-v4.1-flash-1214",

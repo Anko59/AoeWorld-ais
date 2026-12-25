@@ -2,6 +2,7 @@
 # The AI tournament's tool for guests (README.md). Plain sh: a Mac has no newer bash and no GNU tools.
 # Your assistant only writes requests into .work and reads the answers there, so its sandbox needs no change.
 # `start` runs in a Terminal of yours: it keeps the container going and does what needs the network.
+FROM=$(pwd -P)
 cd "$(dirname "$0")" || exit 1
 HERE=$(pwd -P)
 WORK=.work
@@ -9,6 +10,7 @@ STATE=$HOME/.aoeworld-ai-kit  # what this program writes itself: not in this fol
 GAME=Anko59/AoeWorld  # the public results are there
 HOME_REPO=Anko59/AoeWorld-ais  # this folder came from there, and AIs go there
 NAME=aoeworld-ai-kit
+PORT=8377  # as in watch.py
 [ -d $WORK ] || mkdir $WORK
 
 say() { printf '%s\n' "$*"; }
@@ -93,7 +95,7 @@ fetch_image() {
   say "Fetching the tournament's image for $arch, about 1 GB. This is done once."
   rm -rf "$STATE/image" && mkdir "$STATE/image"
   run=$(gh api "repos/$HOME_REPO/actions/artifacts?name=guest-kit-$arch-$ENGINE" --jq \
-    '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == "main" and .workflow_run.head_repository_id == .workflow_run.repository_id)][0].workflow_run.id')
+    '[.artifacts[] | select(.expired | not) | select(.workflow_run.head_branch == "'"${AOE_KIT_BRANCH:-main}"'" and .workflow_run.head_repository_id == .workflow_run.repository_id)][0].workflow_run.id')
   case "$run" in "" | null) say "PROBLEM: there is no image for this version. Run ./tool update; if it says the same after an hour, please tell us."; return 1 ;; esac
   gh run download "$run" -R $HOME_REPO -n "guest-kit-$arch-$ENGINE" -D "$STATE/image" || { say "PROBLEM: the image could not be fetched. Repair it with: ./tool start"; return 1; }
   docker load -i "$STATE/image/image.tar.gz" && docker tag "aoeworld-ai-kit:$arch" "$IMAGE"
@@ -142,7 +144,7 @@ start() {
   docker rm -f $NAME >/dev/null 2>&1
   rm -f $WORK/request $WORK/network $WORK/alive $WORK/ready
   docker run -d --init --name $NAME --network none --cap-drop ALL --security-opt no-new-privileges \
-    --user "$(id -u):$(id -g)" -e "AOE_LOGIN=$(cat "$STATE/login")" -v "$HERE:/kit:ro" -v "$HERE/$WORK:/kit/$WORK" \
+    --user "$(id -u):$(id -g)" -e "AOE_LOGIN=$(cat "$STATE/login")" -e "AOE_ENGINE=$ENGINE" -v "$HERE:/kit:ro" -v "$HERE/$WORK:/kit/$WORK" \
     -v "$HERE/mine:/kit/mine" -v "$HERE/games:/kit/games" "$IMAGE" >/dev/null || return 1
   trap 'docker rm -f $NAME >/dev/null 2>&1; rm -f $WORK/alive; say "Stopped."; exit 0' INT TERM HUP
   while [ ! -f $WORK/ready ]; do
@@ -163,6 +165,57 @@ start() {
   done
   docker logs $NAME 2>&1 | tail -20
   say "PROBLEM: the container ended. Repair it with: ./tool start"
+  return 1
+}
+
+# Shows a recorded game in your browser. For you, in a Terminal: it starts a container that has a port, on this computer only, and in which
+# no AI runs. The recording is taken only from its own place and the art only read: neither can be a link that an assistant left there.
+watch() {
+  game=$(printf '%s' "$1" | tr -cd 'A-Za-z0-9-')
+  place=$(ls -d "$WORK/recordings"/*/"$game" 2>/dev/null | tail -1)
+  if [ -z "$game" ] || [ ! -f "$place/orders.jsonl.gz" ]; then
+    say "Which game? The last $(ls -d "$WORK/recordings"/*/* 2>/dev/null | wc -l | tr -d ' ') games of ./tool play can be watched:"
+    ls -d "$WORK/recordings"/*/* 2>/dev/null | sed 's|.*/|   |'
+    return 1
+  fi
+  [ "$(cd "$place" && pwd -P)" = "$HERE/$place" ] && [ -z "$(find "$place" "$HERE/maps" -type l)" ] || { say "PROBLEM: $place or maps has a link to another place."; return 1; }
+  image
+  made=$(basename "$(dirname "$place")" | tr -cd 0-9a-f)
+  docker image inspect "aoeworld-ai-kit:$made" >/dev/null 2>&1 || {
+    [ "$made" = "$ENGINE" ] || { say "PROBLEM: this game was played on an older version, whose image is gone. Play a new one: only its own version can show it."; return 1; }
+    say "PROBLEM: the tournament's image is not here. Repair it with: ./tool start"; return 1; }
+  set --  # the art, as docker's words
+  case "$ART" in "" | /*) ;; *) ART=$FROM/$ART ;; esac
+  if [ -n "$ART" ]; then
+    [ ! -d "$ART/local-assets" ] || ART=$ART/local-assets
+    [ -d "$ART/packs" ] || { say "PROBLEM: $ART has no folder packs: that is not the game's art."; return 1; }
+    set -- -v "$(cd "$ART" && pwd -P):/league/watch/local-assets:ro"
+  fi
+  docker rm -f $NAME-watch >/dev/null 2>&1
+  trap 'docker rm -f $NAME-watch >/dev/null 2>&1; say "Stopped."; exit 0' INT TERM HUP
+  docker run -d --init --name $NAME-watch -p "127.0.0.1:$PORT:$PORT" --cap-drop ALL --security-opt no-new-privileges --user "$(id -u):$(id -g)" \
+    -v "$HERE/maps:/kit/maps:ro" -v "$HERE/$place:/game:ro" "$@" "aoeworld-ai-kit:$made" python3 -m league.guest.watch >/dev/null || {
+    docker rm -f $NAME-watch >/dev/null 2>&1; say "PROBLEM: the container did not start. If its port $PORT is taken, close what uses it."; return 1; }
+  while :; do
+    page=$(docker logs $NAME-watch 2>/dev/null | sed -n 's/^PAGE //p')
+    [ -z "$page" ] || break
+    [ "$(docker inspect -f '{{.State.Running}}' $NAME-watch 2>/dev/null)" = true ] || {
+      docker logs $NAME-watch 2>&1 | tail -20; docker rm -f $NAME-watch >/dev/null 2>&1
+      say "PROBLEM: the game's server ended at once. Please send us the lines above."; return 1; }
+    sleep 1
+  done
+  if docker logs $NAME-watch 2>/dev/null | grep -q '^ART no'; then
+    [ -z "$ART" ] || say "PROBLEM: containers do not see $ART: it must be in your home folder, with everything that was in the archive."
+    say "Without the game's art all is drawn as plain figures."
+  fi
+  say "READY: http://127.0.0.1:$PORT$page"
+  say "Pause, speed and the minute to go to are in the panel on the page. Ctrl-C here ends it."
+  if command -v open >/dev/null 2>&1; then open "http://127.0.0.1:$PORT$page"
+  elif command -v xdg-open >/dev/null 2>&1; then xdg-open "http://127.0.0.1:$PORT$page" >/dev/null 2>&1; fi
+  while [ "$(docker inspect -f '{{.State.Running}}' $NAME-watch 2>/dev/null)" = true ]; do sleep 2; done
+  docker logs $NAME-watch 2>&1 | tail -5
+  docker rm -f $NAME-watch >/dev/null 2>&1
+  say "The game's server ended."
   return 1
 }
 
@@ -188,10 +241,11 @@ main() {
   case "$1" in
     start) start ;;
     doctor) doctor ;;
+    watch) ART=$3; watch "$2" ;;
     update) git pull --ff-only && say "Up to date. Run ./tool start again." ;;
     wait) answer "${2:-45}" ;;
     check | copy | play | losses | games | query | state | notes | submit | status | same) ask "$@" ;;
-    *) say "usage: ./tool start | doctor | update     (for you, in a Terminal)"
+    *) say "usage: ./tool start | doctor | update | watch <game> [folder with the game's art]     (for you, in a Terminal)"
        say "       ./tool check | copy <id> | play [opponent] [duel|ffa4|ffa8|ffa20] | wait [seconds] | losses [id] | games [id]"
        say "       ./tool query <game> \"SELECT ...\" | state <game> <minute> <realm> | notes | submit | status" ;;
   esac

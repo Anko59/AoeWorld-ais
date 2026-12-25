@@ -1,0 +1,15 @@
+{
+ "id": "r3_076_feudal_archers",
+ "name": "Arrow Storm",
+ "idea": "Fast Feudal Age into a mass of Archers behind a few spears, who go from one of the nearest rival's wood lines, mines and mills to the next, always outside his arrows, and step back between two shots so that infantry hardly reaches them. At home fields, camps and the next Lumber Camp are paid first, so the town keeps growing while the neighbour starves. The same realm is then finished with rams under a cloud of crossbows, a Town Center of ours rises on its ground, and up to five hosts carry on from there.",
+ "family": "feudal archers",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

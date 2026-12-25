@@ -1,0 +1,15 @@
+{
+ "id": "r3_066_infantry_tide",
+ "name": "Infantry Tide",
+ "idea": "No Range and no Stable: the town goes from Barracks, Blacksmith and Market straight to upgraded swordsmen, who cost food and hardly any gold, the one thing every rich realm runs out of. The first dozen raid the nearest neighbour in the Feudal Age, and from then on every full company follows without a pause, with spears against riders and a few rams. A crew raises Barracks right behind the biggest host and new towns on conquered ground, so the tide starts a short walk from the next victim.",
+ "family": "infantry tide",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

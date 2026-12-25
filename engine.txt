@@ -1,2 +1,2 @@
-d98c310d3f4cb976
-AoeWorld commit 000475aff8bf4dcfd285fad46e92b32b1d04398a, with the league and kit of f0a37a471
+cfff0f0c5bb0fa60
+AoeWorld commit 000475aff8bf4dcfd285fad46e92b32b1d04398a, with the league and kit of 219550b53

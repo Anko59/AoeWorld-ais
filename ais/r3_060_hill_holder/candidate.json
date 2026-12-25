@@ -1,0 +1,15 @@
+{
+ "id": "r3_060_hill_holder",
+ "name": "Hill Holder",
+ "idea": "A growing mixed army learns which ground wins its fights, then holds nearby high ground and narrow approaches instead of feeding attacks uphill. It pulls back to a proven strong slope when outnumbered, lets the enemy come to it, and pushes on to production buildings after winning there.",
+ "family": "hill holder",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

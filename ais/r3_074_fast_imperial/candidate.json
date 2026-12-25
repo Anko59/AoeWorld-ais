@@ -1,0 +1,15 @@
+{
+ "id": "r3_074_fast_imperial",
+ "name": "Fast Imperial Keep",
+ "idea": "The Steward makes Villagers while the town pays for Feudal, Castle and Imperial Age in order, pausing his training only while an age is being saved for. Soldiers stay home as a small guard until the Imperial army is large, then one army marches on the nearest known building. Research is sorted by priority and always leaves the next age's price in stock.",
+ "family": "fast imperial",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

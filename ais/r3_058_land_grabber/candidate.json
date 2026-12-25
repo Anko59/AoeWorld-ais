@@ -5,7 +5,7 @@
  "family": "land grabber",
  "kind": "scratch",
  "parents": [],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "gpt-6-luna",
