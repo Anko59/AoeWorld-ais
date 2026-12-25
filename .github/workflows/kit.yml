@@ -1,11 +1,13 @@
 name: guest kit
 
 # Builds the image guests write their AIs with, for x86-64 and arm64, and tries the kit where they work: on a Mac with Colima,
-# on arm64 and on x86-64. By hand, or when the kit itself changes; never for a pull request. The images are the run's artifacts.
+# on arm64 and on x86-64. When the kit itself changes, every two months, or by hand; never for a pull request. The images are the run's artifacts.
 on:
   push:
     branches: [main]
     paths: [game.tar.xz, tool, try.sh, .github/workflows/kit.yml]
+  schedule:
+    - cron: '17 3 1 */2 *'  # the images are kept for 90 days
   workflow_dispatch:
 
 permissions:

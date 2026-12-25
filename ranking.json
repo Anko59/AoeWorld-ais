@@ -12,52 +12,87 @@
  {
   "id": "r2_029_harvest_guard_and_bell_and_l",
   "name": "Three Lances",
-  "rating": 1595
+  "rating": 1596
  },
  {
   "id": "r1_018_second_bell_rebuilt_and_bett",
   "name": "Bell and Lance",
-  "rating": 1582
+  "rating": 1576
  },
  {
   "id": "r3_043_a_better_harvest_ledger",
   "name": "Harvest Ledger, Iron Harvest",
-  "rating": 1564
+  "rating": 1572
  },
  {
   "id": "r2_040_horse_archer",
   "name": "Steppe Wind",
-  "rating": 1557
+  "rating": 1570
  },
  {
-  "id": "r2_031_counter_everything",
-  "name": "Read the Ranks",
-  "rating": 1541
+  "id": "r3_051_harvest_ledger_and_knight_wa",
+  "name": "Fort and Lance",
+  "rating": 1562
  },
  {
   "id": "r3_049_a_better_flood_tide",
   "name": "Flood Ledger",
-  "rating": 1527
+  "rating": 1549
  },
  {
-  "id": "r3_044_many_small_raids",
-  "name": "Many Small Raids",
-  "rating": 1527
- },
- {
-  "id": "r3_045_knight_wave_harvest_and_thre",
-  "name": "Three Harvest Lances",
-  "rating": 1527
+  "id": "r3_055_a_better_harvest_ledger_iron",
+  "name": "Counter-blow Harvest",
+  "rating": 1546
  },
  {
   "id": "r3_047_a_better_knight_wave_harvest",
   "name": "Knight and Bow Harvest",
-  "rating": 1527
+  "rating": 1543
+ },
+ {
+  "id": "r2_031_counter_everything",
+  "name": "Read the Ranks",
+  "rating": 1534
+ },
+ {
+  "id": "r3_041_a_better_harvest_ledger",
+  "name": "Bastion Ledger",
+  "rating": 1533
+ },
+ {
+  "id": "g_anko59_5874691b",
+  "name": "Finishing Harvest",
+  "rating": 1531
+ },
+ {
+  "id": "r3_044_many_small_raids",
+  "name": "Many Small Raids",
+  "rating": 1531
+ },
+ {
+  "id": "r3_045_knight_wave_harvest_and_thre",
+  "name": "Three Harvest Lances",
+  "rating": 1531
+ },
+ {
+  "id": "r3_054_vulture",
+  "name": "Carrion Watch",
+  "rating": 1529
+ },
+ {
+  "id": "r3_050_siege_train",
+  "name": "Siege Train, Every Building",
+  "rating": 1522
  },
  {
   "id": "r3_042_general_staff",
   "name": "Field Marshals",
-  "rating": 1520
+  "rating": 1521
+ },
+ {
+  "id": "r3_046_one_deadly_ball",
+  "name": "One Deadly Ball",
+  "rating": 1507
  },
  {
   "id": "reference",
@@ -65,8 +100,8 @@
   "rating": 1500
  },
  {
-  "id": "r3_041_a_better_harvest_ledger",
-  "name": "Bastion Ledger",
-  "rating": 1499
+  "id": "r3_052_counter_everything",
+  "name": "Counter Ledger",
+  "rating": 1484
  }
 ]

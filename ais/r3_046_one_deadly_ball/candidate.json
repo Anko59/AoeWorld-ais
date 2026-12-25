@@ -1,0 +1,15 @@
+{
+ "id": "r3_046_one_deadly_ball",
+ "name": "One Deadly Ball",
+ "idea": "The whole field army musters, marches and fights as one body, and only attacks a realm when its remembered strength is clearly inferior. It stays on that realm, drives straight through the Town Center and then removes every remaining way to train units.",
+ "family": "one deadly ball",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

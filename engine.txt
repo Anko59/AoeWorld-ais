@@ -1,2 +1,2 @@
-f6fbd10488e5b36e
-AoeWorld commit 000475aff8bf4dcfd285fad46e92b32b1d04398a (pushed, not merged), with the files of this kit
+6dcecd025196f729
+AoeWorld commit 000475aff8bf4dcfd285fad46e92b32b1d04398a, with the league and kit of pull request 2649

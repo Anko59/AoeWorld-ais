@@ -1,0 +1,15 @@
+{
+ "id": "r3_050_siege_train",
+ "name": "Siege Train, Every Building",
+ "idea": "A farm-and-Steward town pays for its first rams before anything else in the Castle Age and sends them out with an infantry escort. In front of an enemy base every building gets its own party, nearest first: rams take forts and workshops while the escort splits over the soft buildings, so a whole base falls at once instead of one house at a time.",
+ "family": "siege train",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "r3_055_a_better_harvest_ledger_iron",
+ "name": "Counter-blow Harvest",
+ "idea": "Iron Harvest's growing towns behind a wall of soldiers owed by the clock and many Castles whose bowmen shoot from inside. Nobody marches early: the army goes out when it is far superior, or at once, as a counter-blow, against the realm whose raid has just broken at our gate. A town rich in gold without wood pays its Market before any other plank, so poor starts keep growing.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r3_043_a_better_harvest_ledger"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

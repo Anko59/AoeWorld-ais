@@ -1,0 +1,15 @@
+{
+ "id": "r3_052_counter_everything",
+ "name": "Counter Ledger",
+ "idea": "The realm counts the fighters its eyes have seen of each rival for ninety seconds, and every fighter it can train is priced against that count with the public class table, range and cost. The army launches only when its counted strength matches the rivals it knows, goes for the nearest production building, retreats when a counted enemy force near it is stronger, and sweeps the map for the last building. Rams take the buildings. It should win because each unit it trains is chosen against what it has actually seen rather than a fixed roster.",
+ "family": "counter everything",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

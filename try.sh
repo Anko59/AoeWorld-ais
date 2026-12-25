@@ -3,8 +3,8 @@
 # fixed game whose result must be the same on every processor. There is no GitHub login here, so the name is given.
 set -eu
 cd "$(dirname "$0")"
-mkdir -p .work mine
-echo guest-kit-ci > .work/login
+mkdir -p .work ~/.aoeworld-ai-kit
+echo guest-kit-ci > ~/.aoeworld-ai-kit/login
 if command -v colima >/dev/null; then
   if ./tool doctor; then echo "doctor did not notice that Colima is not started"; exit 1; fi
   colima start --cpu 3 --memory 6 --disk 40

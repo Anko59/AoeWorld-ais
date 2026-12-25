@@ -1,0 +1,15 @@
+{
+ "id": "r3_056_diplomat",
+ "name": "Common cause",
+ "idea": "Offers alliances to other realms while keeping a nearby enemy as the focus of a concentrated army. It expands its economy and settles captured ground to sustain long campaigns.",
+ "family": "diplomat",
+ "kind": "scratch",
+ "parents": [],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "by": ""
+ }
+}

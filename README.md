@@ -15,7 +15,8 @@ does is write files in this folder. Do not give it more rights.
 The first `./tool check` takes a few minutes, and shows whether all works on your computer. We cannot try
 an Apple processor with Colima together; the repository's Actions show what was tried.
 
-Your AI runs in a container without network. `submit` makes a fork of this repository under your GitHub account and opens a
+All AIs run in a container without network, and there each program is confined: it can read nothing of yours and write nothing.
+What your assistant can change is this folder, the program `tool` included; `git status` shows whether it did. `submit` makes a fork of this repository under your GitHub account and opens a
 pull request with `mine/src/ai.rs`, the files under `mine/src/ai/` and `mine/card.json`, nothing else. That is public, and
 cannot be taken back. The tournament takes AIs only from people its owner has put on a list; it reads your pull request within
 minutes, answers there, and takes at most six a day from you. `./tool update` fetches the newest AIs; your own folder `mine/`

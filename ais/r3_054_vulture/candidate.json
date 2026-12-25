@@ -1,0 +1,15 @@
+{
+ "id": "r3_054_vulture",
+ "name": "Carrion Watch",
+ "idea": "Scouts watch rival armies and send our reserve against a town when a battle has left it exposed. When a raid on our land breaks, the defenders follow the survivors back to their trainers. Settlers and a new garrison turn cleared towns into bases for the next campaign.",
+ "family": "vulture",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "by": ""
+ }
+}

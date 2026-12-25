@@ -1,0 +1,18 @@
+{
+ "id": "r3_051_harvest_ledger_and_knight_wa",
+ "name": "Fort and Lance",
+ "idea": "Harvest Ledger pays for a Feudal guard and a Stable while advancing to Castle Age. A stone crew fortifies the towns, freeing Knights and rams to attack one rival at a time. A reserve sized by recent raids calls back only the nearest troops it needs, so a small raid cannot turn the whole wave around.",
+ "family": "one deadly ball",
+ "kind": "combine",
+ "parents": [
+  "r2_024_a_better_harvest_guard_bad_s",
+  "r2_039_guarded_knight_wave_and_harv"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "by": ""
+ }
+}

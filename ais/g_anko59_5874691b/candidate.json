@@ -1,0 +1,17 @@
+{
+ "id": "g_anko59_5874691b",
+ "name": "Finishing Harvest",
+ "idea": "Build a resilient expanding economy and protect it with a mixed army, adding inexpensive infantry when gold runs short. Campaigns favor vulnerable realms with fewer known training buildings so they can be eliminated before they recover.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r2_024_a_better_harvest_guard_bad_s"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "GPT-6",
+  "effort": "",
+  "by": "Anko59"
+ }
+}
