@@ -1,0 +1,15 @@
+{
+ "id": "r3_072_planner",
+ "name": "Deadline Commander",
+ "idea": "An explicit dated agenda reserves food, wood, gold and stone for Villagers, ages, production buildings and each attack wave before optional spending. Scouting and battle losses move the army and expansion deadlines, while persistent waves finish one realm's trainers before choosing the next.",
+ "family": "planner",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "r3_078_barracks_rush",
+ "name": "Two Barracks Raiders",
+ "idea": "Two Barracks in the first minutes and Militia sent at the nearest neighbour's workers while it has no army, reinforced without a pause; soldiers stay out of Town Center arrows and burn camps and new military buildings. After the rush the standard economy AI takes over the realm.",
+ "family": "barracks rush",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

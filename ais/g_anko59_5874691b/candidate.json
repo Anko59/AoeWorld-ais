@@ -7,7 +7,7 @@
  "parents": [
   "r2_024_a_better_harvest_guard_bad_s"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "GPT-6",

@@ -1,0 +1,18 @@
+{
+ "id": "r3_063_three_harvest_lances_and_car",
+ "name": "Frontier Lances",
+ "idea": "Up to three armies strike rivals weakened by recent battles while a reserve guards the farms. Settlers with an escort claim unoccupied forests and mines as well as fallen towns. New towns train reinforcements and keep the army growing when the home woods run out.",
+ "family": "knight wave",
+ "kind": "combine",
+ "parents": [
+  "r3_045_knight_wave_harvest_and_thre",
+  "r3_054_vulture"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "high",
+  "by": ""
+ }
+}

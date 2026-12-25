@@ -8,7 +8,7 @@
   "r2_024_a_better_harvest_guard_bad_s",
   "r2_039_guarded_knight_wave_and_harv"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 2.0,
  "author": {
   "model": "gpt-6.3-astra",

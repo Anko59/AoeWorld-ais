@@ -1,0 +1,18 @@
+{
+ "id": "r3_075_iron_harvest_ledger_and_land",
+ "name": "Ledger and Land",
+ "idea": "Iron Harvest Ledger's town and war joined to Land Grabber's appetite for ground: settlers found new Town Centers on unclaimed forests and mines as soon as the guard allows it, without waiting for a rival to fall. More towns mean more wood, gold and Villagers, and a small army is always paid before the next building, so the land that is taken is also held.",
+ "family": "one deadly ball",
+ "kind": "combine",
+ "parents": [
+  "r3_053_a_better_harvest_ledger_iron",
+  "r3_058_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

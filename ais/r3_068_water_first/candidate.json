@@ -1,0 +1,15 @@
+{
+ "id": "r3_068_water_first",
+ "name": "Tide Lord",
+ "idea": "Flood Ledger's growing towns and five hosts, now with real water power: Docks and fishing boats wherever there is fish, armed warships that own the shore, and transports that land soldiers on shores no land army can walk to. On dry maps the water layer does nothing, so the land game loses no time.",
+ "family": "water first",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "effort": "medium",
+  "by": ""
+ }
+}

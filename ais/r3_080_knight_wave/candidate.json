@@ -1,0 +1,15 @@
+{
+ "id": "r3_080_knight_wave",
+ "name": "Lance Relay",
+ "idea": "Rush the Castle Age behind a small feudal screen, then keep every Stable producing heavy cavalry. Successive growing waves finish the weakest known realm while a reserve and scouts protect the economy and find the next base.",
+ "family": "knight wave",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

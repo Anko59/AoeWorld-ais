@@ -1,0 +1,17 @@
+{
+ "id": "r3_067_a_better_knight_and_bow_harv",
+ "name": "Harvest Vanguard",
+ "idea": "Keeps a real Feudal guard and food reserve before expanding, then launches only strength-checked Knight-and-bow armies with siege support. Town expansion, marketed stone, farm recovery and persistent production targeting turn survival into conquest instead of repeated small waves.",
+ "family": "knight wave",
+ "kind": "improve",
+ "parents": [
+  "r3_047_a_better_knight_wave_harvest"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

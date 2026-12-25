@@ -54,6 +54,7 @@ Run these from this folder, exactly as written. They need no network and no cont
 - `./tool wait` waits up to 45 seconds for the answer of the last request; `./tool wait 300` five minutes. The work goes on by
   itself: compiling takes a minute or a few and that is normal. Repeat `wait` until it answers, twenty times if need be. One request at a time. Never finish your work while a request
   still runs: an AI whose `check` you did not see say READY may not even compile.
+- `./tool watch <game>` is for the person, in a Terminal: it shows one of the last ten played games in a browser. Tell them which game is worth it.
 - `./tool losses [id]` tells how an AI lost its last games. `./tool games` lists your own games.
 - `./tool query <game> "SELECT ..."` asks one of your games anything (SQLite, read only, 200 rows). `player` is the realm's
   number, a minute 600 ticks. Tables: `realm_of` (player, ai, place, fitness); `orders` (tick, player, name, result, units,

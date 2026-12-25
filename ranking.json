@@ -2,112 +2,182 @@
  {
   "id": "r2_024_a_better_harvest_guard_bad_s",
   "name": "Harvest Ledger",
-  "rating": 1626
+  "rating": 1628
  },
  {
   "id": "r2_039_guarded_knight_wave_and_harv",
   "name": "Knight Wave Harvest",
-  "rating": 1619
- },
- {
-  "id": "r3_051_harvest_ledger_and_knight_wa",
-  "name": "Fort and Lance",
-  "rating": 1603
+  "rating": 1622
  },
  {
   "id": "r2_029_harvest_guard_and_bell_and_l",
   "name": "Three Lances",
-  "rating": 1595
- },
- {
-  "id": "r3_043_a_better_harvest_ledger",
-  "name": "Harvest Ledger, Iron Harvest",
-  "rating": 1578
+  "rating": 1591
  },
  {
   "id": "r3_045_knight_wave_harvest_and_thre",
   "name": "Three Harvest Lances",
-  "rating": 1574
- },
- {
-  "id": "r1_018_second_bell_rebuilt_and_bett",
-  "name": "Bell and Lance",
-  "rating": 1572
- },
- {
-  "id": "r3_054_vulture",
-  "name": "Carrion Watch",
-  "rating": 1569
- },
- {
-  "id": "r2_040_horse_archer",
-  "name": "Steppe Wind",
-  "rating": 1563
+  "rating": 1587
  },
  {
   "id": "r3_047_a_better_knight_wave_harvest",
   "name": "Knight and Bow Harvest",
-  "rating": 1558
- },
- {
-  "id": "g_anko59_5874691b",
-  "name": "Finishing Harvest",
-  "rating": 1548
+  "rating": 1573
  },
  {
   "id": "r3_055_a_better_harvest_ledger_iron",
   "name": "Counter-blow Harvest",
-  "rating": 1546
+  "rating": 1572
  },
  {
-  "id": "r2_031_counter_everything",
-  "name": "Read the Ranks",
-  "rating": 1539
+  "id": "r1_018_second_bell_rebuilt_and_bett",
+  "name": "Bell and Lance",
+  "rating": 1570
  },
  {
-  "id": "r3_053_a_better_harvest_ledger_iron",
-  "name": "Iron Harvest Ledger",
-  "rating": 1537
- },
- {
-  "id": "r3_057_steppe_wind_and_fort_and_lan",
-  "name": "Wind over the Forts",
-  "rating": 1536
+  "id": "r2_040_horse_archer",
+  "name": "Steppe Wind",
+  "rating": 1569
  },
  {
   "id": "r3_059_a_better_steppe_wind",
   "name": "Steppe Wind Colonies",
-  "rating": 1536
+  "rating": 1566
  },
  {
-  "id": "r3_050_siege_train",
-  "name": "Siege Train, Every Building",
-  "rating": 1535
+  "id": "r3_066_infantry_tide",
+  "name": "Infantry Tide",
+  "rating": 1566
  },
  {
-  "id": "r3_044_many_small_raids",
-  "name": "Many Small Raids",
-  "rating": 1530
+  "id": "r3_054_vulture",
+  "name": "Carrion Watch",
+  "rating": 1558
  },
  {
-  "id": "r3_041_a_better_harvest_ledger",
-  "name": "Bastion Ledger",
-  "rating": 1528
+  "id": "r3_076_feudal_archers",
+  "name": "Arrow Storm",
+  "rating": 1557
+ },
+ {
+  "id": "r3_073_a_better_steppe_wind_colonie",
+  "name": "Steppe Wind, Home Guard",
+  "rating": 1551
+ },
+ {
+  "id": "r3_057_steppe_wind_and_fort_and_lan",
+  "name": "Wind over the Forts",
+  "rating": 1546
+ },
+ {
+  "id": "r3_053_a_better_harvest_ledger_iron",
+  "name": "Iron Harvest Ledger",
+  "rating": 1546
  },
  {
   "id": "r3_049_a_better_flood_tide",
   "name": "Flood Ledger",
-  "rating": 1526
+  "rating": 1544
  },
  {
-  "id": "r3_042_general_staff",
-  "name": "Field Marshals",
+  "id": "r3_069_three_lances_and_fort_and_la",
+  "name": "Lances over Ledger",
+  "rating": 1543
+ },
+ {
+  "id": "r3_077_a_better_infantry_tide",
+  "name": "Shieldwall Tide",
+  "rating": 1542
+ },
+ {
+  "id": "r3_044_many_small_raids",
+  "name": "Many Small Raids",
+  "rating": 1541
+ },
+ {
+  "id": "r3_071_a_better_three_harvest_lance",
+  "name": "Reckoned Lances",
+  "rating": 1540
+ },
+ {
+  "id": "r3_067_a_better_knight_and_bow_harv",
+  "name": "Harvest Vanguard",
+  "rating": 1540
+ },
+ {
+  "id": "r3_063_three_harvest_lances_and_car",
+  "name": "Frontier Lances",
+  "rating": 1540
+ },
+ {
+  "id": "r3_065_a_better_knight_and_bow_harv",
+  "name": "Shielded Harvest",
+  "rating": 1540
+ },
+ {
+  "id": "r3_075_iron_harvest_ledger_and_land",
+  "name": "Ledger and Land",
+  "rating": 1540
+ },
+ {
+  "id": "r3_050_siege_train",
+  "name": "Siege Train, Every Building",
+  "rating": 1540
+ },
+ {
+  "id": "r3_080_knight_wave",
+  "name": "Lance Relay",
+  "rating": 1537
+ },
+ {
+  "id": "r3_061_a_better_fort_and_lance",
+  "name": "Fort and Lance, Three Hosts",
+  "rating": 1530
+ },
+ {
+  "id": "r3_064_tower_start",
+  "name": "Tower hold",
   "rating": 1523
  },
  {
-  "id": "r3_058_land_grabber",
-  "name": "Land Grabber",
+  "id": "r3_072_planner",
+  "name": "Deadline Commander",
+  "rating": 1523
+ },
+ {
+  "id": "r3_068_water_first",
+  "name": "Tide Lord",
+  "rating": 1520
+ },
+ {
+  "id": "r3_083_a_better_steppe_wind_home_gu",
+  "name": "Steppe Wind, Great Levy",
   "rating": 1516
+ },
+ {
+  "id": "r3_079_a_better_counter_blow_harves",
+  "name": "a better Counter-blow Harvest",
+  "rating": 1515
+ },
+ {
+  "id": "r3_078_barracks_rush",
+  "name": "Two Barracks Raiders",
+  "rating": 1508
+ },
+ {
+  "id": "r3_084_steward_realm",
+  "name": "Steward Kingdom",
+  "rating": 1508
+ },
+ {
+  "id": "r3_074_fast_imperial",
+  "name": "Fast Imperial Keep",
+  "rating": 1508
+ },
+ {
+  "id": "r3_060_hill_holder",
+  "name": "Hill Holder",
+  "rating": 1508
  },
  {
   "id": "reference",
@@ -117,6 +187,6 @@
  {
   "id": "r3_052_counter_everything",
   "name": "Counter Ledger",
-  "rating": 1488
+  "rating": 1492
  }
 ]

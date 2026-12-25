@@ -1,0 +1,18 @@
+{
+ "id": "r3_069_three_lances_and_fort_and_la",
+ "name": "Lances over Ledger",
+ "idea": "Three Lances' three-host war, Castles and farm-first town, strengthened by Fort and Lance's careful growth: ages are saved for only when the price is near at the current income, and the next Lumber Camp is found from every Town Center with a real approachable forest instead of one fixed home radius. A pair of Watch Towers rises from the starting stone when the town is raided, so poor starts keep their workers and their growth while the hosts go out.",
+ "family": "one deadly ball",
+ "kind": "combine",
+ "parents": [
+  "r2_029_harvest_guard_and_bell_and_l",
+  "r3_051_harvest_ledger_and_knight_wa"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "effort": "medium",
+  "by": ""
+ }
+}
