@@ -1,0 +1,18 @@
+{
+ "id": "r3_057_steppe_wind_and_fort_and_lan",
+ "name": "Wind over the Forts",
+ "idea": "Steppe Wind's Town Centers come first and Fort and Lance's ledger pays them, so the town never waits for a price that is far off; Castles, bowmen under the roofs and a guard measured by the last raids then hold it with as few men as possible. Horse archers and other bows shoot by the clock of their weapon beside lancers and rams in up to three hosts, and a raid at home calls back only the men it needs while the war goes on. Where an enemy Town Center falls a crew founds ours with its own schools, so each conquered realm makes the next one nearer.",
+ "family": "horse archer",
+ "kind": "combine",
+ "parents": [
+  "r2_040_horse_archer",
+  "r3_051_harvest_ledger_and_knight_wa"
+ ],
+ "state": "active",
+ "decision_hz": 4.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

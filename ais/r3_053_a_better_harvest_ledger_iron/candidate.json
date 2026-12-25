@@ -1,0 +1,17 @@
+{
+ "id": "r3_053_a_better_harvest_ledger_iron",
+ "name": "Iron Harvest Ledger",
+ "idea": "The town secures a Stable while entering Castle Age instead of spending the transition on more archers, then grows a mixed knight, bow and ram army. Defeated rivals are not attacked again until a measured stronger force is ready, while the existing farm, colony and reserve systems keep the home economy growing.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r3_043_a_better_harvest_ledger"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

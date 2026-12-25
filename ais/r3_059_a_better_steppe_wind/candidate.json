@@ -1,0 +1,17 @@
+{
+ "id": "r3_059_a_better_steppe_wind",
+ "name": "Steppe Wind Colonies",
+ "idea": "Steppe Wind's horse-archer town now fixes its wood economy with forests found from every Town Center, keeps growing to far more Villagers across up to eight Towns, and sends settler crews to found new Towns on conquered enemy Town Center sites. This lets the horde keep producing near the next enemy and out-scale large free-for-alls instead of starving at 200 Villagers.",
+ "family": "horse archer",
+ "kind": "improve",
+ "parents": [
+  "r2_040_horse_archer"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "effort": "medium",
+  "by": ""
+ }
+}

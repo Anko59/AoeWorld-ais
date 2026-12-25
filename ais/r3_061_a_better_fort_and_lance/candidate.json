@@ -1,0 +1,17 @@
+{
+ "id": "r3_061_a_better_fort_and_lance",
+ "name": "Fort and Lance, Three Hosts",
+ "idea": "Keeps Fort and Lance's farm-ledger economy, early guard, Market-funded Town Centers and Castles, but turns its single army into up to three independent hosts that each hunt one rival to its last trainer and split when one grows too large. Where an enemy Town Center falls, a settler crew founds a new town with its own Steward and local schools, so conquest feeds the next campaign instead of walking back across the map.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r3_051_harvest_ledger_and_knight_wa"
+ ],
+ "state": "trial",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "effort": "medium",
+  "by": ""
+ }
+}

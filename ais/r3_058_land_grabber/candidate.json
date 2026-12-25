@@ -1,0 +1,15 @@
+{
+ "id": "r3_058_land_grabber",
+ "name": "Land Grabber",
+ "idea": "Keeps Town Centers training, adds new towns beside resource clusters, and places a Tower near each town. A steady stream of infantry and archers protects the growing economy and pushes toward the nearest known enemy.",
+ "family": "land grabber",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "by": ""
+ }
+}

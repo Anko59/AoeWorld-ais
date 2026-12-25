@@ -1,2 +1,2 @@
-6dcecd025196f729
-AoeWorld commit 000475aff8bf4dcfd285fad46e92b32b1d04398a, with the league and kit of pull request 2649
+d98c310d3f4cb976
+AoeWorld commit 000475aff8bf4dcfd285fad46e92b32b1d04398a, with the league and kit of f0a37a471
