@@ -1,0 +1,18 @@
+{
+ "id": "r3_105_storm_and_tide_and_siege_tra",
+ "name": "Tide and Siege Train",
+ "idea": "Storm and Tide's town, bows and sword flood with Siege Train's way of taking towns: many rams go in alone against Town Centers and Castles while the swords wait outside the arrows and pull down what stands clear. Forts are only attacked with rams or a great crowd, so fewer men die to arrows.",
+ "family": "feudal archers",
+ "kind": "combine",
+ "parents": [
+  "r3_087_arrow_storm_and_infantry_tid",
+  "r3_094_siege_train"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "r3_118_infantry_tide",
+ "name": "Unbroken Tide",
+ "idea": "One line of swordsmen from the Feudal Age to the end: while the Town Center still studies the Castle Age, a first band of Men-at-Arms already burns the camps of the nearest neighbour outside his arrows, and from then on every finished company joins a host behind rams while crews raise Barracks right behind the front. The town of Iron Castle Tide pays each age and each better blade before the recruits, food-only riders join the swords when the enemy has many bows, and a roll call at the start tells how many rivals nobody has found yet, so scouts look for the next victim while the last one still",
+ "family": "infantry tide",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "r3_115_a_better_early_castle_tide_m",
+ "name": "Reckoned Castle Tide",
+ "idea": "An early Castle infantry tide that plans its Imperial Age and saves for it, divides its workers by what the next two minutes will cost, and lets the town grow only as fast as its army. It plays each fight through by unit kinds and counters before marching or retreating.",
+ "family": "infantry tide",
+ "kind": "improve",
+ "parents": [
+  "r3_091_a_better_shieldwall_tide"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

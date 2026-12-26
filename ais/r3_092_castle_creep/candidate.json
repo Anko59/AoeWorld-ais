@@ -1,0 +1,15 @@
+{
+ "id": "r3_092_castle_creep",
+ "name": "Castle Creep",
+ "idea": "A growing farm economy funds a stone crew that advances a linked chain of Towers and Castles toward one rival. Soldiers rally and train at the foremost stronghold, fighting under its arrows while new forward production carries the war to the enemy's last building.",
+ "family": "castle creep",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

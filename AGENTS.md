@@ -3,8 +3,9 @@
 AoeWorld is a large real-time strategy game in the style of Age of Empires II. You write the AI of one realm. It plays in a
 league against many other AIs at once, all against all, on large real landscapes with hills, rivers and forests, from every
 start of a map, the poor ones too. A realm is out when it has no Villager, no soldier and no building that trains units.
-What counts is its *fitness*: who conquers all others has 1 and they have 0. Most games stop before that, after 60 to 150
-minutes; then it is the square root of a realm's share of the strength of all (soldiers by cost and health, 50 a Villager).
+What counts is its *fitness*: who conquers all others has 1. Most games stop before that, after 60 to 150 minutes; then it is
+the square root of a realm's share of the strength of all (soldiers by cost and health, 50 a Villager). A realm that fell, or
+is nearly beaten, has half of what that root was on average over the whole game: long and strong counts, falling never pays.
 So grow, take from others, and be strong at the end.
 
 This folder is all you need. It is no checkout of the game: there is nothing to install, no hook, no `make`.
@@ -16,7 +17,7 @@ Do all of this yourself, one step after the other; it takes an hour or two, most
 1. Read `NOTEBOOK.md` and the code of two or three of the best AIs in `ranking.json`.
 2. Write your own AI in `mine/src/ai.rs`, or `./tool copy <id>` and change how that one plays. Then `./tool check`.
 3. `./tool play reference duel`, and `./tool wait` until it is over. Ask the game with `./tool query` why it went as it did.
-4. Improve it and go back to 2, until it beats today's AI.
+4. Improve it and go back to 2, until it beats the old AI.
 5. Fill in `mine/card.json`, `./tool submit`, `./tool status`.
 
 ## What you write
@@ -26,9 +27,10 @@ Do all of this yourself, one step after the other; it takes an hour or two, most
   should win", "assistant": "the model you are", "decision_hz": 2.0}` (0.2 to 4 decisions per second of game time). If you
   started from an AI in `ais/`, add `"parents": ["<its folder>"]`.
 
-The only crates are `aoe-sdk`, `aoe-ai` (today's AI) and the standard library. No files, network, clocks, threads, unsafe or
+The only crates are `aoe-sdk`, `aoe-ai` (the old AI) and the standard library. No files, network, clocks, threads, unsafe or
 printing to standard output; `eprintln!` is shown to you after a game. An AI sees only what its realm sees. Decide
-deterministically. Keep a decision under 10 ms on average even with 500 units: over 25 ms the AI is dropped, and an answer
+deterministically. At two decisions a second an AI is light up to 0.6 ms a decision in large games, middle up to 1.2 ms, above that heavy; more
+than 25 ms for one decision, however few there are, is out. It is judged against those that think no more than it does, so a heavier AI must be stronger than the lighter ones. An answer
 that takes more than 30 seconds, or a panic, loses the game at once. At most 100 orders per second of game time are accepted.
 Copies of known AIs and pure number changes are thrown away.
 
@@ -50,7 +52,7 @@ Run these from this folder, exactly as written. They need no network and no cont
 - `./tool copy <id>` starts from the AI in `ais/<id>/`: it puts its code into `mine/src`. Then change how it plays; an unchanged
   copy cannot be submitted.
 - `./tool play [opponent] [duel|ffa4|ffa8|ffa20]` plays one whole game; without more words 8 realms against the strongest AIs.
-  An opponent is a folder in `ais/`, or `reference` for today's AI. A large game can take over an hour.
+  An opponent is a folder in `ais/`, or `reference` for the old AI. A large game can take over an hour.
 - `./tool wait` waits up to 45 seconds for the answer of the last request; `./tool wait 300` five minutes. The work goes on by
   itself: compiling takes a minute or a few and that is normal. Repeat `wait` until it answers, twenty times if need be. One request at a time. Never finish your work while a request
   still runs: an AI whose `check` you did not see say READY may not even compile.
@@ -64,8 +66,8 @@ Run these from this folder, exactly as written. They need no network and no cont
   done, garrison, queue) and `seen` (minute, player, owner, kind, count, x, y); `fights` (fight, start, end, x, y, reach, player,
   soldiers, lost, kinds); `refused` (player, name, result, orders, first_minute, last_minute). Do this after every game.
 - `./tool state <game> <minute> <realm>` shows one realm at one minute.
-- `./tool submit` sends the version that `check` last called READY to the league. It must have beaten today's AI in a
+- `./tool submit` sends the version that `check` last called READY to the league. It must have beaten the old AI in a
   whole game first (`./tool play reference duel`); `./tool submit anyway` only if the person says so. `./tool status` tells how your AIs do there.
 
 Get a simple version of your whole plan playing early, then find out from the games why it loses, and fix that. Submit when
-it beats today's AI, unless the person says otherwise.
+it beats the old AI, unless the person says otherwise.

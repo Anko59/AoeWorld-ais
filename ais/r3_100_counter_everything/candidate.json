@@ -1,0 +1,15 @@
+{
+ "id": "r3_100_counter_everything",
+ "name": "Counter Ledger",
+ "idea": "A scout keeps riding from rival to rival and every enemy soldier seen is entered in a ledger by kind and realm. The combat tables turn that ledger into the cheapest counters, which decide what is trained, which schools rise and which upgrades are bought. Hosts work out the odds of each fight from the kinds on both sides before it starts, so they pick the realm they beat, strike the enemies they are good against and walk away from what beats them.",
+ "family": "counter everything",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

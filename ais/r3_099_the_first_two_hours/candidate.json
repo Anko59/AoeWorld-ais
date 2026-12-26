@@ -1,0 +1,17 @@
+{
+ "id": "r3_099_the_first_two_hours",
+ "name": "Timetable Ledger",
+ "idea": "Harvest Ledger with a soldier timetable: while it has fewer soldiers than the clock or the strongest neighbour asks for, training comes before further building. Whenever all schools are busy and stock is left it raises another, turns food without gold into light riders, and puts towers and Castles by its towns.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r3_043_a_better_harvest_ledger"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

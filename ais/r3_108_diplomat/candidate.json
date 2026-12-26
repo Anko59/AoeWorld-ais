@@ -1,0 +1,15 @@
+{
+ "id": "r3_108_diplomat",
+ "name": "Last Friend Standing",
+ "idea": "It offers every realm an alliance, keeps whoever accepts as a safe border and asks him to strike our victim with us; the friends are fought last, one by one. Against all others it has one war at a time: the host goes for the realm that is already fighting somebody else or whose raid has just broken at our gate, razes its Town Centers first because the conqueror of the last one inherits the realm, and turns round when a second realm attacks. Behind it the towns keep growing and cutting new forests long after the first ones are felled.",
+ "family": "diplomat",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 1.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

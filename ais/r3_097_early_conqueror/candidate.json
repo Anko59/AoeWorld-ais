@@ -1,0 +1,17 @@
+{
+ "id": "r3_097_early_conqueror",
+ "name": "Marching Foundry",
+ "idea": "A growing line of barracks turns food and a little gold into upgraded swordsmen, with pikes, riders and rams to match the enemy. Scouts choose a nearby weak town and the army closes up around its siege before breaking the defences, then hunts the survivors while settlers bring production forward. A separate guard keeps the farms working through raids.",
+ "family": "vulture",
+ "kind": "improve",
+ "parents": [
+  "r3_054_vulture"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ }
+}

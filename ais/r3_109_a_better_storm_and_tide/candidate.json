@@ -1,0 +1,17 @@
+{
+ "id": "r3_109_a_better_storm_and_tide",
+ "name": "Early Storm and Tide",
+ "idea": "Storm and Tide, but the Blacksmith and the Castle Age come before the big Archer band, so that the second town and the swordsmen's many Barracks stand earlier. A walking map of the town finds room for Barracks on closed forest ground, where the parent stood unarmed on a mountain of wood, and empty fields get farmers. Town and war decide in turns and share what they asked the world, so it thinks far less.",
+ "family": "feudal archers",
+ "kind": "improve",
+ "parents": [
+  "r3_087_arrow_storm_and_infantry_tid"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

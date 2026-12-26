@@ -27,7 +27,7 @@ asked() {
 }
 asked check
 echo "$said" | grep -q '^READY'
-asked play reference duel  # today's AI
+asked play reference duel  # the old AI
 echo "$said" | grep -q '^Place'
 game=$(echo "$said" | sed -n 's/.*of game \([a-z0-9-]*\):.*/\1/p')
 asked query "$game" "SELECT player, ai, place FROM realm_of"

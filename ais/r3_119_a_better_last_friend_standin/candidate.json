@@ -1,0 +1,17 @@
+{
+ "id": "r3_119_a_better_last_friend_standin",
+ "name": "Full Employment",
+ "idea": "Last Friend Standing with a labour office: every idle Villager gets the job the stores lack most, at a node he can reach, felled trees are struck off, and a new camp is founded at the next forest or mine when the old ones are used up. A town without planks sells stone or buys wood, and more Town Centers are founded earlier, so the same diplomat war is fought with a much larger economy.",
+ "family": "diplomat",
+ "kind": "improve",
+ "parents": [
+  "r3_108_diplomat"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

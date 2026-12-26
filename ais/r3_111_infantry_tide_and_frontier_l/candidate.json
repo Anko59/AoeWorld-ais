@@ -1,0 +1,18 @@
+{
+ "id": "r3_111_infantry_tide_and_frontier_l",
+ "name": "Tide with Frontier Economy",
+ "idea": "Infantry Tide's swordsman flood, fed by Frontier Lances' economy: Villagers keep growing past 240 with more Town Centers, and wood and gold are searched around every town, not only the first one. A conquered town therefore keeps the tide fed instead of counting itself dry and stopping. The army stays the cheapest strong force in the game, and an economy that grows with the map should outlast the rivals' armies.",
+ "family": "infantry tide",
+ "kind": "combine",
+ "parents": [
+  "r3_066_infantry_tide",
+  "r3_063_three_harvest_lances_and_car"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

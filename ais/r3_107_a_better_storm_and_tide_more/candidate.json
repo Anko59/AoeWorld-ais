@@ -1,0 +1,17 @@
+{
+ "id": "r3_107_a_better_storm_and_tide_more",
+ "name": "Storm and Tide, unstuck",
+ "idea": "The parent starved for food in a packed town: it kept sending Villagers to trees that were already felled, placed fields only within ten tiles of a Mill, and never built a Market although it held 26,000 wood. This version strikes out felled trees for fifteen minutes, searches wider for fields, and turns wood into bread at a Market when the larder is empty. Food first, then the army that the parent never got to train.",
+ "family": "feudal archers",
+ "kind": "improve",
+ "parents": [
+  "r3_087_arrow_storm_and_infantry_tid"
+ ],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

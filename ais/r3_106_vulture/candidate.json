@@ -1,0 +1,15 @@
+{
+ "id": "r3_106_vulture",
+ "name": "Carrion Counterpunch",
+ "idea": "A mobile reserve watches rival battles and finishes armies or workers when they collapse, then plants a town on the taken ground. Failed raids trigger an immediate pursuit, while cheap mixed production and defended colonies keep the vulture growing between kills.",
+ "family": "vulture",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 1.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

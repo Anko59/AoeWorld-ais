@@ -1,0 +1,17 @@
+{
+ "id": "r3_113_a_better_early_castle_tide",
+ "name": "Iron Castle Tide",
+ "idea": "Early Castle Tide reaches the Castle Age first and then stood there for an hour with rich gold and an empty larder. This one pays the Imperial Age and each better blade and mail before the recruits, turns idle gold into food for swordsmen, and sends no host against a Town Center or Castle without rams in front of it. Raids at home are met by a body of men that gathers first, and forests and mines are looked for from every town, so the biggest town also gets the best armed army.",
+ "family": "infantry tide",
+ "kind": "improve",
+ "parents": [
+  "r3_091_a_better_shieldwall_tide"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

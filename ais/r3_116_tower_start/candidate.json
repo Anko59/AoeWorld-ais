@@ -1,0 +1,15 @@
+{
+ "id": "r3_116_tower_start",
+ "name": "Tower Start",
+ "idea": "Villagers raise Watch Towers beside the enemy's wood and gold as soon as the Feudal Age comes, with a camp at each, so the enemy's workers are held off and our own gather there. The soldiers rally under the newest tower, meet every raid there, and only march on the nearest known enemy building when they are big enough. The Town Bell keeps the home Villagers alive while the army is away.",
+ "family": "tower start",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

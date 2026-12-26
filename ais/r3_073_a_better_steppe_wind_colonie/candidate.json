@@ -7,7 +7,7 @@
  "parents": [
   "r3_059_a_better_steppe_wind"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-sonnet-5-6",

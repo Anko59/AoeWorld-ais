@@ -1,0 +1,17 @@
+{
+ "id": "r3_121_a_better_last_friend_standin",
+ "name": "Villagers under roof",
+ "idea": "The parent's Villagers died in the open: in its lost games 60 of them fell to swords in minutes 34 to 40 while they walked on toward enemies standing in the fields, and the Town Centers had no room left. Villagers count 50 each in the score, so every Villager near a sword now runs under a roof with room (up to 40 tiles away, not beside the enemy), reserves that place until he is inside, and steps away from the blades when no roof has room. This keeps the strength that a raid cannot take back.",
+ "family": "diplomat",
+ "kind": "improve",
+ "parents": [
+  "r3_108_diplomat"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

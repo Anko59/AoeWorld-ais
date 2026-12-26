@@ -158,3 +158,15 @@ fn castle_blast_research_names_the_stock_unit_that_benefits() {
         .unwrap();
     assert_eq!(row.improves, [UnitKind::TrebuchetUnpacked]);
 }
+
+/// One row and the whole table say the same about every technology.
+#[test]
+fn a_single_technology_is_its_row_of_the_table() {
+    let table = rules::technologies();
+    assert!(!table.is_empty());
+    for tech in Tech::ALL {
+        let row = table.iter().find(|row| row.tech == tech);
+        assert_eq!(rules::technology(tech), row);
+    }
+    assert_eq!(rules::technologies(), table);
+}

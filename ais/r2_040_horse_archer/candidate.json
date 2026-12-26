@@ -5,7 +5,7 @@
  "family": "horse archer",
  "kind": "scratch",
  "parents": [],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 4.0,
  "author": {
   "model": "claude-opus-5-6",

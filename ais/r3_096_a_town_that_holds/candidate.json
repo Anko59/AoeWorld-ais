@@ -1,0 +1,17 @@
+{
+ "id": "r3_096_a_town_that_holds",
+ "name": "Gatehouse Guard",
+ "idea": "Build a guarded entrance toward the neighbour and defend it with a growing army of upgraded swordsmen, spears and bows. Fill nearby towers, Castles and Town Centers as the enemy closes, repair them during the fight and keep the reserve under their arrows. After a raid breaks, send a fresh army back to its source while new towns feed the next wave.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r3_043_a_better_harvest_ledger"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ }
+}

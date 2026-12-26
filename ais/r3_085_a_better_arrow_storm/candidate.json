@@ -7,7 +7,7 @@
  "parents": [
   "r3_076_feudal_archers"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-haiku-5-5",

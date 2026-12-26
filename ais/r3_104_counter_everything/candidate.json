@@ -1,0 +1,15 @@
+{
+ "id": "r3_104_counter_everything",
+ "name": "Counted Tide",
+ "idea": "A swordsman flood that counts every enemy soldier it sees and trains the cheapest answer: Pikemen for riders, Skirmishers and light riders for bowmen, swords for everything else. A scout keeps visiting the rivals, each host marches at the realm its present mix beats and turns round when the odds are bad, and Town Centers are only stormed behind battering rams, because arrows from forts killed more of the parent's men than any enemy army.",
+ "family": "counter everything",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

@@ -2,6 +2,7 @@
 //! trial and error. They are the same tables the server charges from.
 use crate::model::{BuildingKind, Stockpile, Tech, UnitKind};
 use aoe_simulation as sim;
+use std::sync::OnceLock;
 
 mod civilisation;
 mod production;
@@ -156,6 +157,21 @@ pub struct Technology {
 }
 
 pub fn technologies() -> Vec<Technology> {
+    technology_table().to_vec()
+}
+
+/// One row of [`technologies`], without a copy of the whole table.
+pub fn technology(tech: Tech) -> Option<&'static Technology> {
+    technology_table().iter().find(|row| row.tech == tech)
+}
+
+/// Built once: a planner asks for it in every decision, and each row looks at every unit.
+fn technology_table() -> &'static [Technology] {
+    static ROWS: OnceLock<Vec<Technology>> = OnceLock::new();
+    ROWS.get_or_init(read_technologies)
+}
+
+fn read_technologies() -> Vec<Technology> {
     sim::TECH_RULES
         .iter()
         .filter_map(|row| {

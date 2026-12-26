@@ -1,0 +1,15 @@
+{
+ "id": "r3_102_siege_train",
+ "name": "Castle rams, nearest first",
+ "idea": "A steady town reaches the Castle Age early and then sends a train of Battering Rams with a spear escort. Forts are broken by rams from outside their arrows, every other building is razed close up, and the train turns back when the field is lost instead of walking home through it.",
+ "family": "siege train",
+ "kind": "scratch",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

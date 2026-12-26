@@ -1,0 +1,17 @@
+{
+ "id": "r3_101_a_better_wall_and_arrows",
+ "name": "Wall and Arrows: Combined Arms",
+ "idea": "Keeps the farm-backed town and kiting bows, but makes production, defence and conquest one plan. A cached world census funds soldiers before surplus building, answers visible cavalry with spears, garrisons threatened towns, and commits whole hosts to finish one enemy at a time.",
+ "family": "infantry tide",
+ "kind": "improve",
+ "parents": [
+  "r3_093_shieldwall_tide_and_steppe_h"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

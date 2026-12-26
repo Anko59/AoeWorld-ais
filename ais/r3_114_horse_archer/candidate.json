@@ -1,0 +1,15 @@
+{
+ "id": "r3_114_horse_archer",
+ "name": "Steppe Lancer",
+ "idea": "A fast Steward economy fields massed cavalry archers, with food-only riders as a fallback. Every horse archer is led by its reload clock: focus archers and workers, kite blades, and stay outside Castle arrows while the pack hunts production to the last building.",
+ "family": "horse archer",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

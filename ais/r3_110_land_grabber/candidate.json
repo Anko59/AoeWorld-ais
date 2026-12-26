@@ -1,0 +1,15 @@
+{
+ "id": "r3_110_land_grabber",
+ "name": "Land Grabber",
+ "idea": "Surveys the whole known map for wood, gold and stone and sends several settler crews at once to found Town Centers on the best sites, each with a Watch Tower and camps; all of them train Villagers without end. Cheap swords and spears from ever more Barracks then overrun the nearest realm, razing its Town Centers first.",
+ "family": "land grabber",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

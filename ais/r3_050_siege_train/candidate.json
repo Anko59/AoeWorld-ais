@@ -5,7 +5,7 @@
  "family": "siege train",
  "kind": "scratch",
  "parents": [],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-sonnet-5-6",

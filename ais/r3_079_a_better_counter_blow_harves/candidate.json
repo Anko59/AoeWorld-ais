@@ -7,7 +7,7 @@
  "parents": [
   "r3_055_a_better_harvest_ledger_iron"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-haiku-5-5",

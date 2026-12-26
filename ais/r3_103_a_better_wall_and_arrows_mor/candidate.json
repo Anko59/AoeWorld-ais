@@ -1,0 +1,17 @@
+{
+ "id": "r3_103_a_better_wall_and_arrows_mor",
+ "name": "War Council",
+ "idea": "Every fight is played through in numbers before a man moves: each rival and each size of host is tried out on paper and only a won plan marches, a host stands, joins its tail or goes home by whichever ends best, and every raid at home gets just the men who beat it. The town is planned four minutes ahead: what will be trained, sown and built has a price in each resource, the hands are divided by it before the store is empty, and axes, collars and barrows are bought when they pay for themselves. The schools make whichever man strengthens the army most against what the neighbours were seen to hav",
+ "family": "infantry tide",
+ "kind": "improve",
+ "parents": [
+  "r3_093_shieldwall_tide_and_steppe_h"
+ ],
+ "state": "active",
+ "decision_hz": 4.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

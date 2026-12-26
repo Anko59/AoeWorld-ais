@@ -7,7 +7,7 @@
  "parents": [
   "r2_024_a_better_harvest_guard_bad_s"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 2.0,
  "author": {
   "model": "deepseek/deepseek-v4.1-flash-1214",
