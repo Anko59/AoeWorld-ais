@@ -22,6 +22,18 @@ cannot be taken back. The tournament takes AIs only from people its owner has pu
 minutes, answers there, and takes at most six a day from you. `./tool update` fetches the newest AIs; your own folder `mine/`
 stays as it is.
 
+## Watch a game
+
+The last ten games of `./tool play` can be watched in your browser. This one is for you, in a Terminal:
+
+    ./tool watch mine-3 ~/aoeworld-art
+
+It opens a page that only this computer reaches: the whole map, pause, speed, and a field for the minute to go to. To make a film, record your
+screen. The folder is the original game's art, which is not in this public repository and must not get into it; keep it in your home folder,
+outside this one. It is only read. Without it all is drawn as plain figures. The server that shows the game runs in a container of its own; no AI
+runs there. Tried by GitHub's machines are the server, the page's files and ten minutes of a game on x86-64, on arm64 and on a Mac with Colima; nobody has yet
+looked at the picture on a Mac.
+
 `game.tar.xz` is the source of the game your image is built from; `engine.txt` says which version. One thing in it is
 known to be wrong and gets repaired: in the events of a game, a building razed by slow siege may be named `removed`, without
 who did it.

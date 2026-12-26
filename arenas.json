@@ -345,6 +345,84 @@
     480,
     480
    ]
+  },
+  {
+   "name": "Cyprus and Cilicia",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    700,
+    1520,
+    480,
+    480
+   ],
+   "water": true
+  },
+  {
+   "name": "Marmara and the Straits",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    880,
+    900,
+    480,
+    480
+   ],
+   "water": true
+  },
+  {
+   "name": "Irish Sea",
+   "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+   "cut": [
+    250,
+    500,
+    480,
+    480
+   ],
+   "water": true
+  }
+ ],
+ "ffa50": [
+  {
+   "name": "Corsica and the Ligurian Sea",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    300,
+    1100,
+    768,
+    768
+   ],
+   "water": true
+  },
+  {
+   "name": "Aegean and Marmara",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    420,
+    900,
+    768,
+    768
+   ],
+   "water": true
+  },
+  {
+   "name": "British Isles",
+   "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+   "cut": [
+    200,
+    440,
+    768,
+    768
+   ],
+   "water": true
+  },
+  {
+   "name": "Central Anatolia",
+   "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+   "cut": [
+    600,
+    600,
+    768,
+    768
+   ]
   }
  ]
 }

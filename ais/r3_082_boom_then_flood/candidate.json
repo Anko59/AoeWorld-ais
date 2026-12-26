@@ -1,0 +1,15 @@
+{
+ "id": "r3_082_boom_then_flood",
+ "name": "Counter Flood",
+ "idea": "A farm-backed Steward economy keeps several Town Centers and every military queue busy, while recent enemy composition chooses spears, bows, cavalry or siege. Large sticky campaigns finish one realm at a time, with a home guard and continuous reinforcement so the flood never becomes a trickle.",
+ "family": "boom then flood",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

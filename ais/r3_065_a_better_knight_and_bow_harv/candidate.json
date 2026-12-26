@@ -1,0 +1,17 @@
+{
+ "id": "r3_065_a_better_knight_and_bow_harv",
+ "name": "Shielded Harvest",
+ "idea": "Workers shelter near their fields, and towns facing raids fund defenders before they expand. Scouts size up nearby armies so knights, bows and rams can destroy enemy training buildings while a reserve protects the towns.",
+ "family": "knight wave",
+ "kind": "improve",
+ "parents": [
+  "r3_047_a_better_knight_wave_harvest"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "by": ""
+ }
+}

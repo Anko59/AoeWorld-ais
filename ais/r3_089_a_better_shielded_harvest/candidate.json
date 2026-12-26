@@ -1,0 +1,17 @@
+{
+ "id": "r3_089_a_better_shielded_harvest",
+ "name": "Shielded Harvest, Mines and Cap",
+ "idea": "The parent stopped growing at 4 Town Centers because its population cap, its four Mining Camp limit and a 4 percent stone share left stone at 75 and gold near zero for 50 minutes. This version lets the cap rise with every Town Center, allows eight Mining Camps and gives stone a real share from the Feudal Age, so Castles, Town Centers and Knights get paid. It should keep up with the best economies, but the army code is unchanged and still loses its first big fights, so this is only the first half of the fix.",
+ "family": "knight wave",
+ "kind": "improve",
+ "parents": [
+  "r3_065_a_better_knight_and_bow_harv"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

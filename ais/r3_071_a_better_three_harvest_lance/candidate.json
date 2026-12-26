@@ -1,0 +1,17 @@
+{
+ "id": "r3_071_a_better_three_harvest_lance",
+ "name": "Reckoned Lances",
+ "idea": "Three Harvest Lances with a war ledger: scouts look at a rival's town before any army marches, a rival nobody has seen counts as strong as the usual realm of that minute, and a host that loses more than it kills breaks off instead of being fed small lots. At home a guard owed by the clock comes before further schools and towns, because the parent died with six to twelve soldiers at minute 35. What this saves becomes upgraded Knights, colonies on conquered or free ground and a larger army at the end.",
+ "family": "knight wave",
+ "kind": "improve",
+ "parents": [
+  "r3_045_knight_wave_harvest_and_thre"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

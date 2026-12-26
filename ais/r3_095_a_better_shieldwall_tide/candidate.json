@@ -1,0 +1,17 @@
+{
+ "id": "r3_095_a_better_shieldwall_tide",
+ "name": "Shieldwall Tide, food and farms fixed",
+ "idea": "The parent's army and economy hold until minute 120, but its food ran at 300 while wood piled up to 7,500 unspent, and farm sites were refused for lack of ground. This version buys food at the Market whenever food falls under 500, sells the surplus of wood at any price above 10 when it passes 2,000, and searches for field sites out to eight tiles beyond the Mill. Food should keep the swords training, which is what decides a time-limit game.",
+ "family": "infantry tide",
+ "kind": "improve",
+ "parents": [
+  "r3_077_a_better_infantry_tide"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

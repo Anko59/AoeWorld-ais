@@ -1,0 +1,15 @@
+{
+ "id": "r3_094_siege_train",
+ "name": "Siege Train under Steward",
+ "idea": "The Steward runs the fields while a train of rams with a swordsman and spear escort takes enemy bases apart, nearest building first. Rams strike the forts, the escort holds outside their arrows and pulls down the rest.",
+ "family": "siege train",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 1.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

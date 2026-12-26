@@ -1,0 +1,17 @@
+{
+ "id": "r3_079_a_better_counter_blow_harves",
+ "name": "a better Counter-blow Harvest",
+ "idea": "Take the AI in `parent/` (already copied to `src/`) and make a clearly better one out of it. First find out\nwhy it loses: `parent/games.txt` tells its last lost games, `tool losses` more of them. Then change what loses\nthem: how it decides, what it never does, what it wastes. Keep what wins. Turning a few numbers is not enough.",
+ "family": "one deadly ball",
+ "kind": "improve",
+ "parents": [
+  "r3_055_a_better_harvest_ledger_iron"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "id": "r3_093_shieldwall_tide_and_steppe_h",
+ "name": "Wall and Arrows",
+ "idea": "The sword flood of Shieldwall Tide gets the town of Steppe Harvest: new Town Centers follow a wall of men owed by the clock instead of one soldier for two Villagers, and the Castle and Imperial Ages are really saved for. Swordsmen for food and a little gold hold the front and take down the forts, while horse archers, Crossbowmen or Skirmishers behind them shoot, step back and shoot again. Hosts that bleed walk home whole, and Barracks rise behind the front.",
+ "family": "infantry tide",
+ "kind": "combine",
+ "parents": [
+  "r3_077_a_better_infantry_tide",
+  "r3_081_counter_blow_harvest_and_ste"
+ ],
+ "state": "active",
+ "decision_hz": 4.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

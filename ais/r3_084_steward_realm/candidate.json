@@ -1,0 +1,15 @@
+{
+ "id": "r3_084_steward_realm",
+ "name": "Steward Kingdom",
+ "idea": "Stewards in the Town Centers run Villagers, fields, camps and Houses, steered only by their sliders, with up to five towns and three Stewards. All other decisions go into one war host that takes a realm apart building by building while a guard answers raids at home.",
+ "family": "steward realm",
+ "kind": "scratch",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

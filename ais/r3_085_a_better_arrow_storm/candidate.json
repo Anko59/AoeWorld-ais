@@ -1,0 +1,17 @@
+{
+ "id": "r3_085_a_better_arrow_storm",
+ "name": "Arrow Storm, wood first",
+ "idea": "The parent's bowmen hold until the forests near home are felled; then the town cannot pay the hundred wood for its next Lumber Camp or Market, so its gold piles up and its farms stop. This version sets aside the wood for a missing Lumber Camp before anything else is paid, looks for trees as far as 125 tiles from every Town Center when the wood runs dry, and counts Villagers still walking to a roof as holding its place, so raided workers are not refused. The army and the bow clock are kept as they were, so the economy outlives the fights.",
+ "family": "feudal archers",
+ "kind": "improve",
+ "parents": [
+  "r3_076_feudal_archers"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

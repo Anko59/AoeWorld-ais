@@ -1,0 +1,17 @@
+{
+ "id": "r3_083_a_better_steppe_wind_home_gu",
+ "name": "Steppe Wind, Great Levy",
+ "idea": "Steppe Wind's fast-growing colonies no longer let schools wait for gold: whenever food and wood pile up, Ranges, Barracks and Stables turn them into Skirmishers, pikes and light riders beside the horse archers. Up to four hosts then each break a different realm, while a guard sized by the strongest recent raid stays home and outnumbered foot bowmen shoot from under the roofs. Early on, idle gold becomes swordsmen and wood goes to the first Range before more camps, so the town is not naked at minute 25.",
+ "family": "horse archer",
+ "kind": "improve",
+ "parents": [
+  "r3_073_a_better_steppe_wind_colonie"
+ ],
+ "state": "dropped",
+ "decision_hz": 4.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

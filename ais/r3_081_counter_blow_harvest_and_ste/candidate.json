@@ -1,0 +1,18 @@
+{
+ "id": "r3_081_counter_blow_harvest_and_ste",
+ "name": "Steppe Harvest",
+ "idea": "Counter-blow Harvest's ledger town, manned roofs and large late hosts, with the army of Steppe Wind: horse archers where the people has them, and every bowman, at home and abroad, shoots, steps back while his weapon reloads and shoots again. Nobody guards, builds or gathers under the arrows of an enemy fort far from home. A town without trees lives from its gold and the Market, then plants its second Town Center in a forest, and when the woods are gone it buys planks for fields before soldiers.",
+ "family": "one deadly ball",
+ "kind": "combine",
+ "parents": [
+  "r3_055_a_better_harvest_ledger_iron",
+  "r3_073_a_better_steppe_wind_colonie"
+ ],
+ "state": "active",
+ "decision_hz": 4.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

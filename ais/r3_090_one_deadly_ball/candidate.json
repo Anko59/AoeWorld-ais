@@ -1,0 +1,15 @@
+{
+ "id": "r3_090_one_deadly_ball",
+ "name": "One Deadly Ball",
+ "idea": "A resilient expanding economy feeds one army, never scattered raids. The whole host musters, fights only favourable engagements, then stays on one victim until its Town Center and last trainer are gone.",
+ "family": "one deadly ball",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}

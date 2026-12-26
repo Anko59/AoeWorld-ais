@@ -1,0 +1,15 @@
+{
+ "id": "r3_088_many_small_raids",
+ "name": "Swarm of Packs",
+ "idea": "The built-in Steward runs the town while cheap fast riders are cut into many packs, each striking its own Villagers and camps and riding off before a stronger force arrives. A guard stays home; the packs starve rivals and then burn their buildings.",
+ "family": "many small raids",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

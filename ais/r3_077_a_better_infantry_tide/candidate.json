@@ -1,0 +1,17 @@
+{
+ "id": "r3_077_a_better_infantry_tide",
+ "name": "Shieldwall Tide",
+ "idea": "Keeps the cheap swordsman flood but adds food-only outriders for starts where gold and timber run out. Armies keep a third of their strength home, rally intact after bloody or two-front fights instead of feeding replacements, and expand only behind a real soldier reserve.",
+ "family": "infantry tide",
+ "kind": "improve",
+ "parents": [
+  "r3_066_infantry_tide"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "mistralai/mistral-5-flash",
+  "effort": "medium",
+  "by": ""
+ }
+}
