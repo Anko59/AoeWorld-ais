@@ -8,7 +8,7 @@
   "r2_039_guarded_knight_wave_and_harv",
   "r2_029_harvest_guard_and_bell_and_l"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "gpt-6.2-sol",

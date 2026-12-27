@@ -1,0 +1,17 @@
+{
+ "id": "r3_145_a_better_foreseen_castle_tid",
+ "name": "Shelter ring and town bells",
+ "idea": "The parent's late war dies at home: its Town Centers and Castles stand walled in by Barracks and Houses, so sheltering units cannot reach them, and only the first Town Center ever rings its bell. This keeps a free apron of two tiles around every shelter, and rings the bell at any Town Center a raid threatens, so the Villagers of each town run under its roofs.",
+ "family": "infantry tide",
+ "kind": "improve",
+ "parents": [
+  "r3_127_a_better_iron_castle_tide_mo"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

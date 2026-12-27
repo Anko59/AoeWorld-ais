@@ -1,0 +1,17 @@
+{
+ "id": "r3_139_a_better_last_friend_standin",
+ "name": "Castle Crossfire",
+ "idea": "It saves gold for a better army while villagers keep growing the town, using nearby realms\u2019 discoveries to time its upgrades. It builds castles across likely approaches, fills them as enemies approach, and fights under their arrows before sending the survivors after the enemy\u2019s Town Centers.",
+ "family": "diplomat",
+ "kind": "improve",
+ "parents": [
+  "r3_108_diplomat"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ }
+}

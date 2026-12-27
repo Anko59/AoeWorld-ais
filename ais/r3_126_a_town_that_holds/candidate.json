@@ -1,0 +1,15 @@
+{
+ "id": "r3_126_a_town_that_holds",
+ "name": "Hold and Strike Back",
+ "idea": "An early Castle town that sends Villagers and outnumbered foot soldiers under its roofs when raiders come, puts towers where raids came from, walls narrow ways but for three tiles, and repairs. Behind that it grows to hundreds of Villagers and marches with several hosts of Champions, rams paid before recruits, until the enemy's last building falls. A raid that breaks on the town names the next victim, whose army has just died.",
+ "family": "a town that holds",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ }
+}

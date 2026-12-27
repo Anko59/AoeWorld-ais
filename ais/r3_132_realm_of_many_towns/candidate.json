@@ -1,0 +1,15 @@
+{
+ "id": "r3_132_realm_of_many_towns",
+ "name": "Caravan March",
+ "idea": "Scouts find forests and mines for a chain of towns, with farms and a small guard in each. Distant Markets trade with each other to pay for crossbows and siege near the enemy while fast riders protect the road. After a victory the builders follow the army, so the next fight starts closer to the front.",
+ "family": "realm of many towns",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ }
+}

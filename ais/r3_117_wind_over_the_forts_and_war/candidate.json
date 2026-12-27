@@ -8,7 +8,7 @@
   "r3_057_steppe_wind_and_fort_and_lan",
   "r3_103_a_better_wall_and_arrows_mor"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-opus-5-6",

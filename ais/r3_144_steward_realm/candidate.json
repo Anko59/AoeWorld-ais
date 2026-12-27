@@ -1,0 +1,15 @@
+{
+ "id": "r3_144_steward_realm",
+ "name": "Crown and Stewards",
+ "idea": "Stewards do all gathering, farming and Villager training, and the realm only sets their shares and founds more Town Centers for them. All its own decisions go into ages, many Barracks, rams and one host that closes up and stays on a realm until it is gone.",
+ "family": "steward realm",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 1.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

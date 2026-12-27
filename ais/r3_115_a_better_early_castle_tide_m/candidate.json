@@ -7,7 +7,7 @@
  "parents": [
   "r3_091_a_better_shieldwall_tide"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-sonnet-5-6",

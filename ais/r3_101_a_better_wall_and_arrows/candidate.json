@@ -7,7 +7,7 @@
  "parents": [
   "r3_093_shieldwall_tide_and_steppe_h"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "mistralai/mistral-5-flash",

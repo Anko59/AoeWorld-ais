@@ -7,7 +7,7 @@
  "parents": [
   "r3_043_a_better_harvest_ledger"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "mistralai/mistral-5-flash",

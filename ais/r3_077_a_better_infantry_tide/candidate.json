@@ -7,7 +7,7 @@
  "parents": [
   "r3_066_infantry_tide"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 2.0,
  "author": {
   "model": "mistralai/mistral-5-flash",

@@ -7,7 +7,7 @@
  "parents": [
   "r3_047_a_better_knight_wave_harvest"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "mistralai/mistral-5-flash",

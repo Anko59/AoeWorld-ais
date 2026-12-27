@@ -5,7 +5,7 @@
  "family": "vulture",
  "kind": "scratch",
  "parents": [],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 1.0,
  "author": {
   "model": "mistralai/mistral-5-flash",

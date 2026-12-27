@@ -1,0 +1,17 @@
+{
+ "id": "r3_125_a_better_iron_castle_tide",
+ "name": "Iron Tide, home first",
+ "idea": "The host marches only with twice the known strength of its victim, and every host comes home at once when a raid can break the town, so the army fights under the Town Center instead of dying in the field while the base burns. Fields are searched wider and forced whenever the store runs empty, because wild food counted on paper fed no one.",
+ "family": "infantry tide",
+ "kind": "improve",
+ "parents": [
+  "r3_113_a_better_early_castle_tide"
+ ],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "r3_133_last_of_fifty",
+ "name": "Border Riders",
+ "idea": "Scouts keep track of who is fighting, who lost an army and who left a town undefended. Knights and mounted archers cover the threatened border, then ride together for the weakest neighbour while rams follow to break the town centers. New stables and markets on conquered land feed the next attack.",
+ "family": "last of fifty",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "r3_140_boom_then_flood",
+ "name": "Harvest and Bolts",
+ "idea": "New towns spread along safe forests and mines, plant fields for the next wave of workers and set gold aside for the Imperial Age while food keeps the towns growing. A cheap guard holds the line for Scorpions that shoot through packed infantry, with pikes for riders and cavalry for archers. Workshops send rams ahead to break towns while the army follows.",
+ "family": "boom then flood",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 1.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ }
+}

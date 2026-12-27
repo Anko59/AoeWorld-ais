@@ -1,0 +1,15 @@
+{
+ "id": "r3_130_fast_imperial",
+ "name": "Fast Imperial",
+ "idea": "It keeps a steady economy and saves for each age before buying anything else, so Feudal, Castle and Imperial come early and the stores are never idle. Its army stays home, the Town Center rings its bell when raiders come near so the Villagers shelter, and it marches out only when the army is large and has rams. A war that goes badly brings the army back home at once.",
+ "family": "fast imperial",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}
