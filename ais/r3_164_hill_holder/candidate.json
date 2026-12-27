@@ -1,0 +1,15 @@
+{
+ "id": "r3_164_hill_holder",
+ "name": "Ridge Trap",
+ "idea": "Compare hits between the same kinds of soldiers and remember where the winners stood. When another army approaches, draw it into a narrow or favorable patch while reinforcements catch up, then counterattack with the rams and pursue survivors across water.",
+ "family": "hill holder",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "id": "r3_150_one_deadly_ball",
+ "name": "Closing Fist",
+ "idea": "The army advances together in short marches, counting only troops that have caught up before it commits to a fight. When the defenders break, the rams and swords go straight for one Town Center after another and hunt down the remaining soldiers. A defeated raiding army tells us which town to strike next.",
+ "family": "one deadly ball",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 1.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ }
+}

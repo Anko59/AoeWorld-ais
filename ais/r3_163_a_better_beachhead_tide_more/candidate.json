@@ -1,0 +1,17 @@
+{
+ "id": "r3_163_a_better_beachhead_tide_more",
+ "name": "Orchard Tide",
+ "idea": "Survey free farmland and nearby workers before paying for another mill. Expand towns according to food income and local danger, and include the extra towns in the eight minute production forecast.",
+ "family": "landing",
+ "kind": "improve",
+ "parents": [
+  "r3_142_landing"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

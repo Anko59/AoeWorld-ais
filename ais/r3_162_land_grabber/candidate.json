@@ -1,0 +1,15 @@
+{
+ "id": "r3_162_land_grabber",
+ "name": "Homesteads",
+ "idea": "Settlers walk while the Castle Age is still being learnt, so the second Town Center is founded the moment it is allowed; from then on up to three crews at once claim the best gold, stone and forest on a chart of the land. Every town gets a Tower and a Barracks and trains its own Villagers, so losing one never decides anything. The army camps in the town next to the enemy, and every new town shortens the march of a sword flood with rams that rolls over the nearest realm first.",
+ "family": "land grabber",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

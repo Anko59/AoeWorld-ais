@@ -8,7 +8,7 @@
   "r1_019_a_better_better_knight_wave",
   "r1_017_a_better_iron_tide"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-sonnet-5-6",
