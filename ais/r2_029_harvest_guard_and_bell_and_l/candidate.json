@@ -8,7 +8,7 @@
   "r1_017_a_better_iron_tide",
   "r1_018_second_bell_rebuilt_and_bett"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-opus-5-6",

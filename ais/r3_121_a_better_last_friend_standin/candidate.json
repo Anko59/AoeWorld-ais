@@ -7,7 +7,7 @@
  "parents": [
   "r3_108_diplomat"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-haiku-5-5",

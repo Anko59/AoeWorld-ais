@@ -5,7 +5,7 @@
  "family": "vulture",
  "kind": "scratch",
  "parents": [],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 2.0,
  "author": {
   "model": "gpt-6.2-sol",

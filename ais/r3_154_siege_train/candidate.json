@@ -1,0 +1,15 @@
+{
+ "id": "r3_154_siege_train",
+ "name": "siege train",
+ "idea": "Grow to about 40 Villagers, reach Castle Age early, then build a Siege Workshop and send infantry with rams. The army walks to the enemy building nearest home, each ram takes one building, and the army moves on to the next nearest until no enemy building is known. Attacks start only when enough infantry and two or more rams are ready, so the escort stays with the rams.",
+ "family": "siege train",
+ "kind": "scratch",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ }
+}

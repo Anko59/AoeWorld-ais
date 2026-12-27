@@ -2,72 +2,92 @@
  {
   "id": "r3_127_a_better_iron_castle_tide_mo",
   "name": "Foreseen Castle Tide",
-  "rating": 1700
+  "rating": 1704
+ },
+ {
+  "id": "r3_142_landing",
+  "name": "Beachhead Tide",
+  "rating": 1654
+ },
+ {
+  "id": "r3_141_gatehouse_guard_and_foreseen",
+  "name": "Town Relief",
+  "rating": 1653
  },
  {
   "id": "r3_113_a_better_early_castle_tide",
   "name": "Iron Castle Tide",
-  "rating": 1666
- },
- {
-  "id": "r2_024_a_better_harvest_guard_bad_s",
-  "name": "Harvest Ledger",
-  "rating": 1631
+  "rating": 1653
  },
  {
   "id": "r3_137_a_better_foreseen_castle_tid",
   "name": "Crown Guard",
-  "rating": 1629
- },
- {
-  "id": "r2_039_guarded_knight_wave_and_harv",
-  "name": "Knight Wave Harvest",
-  "rating": 1608
- },
- {
-  "id": "r3_118_infantry_tide",
-  "name": "Unbroken Tide",
-  "rating": 1607
- },
- {
-  "id": "r3_087_arrow_storm_and_infantry_tid",
-  "name": "Storm and Tide",
-  "rating": 1606
+  "rating": 1652
  },
  {
   "id": "r3_108_diplomat",
   "name": "Last Friend Standing",
+  "rating": 1641
+ },
+ {
+  "id": "r3_146_general_staff",
+  "name": "Field Marshals",
+  "rating": 1634
+ },
+ {
+  "id": "r2_024_a_better_harvest_guard_bad_s",
+  "name": "Harvest Ledger",
+  "rating": 1628
+ },
+ {
+  "id": "r3_138_knight_wave",
+  "name": "Lances at Peace",
+  "rating": 1616
+ },
+ {
+  "id": "r3_139_a_better_last_friend_standin",
+  "name": "Castle Crossfire",
+  "rating": 1604
+ },
+ {
+  "id": "r2_039_guarded_knight_wave_and_harv",
+  "name": "Knight Wave Harvest",
   "rating": 1603
  },
  {
-  "id": "r3_051_harvest_ledger_and_knight_wa",
-  "name": "Fort and Lance",
+  "id": "r3_129_full_employment_and_villager",
+  "name": "Full Employment Under Roof",
   "rating": 1602
  },
  {
-  "id": "r3_097_early_conqueror",
-  "name": "Marching Foundry",
-  "rating": 1594
+  "id": "r3_140_boom_then_flood",
+  "name": "Harvest and Bolts",
+  "rating": 1602
  },
  {
-  "id": "r2_029_harvest_guard_and_bell_and_l",
-  "name": "Three Lances",
-  "rating": 1591
+  "id": "r3_087_arrow_storm_and_infantry_tid",
+  "name": "Storm and Tide",
+  "rating": 1601
  },
  {
-  "id": "r3_054_vulture",
-  "name": "Carrion Watch",
-  "rating": 1589
+  "id": "r3_136_barracks_rush",
+  "name": "Two Barracks Ambush",
+  "rating": 1588
  },
  {
-  "id": "r3_061_a_better_fort_and_lance",
-  "name": "Fort and Lance, Three Hosts",
+  "id": "r3_135_foreseen_castle_tide_and_win",
+  "name": "Foreseen Tide on Firm Ground",
   "rating": 1586
  },
  {
-  "id": "r3_096_a_town_that_holds",
-  "name": "Gatehouse Guard",
-  "rating": 1583
+  "id": "r3_118_infantry_tide",
+  "name": "Unbroken Tide",
+  "rating": 1585
+ },
+ {
+  "id": "r3_153_unbroken_tide_and_full_emplo",
+  "name": "Employed Tide with friends",
+  "rating": 1585
  },
  {
   "id": "r3_057_steppe_wind_and_fort_and_lan",
@@ -75,129 +95,54 @@
   "rating": 1579
  },
  {
-  "id": "r3_075_iron_harvest_ledger_and_land",
-  "name": "Ledger and Land",
-  "rating": 1579
+  "id": "r3_096_a_town_that_holds",
+  "name": "Gatehouse Guard",
+  "rating": 1577
  },
  {
   "id": "r3_122_minimal_mind",
   "name": "Standing Orders",
-  "rating": 1578
- },
- {
-  "id": "r3_103_a_better_wall_and_arrows_mor",
-  "name": "War Council",
-  "rating": 1575
- },
- {
-  "id": "r3_129_full_employment_and_villager",
-  "name": "Full Employment Under Roof",
-  "rating": 1574
- },
- {
-  "id": "r3_126_a_town_that_holds",
-  "name": "Hold and Strike Back",
-  "rating": 1572
- },
- {
-  "id": "r3_065_a_better_knight_and_bow_harv",
-  "name": "Shielded Harvest",
-  "rating": 1571
- },
- {
-  "id": "r3_121_a_better_last_friend_standin",
-  "name": "Villagers under roof",
-  "rating": 1570
- },
- {
-  "id": "r3_109_a_better_storm_and_tide",
-  "name": "Early Storm and Tide",
-  "rating": 1569
- },
- {
-  "id": "r3_071_a_better_three_harvest_lance",
-  "name": "Reckoned Lances",
-  "rating": 1569
- },
- {
-  "id": "r3_135_foreseen_castle_tide_and_win",
-  "name": "Foreseen Tide on Firm Ground",
-  "rating": 1568
- },
- {
-  "id": "r3_063_three_harvest_lances_and_car",
-  "name": "Frontier Lances",
-  "rating": 1568
- },
- {
-  "id": "r3_095_a_better_shieldwall_tide",
-  "name": "Shieldwall Tide, food and farms fixed",
-  "rating": 1568
- },
- {
-  "id": "r3_139_a_better_last_friend_standin",
-  "name": "Castle Crossfire",
-  "rating": 1568
- },
- {
-  "id": "r3_100_counter_everything",
-  "name": "Counter Ledger",
-  "rating": 1567
- },
- {
-  "id": "r3_144_steward_realm",
-  "name": "Crown and Stewards",
-  "rating": 1562
- },
- {
-  "id": "r3_132_realm_of_many_towns",
-  "name": "Caravan March",
-  "rating": 1561
- },
- {
-  "id": "r3_136_barracks_rush",
-  "name": "Two Barracks Ambush",
-  "rating": 1558
- },
- {
-  "id": "r3_112_hill_holder",
-  "name": "Hill Holder",
-  "rating": 1558
+  "rating": 1577
  },
  {
   "id": "r3_145_a_better_foreseen_castle_tid",
   "name": "Shelter ring and town bells",
-  "rating": 1552
+  "rating": 1554
  },
  {
-  "id": "r3_140_boom_then_flood",
-  "name": "Harvest and Bolts",
-  "rating": 1547
+  "id": "r3_147_crown_guard_and_foreseen_cas",
+  "name": "Paper Crown",
+  "rating": 1553
+ },
+ {
+  "id": "r3_149_a_better_crown_guard",
+  "name": "Crown Guard, priced right",
+  "rating": 1553
+ },
+ {
+  "id": "r3_151_a_better_unbroken_tide_more",
+  "name": "Reckoned Tide",
+  "rating": 1548
+ },
+ {
+  "id": "r3_132_realm_of_many_towns",
+  "name": "Caravan March",
+  "rating": 1545
  },
  {
   "id": "r3_133_last_of_fifty",
   "name": "Border Riders",
-  "rating": 1547
+  "rating": 1539
  },
  {
-  "id": "r3_128_early_conqueror",
-  "name": "One Host Conqueror",
-  "rating": 1546
- },
- {
-  "id": "r3_130_fast_imperial",
-  "name": "Fast Imperial",
-  "rating": 1529
- },
- {
-  "id": "r3_138_knight_wave",
-  "name": "Lances at Peace",
-  "rating": 1526
+  "id": "r3_152_castle_creep",
+  "name": "Masons behind the Shields",
+  "rating": 1532
  },
  {
   "id": "r3_134_feudal_archers",
   "name": "Arrow Tithe",
-  "rating": 1523
+  "rating": 1529
  },
  {
   "id": "reference",

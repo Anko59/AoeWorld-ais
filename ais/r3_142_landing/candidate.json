@@ -1,0 +1,15 @@
+{
+ "id": "r3_142_landing",
+ "name": "Beachhead Tide",
+ "idea": "A strong land realm that notices when nobody is left whom it could walk to, or when a rival lives beyond the water. It charts the sea, looks at foreign coasts with transports, puts one great wave with rams ashore out of reach of the forts, feeds it by shuttle and lets settlers raise Barracks and a town there. The best AIs clear their own shore and then stand idle with over a thousand men while weak towns live across the water, so the same army conquers more.",
+ "family": "landing",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

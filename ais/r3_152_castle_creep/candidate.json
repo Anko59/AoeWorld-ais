@@ -1,0 +1,15 @@
+{
+ "id": "r3_152_castle_creep",
+ "name": "Masons behind the Shields",
+ "idea": "A quarry opens before the Castle Age, and a crew of masons walks behind the army. Just outside the arrows of the next enemy Town Center or fort they raise a Castle, then Barracks and a siege workshop beside it; the army guards the works, fights and falls back under its fire, and recruits and Trebuchets come out at the front instead of walking across the map. It should win because every lost fight ends at our own Castle and every won one moves it closer, until the last building falls.",
+ "family": "castle creep",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ }
+}

@@ -5,7 +5,7 @@
  "family": "fast imperial",
  "kind": "scratch",
  "parents": [],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-haiku-5-5",

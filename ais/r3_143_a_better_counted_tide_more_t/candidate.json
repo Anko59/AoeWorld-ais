@@ -1,0 +1,17 @@
+{
+ "id": "r3_143_a_better_counted_tide_more_t",
+ "name": "Town Watch",
+ "idea": "Counted Tide saves its first stone for new towns and budgets timber and gold several minutes ahead to field upgraded swords and their counters sooner. Each threatened town fills its own firing positions as the enemy approaches, reserving places for workers on the way. Nearby companies intercept raiders while the main army advances behind rams.",
+ "family": "counter everything",
+ "kind": "improve",
+ "parents": [
+  "r3_104_counter_everything"
+ ],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ }
+}

@@ -7,7 +7,7 @@
  "parents": [
   "r3_077_a_better_infantry_tide"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-haiku-5-5",

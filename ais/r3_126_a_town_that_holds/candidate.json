@@ -5,7 +5,7 @@
  "family": "a town that holds",
  "kind": "scratch",
  "parents": [],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-opus-5-6",

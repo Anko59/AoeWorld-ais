@@ -1,0 +1,15 @@
+{
+ "id": "r3_146_general_staff",
+ "name": "Field Marshals",
+ "idea": "The first Castle gathers soldiers for a General while the town saves his price. Generals fill their own squads with swords, bows, riders and siege, pausing to pay for better weapons. A staff sends whole armies to threatened towns and pairs them against strong enemies before opening more fronts.",
+ "family": "general staff",
+ "kind": "scratch",
+ "parents": [],
+ "state": "active",
+ "decision_hz": 1.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ }
+}

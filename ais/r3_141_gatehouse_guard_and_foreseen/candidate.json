@@ -1,0 +1,18 @@
+{
+ "id": "r3_141_gatehouse_guard_and_foreseen",
+ "name": "Town Relief",
+ "idea": "Forecast the harvest to fund new towns, upgraded swordsmen and rams. Each threatened town shelters workers, aims its arrows at the escort and sends nearby fighters after the rams. Only the reinforcements it needs leave the attacking army.",
+ "family": "one deadly ball",
+ "kind": "combine",
+ "parents": [
+  "r3_096_a_town_that_holds",
+  "r3_127_a_better_iron_castle_tide_mo"
+ ],
+ "state": "active",
+ "decision_hz": 1.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ }
+}
