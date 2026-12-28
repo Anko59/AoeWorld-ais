@@ -5,7 +5,7 @@ fn finished_terrain_requests_leave_no_request_history() {
     let mut catalog = ResourceCatalog::default();
     for x in 0..256 {
         let wanted = [(x, 0)];
-        assert_eq!(catalog.take_wanted(&wanted, 1), wanted);
+        assert_eq!(catalog.take_wanted(wanted, 1), wanted);
         let chunk = CompactChunk::encode(&LandscapeChunk {
             x,
             y: 0,
@@ -15,7 +15,7 @@ fn finished_terrain_requests_leave_no_request_history() {
         })
         .unwrap();
         catalog.insert(&chunk).unwrap();
-        assert!(catalog.take_wanted(&wanted, 1).is_empty());
+        assert!(catalog.take_wanted(wanted, 1).is_empty());
     }
     assert_eq!(catalog.loaded_chunks(), 256);
     assert!(catalog.requested.is_empty());
@@ -110,4 +110,68 @@ fn probe_terrain_roundtrip() {
         serde_json::from_slice::<TerrainObservation>(&bytes).unwrap(),
         terrain
     );
+}
+
+#[test]
+fn shared_terrain_keeps_every_height_and_flag_and_serializes_in_row_order() {
+    fn check(cells: [Ground; 1024]) -> usize {
+        let packed = GroundChunk::pack(cells);
+        assert!(cells.iter().enumerate().all(|(i, v)| *v == packed[i]));
+        let wire = postcard::to_allocvec(&packed).unwrap();
+        assert_eq!(wire, postcard::to_allocvec(&cells.as_slice()).unwrap());
+        assert_eq!(postcard::from_bytes::<GroundChunk>(&wire).unwrap(), packed);
+        packed.storage_bytes()
+    }
+
+    assert_eq!(check([Ground::default(); 1024]), 0);
+    let mut cells = std::array::from_fn(|i| Ground {
+        height: ((i % 7) as i16 - 4).to_le_bytes(),
+        flags: (i % 8) as u8,
+    });
+    assert!(check(cells) < 1280);
+    // Two heights with the same low bits must not alias.
+    cells[0] = Ground {
+        height: i16::MIN.to_le_bytes(),
+        flags: 1,
+    };
+    cells[1] = Ground {
+        height: 0i16.to_le_bytes(),
+        flags: 1,
+    };
+    cells[2] = Ground {
+        height: i16::MAX.to_le_bytes(),
+        flags: 7,
+    };
+    assert_eq!(check(cells), 3072);
+}
+
+#[test]
+fn public_resources_share_the_tile_in_the_id_and_serialize_like_their_nodes() {
+    fn check(nodes: Vec<Node>) -> usize {
+        let bytes = postcard::to_allocvec(&nodes).unwrap();
+        let held = nodes::Group::pack(nodes.clone());
+        assert!(held.iter().eq(nodes));
+        assert_eq!(postcard::to_allocvec(&held).unwrap(), bytes);
+        assert_eq!(postcard::from_bytes::<nodes::Group>(&bytes).unwrap(), held);
+        held.storage_bytes()
+    }
+
+    let mut group = Vec::new();
+    for (x, y) in [(0, 0), (1, 1 << 13), (0x3_ffff, 0x3_ffff)] {
+        for slot in 0..=1 {
+            group.push(Node {
+                id: ((y as u64) << 19) | ((x as u64) << 1) | slot,
+                tile: TileCoord::new(x, y),
+                kind: ResourceKind::Wood,
+                initial: u16::MAX,
+                blocks_walk: slot != 0,
+            });
+        }
+    }
+    assert_eq!(check(group.clone()), group.len() * 8);
+    group[0].tile = TileCoord::new(-1, 0);
+    assert_eq!(check(group.clone()), group.len() * size_of::<Node>());
+    group[0].tile = TileCoord::new(0, 0);
+    group[0].id = STARTING_ID_BASE;
+    assert_eq!(check(group.clone()), group.len() * size_of::<Node>());
 }

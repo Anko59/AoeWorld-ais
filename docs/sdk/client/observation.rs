@@ -68,6 +68,8 @@ impl ResourceObservation {
 /// means the held value is still current.
 #[derive(Clone, Debug, Default, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Observation {
+    /// Subscription that produced this seat's view.
+    pub revision: u64,
     pub tick: Tick,
     /// Own units and the units the realm sees, by id.
     pub units: Vec<GameplayUnitState>,
@@ -131,14 +133,17 @@ impl Observation {
 impl Mirror {
     /// Takes `observation` as the current state and reports what changed
     /// since the last one, as the same frames would have.
-    pub fn observe(&mut self, observation: Observation) -> Vec<Event> {
+    pub fn observe(&mut self, mut observation: Observation) -> Vec<Event> {
         let world = &mut self.world;
+        // The seat sees the subscription move through the observation
+        // itself. There is no separate ViewMoved frame on this path.
+        world.subscription = world.subscription.max(observation.revision);
         let revision = world.subscription;
         let tick = observation.tick;
         let mut events = Vec::new();
         let delta = world
             .snapshot_seen
-            .then(|| tick_message(world, revision, tick, &observation));
+            .then(|| tick_message(world, revision, tick, &mut observation, &mut events));
         if let Some(mut fog) = observation.fog {
             fog.revision = revision;
             events.extend(world.apply(M::FogState(fog)));
@@ -186,6 +191,7 @@ impl Mirror {
         }));
         match observation.resources {
             Some(ResourceObservation::Snapshot(snapshot)) => {
+                world.site_search.clear();
                 world.amounts = snapshot.amounts;
                 world.starting = snapshot.starting;
             }
@@ -212,8 +218,8 @@ impl Mirror {
 /// the ordered map about every entry and built a set of the list's ids to ask
 /// about every key: three searches per unit, at every observation of a realm
 /// with thousands of them. A list out of order is still answered that way.
-pub(super) fn difference<T: PartialEq + Clone>(
-    held: &BTreeMap<EntityId, T>,
+pub(super) fn difference<T: Clone>(
+    held: &BTreeMap<EntityId, impl PartialEq<T>>,
     seen: &[T],
     id: impl Fn(&T) -> EntityId,
 ) -> (Vec<T>, Vec<EntityId>) {
@@ -237,14 +243,14 @@ pub(super) fn difference<T: PartialEq + Clone>(
 }
 
 /// `difference` for a list in any order, one search per entry and per key.
-pub(super) fn difference_by_lookup<T: PartialEq + Clone>(
-    held: &BTreeMap<EntityId, T>,
+pub(super) fn difference_by_lookup<T: Clone>(
+    held: &BTreeMap<EntityId, impl PartialEq<T>>,
     seen: &[T],
     id: impl Fn(&T) -> EntityId,
 ) -> (Vec<T>, Vec<EntityId>) {
     let changed = seen
         .iter()
-        .filter(|entry| held.get(&id(entry)) != Some(entry))
+        .filter(|entry| held.get(&id(entry)).is_none_or(|old| old != *entry))
         .cloned()
         .collect();
     let kept: BTreeSet<EntityId> = seen.iter().map(&id).collect();
@@ -257,16 +263,37 @@ pub(super) fn difference_by_lookup<T: PartialEq + Clone>(
 }
 
 /// The `Tick` frame that takes the model from what it holds to `observation`.
-fn tick_message(world: &World, revision: u64, tick: Tick, observation: &Observation) -> M {
-    let (changed_units, removals) = difference(&world.units, &observation.units, |unit| unit.id);
+fn tick_message(
+    world: &mut World,
+    revision: u64,
+    tick: Tick,
+    observation: &mut Observation,
+    events: &mut Vec<Event>,
+) -> M {
+    let (changed_units, removals) = if observation
+        .units
+        .windows(2)
+        .all(|pair| pair[0].id < pair[1].id)
+    {
+        world.observe_units(std::mem::take(&mut observation.units), events);
+        (Vec::new(), Vec::new())
+    } else {
+        // Preserve the supplied event order and repeated-id semantics.
+        difference_by_lookup(world.units.index(), &observation.units, |unit| unit.id)
+    };
     let (changed_buildings, building_removals) = if observation.buildings_full {
-        difference(&world.buildings, &observation.buildings, |b| b.id)
+        difference(world.buildings.records(), &observation.buildings, |b| b.id)
     } else {
         // A few changed buildings: ask about each, and leave the rest alone.
         let changed = observation
             .buildings
             .iter()
-            .filter(|building| world.buildings.get(&building.id) != Some(building))
+            .filter(|building| {
+                world
+                    .buildings
+                    .get(&building.id)
+                    .is_none_or(|old| old != *building)
+            })
             .cloned()
             .collect();
         (changed, observation.building_removals.clone())

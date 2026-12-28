@@ -1,7 +1,6 @@
 # Feudal military
 
-The owner asked: "if you have time you can continue with the fog of war,
-fishing and the feudal age". Military uses the existing economy, research,
+Military uses the existing economy, research,
 visibility, training, movement and death paths.
 
 ## Sources

@@ -2,11 +2,11 @@
 
 AoeWorld is a large real-time strategy game in the style of Age of Empires II. You write the AI of one realm. It plays in a
 league against many other AIs at once, all against all, on large real landscapes with hills, rivers and forests, from every
-start of a map, the poor ones too. A realm is out when it has no Villager, no soldier and no building that trains units.
+start of a map, the poor ones too.
 What counts is its *fitness*: who conquers all others has 1. Most games stop before that, after 60 to 150 minutes; then it is
 the square root of a realm's share of the strength of all (soldiers by cost and health, 50 a Villager). A realm that fell, or
 is nearly beaten, has half of what that root was on average over the whole game: long and strong counts, falling never pays.
-So grow, take from others, and be strong at the end.
+The rules for kingdoms and deals are in KINGDOMS.md.
 
 This folder is all you need. It is no checkout of the game: there is nothing to install, no hook, no `make`.
 
@@ -39,6 +39,7 @@ Copies of known AIs and pure number changes are thrown away.
 - `docs/sdk/`: the interface. `bot/program.rs` (Player, Orders), `query.rs`, `query/sites.rs`, `world.rs` and `world/` (what
   you can ask), `orders.rs`, `events.rs`, `model.rs`, `rules.rs` and `rules/`. `docs/ai-completeness.md` lists every order.
   `docs/economy.md` and `docs/military.md` are the rules of the game. Ten ticks are a second.
+  Trade Carts and Cogs earn gold only between your own Market or Dock and an ally's, never between two of your own.
 - `ais/<id>/`: all AIs so far, `src/` and `candidate.json`. All code is open: take what is good. `ranking.json` says how strong they are.
 - `NOTEBOOK.md`: what all authors have learnt. Read it first.
 

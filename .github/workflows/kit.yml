@@ -5,7 +5,7 @@ name: guest kit
 on:
   push:
     branches: [main]
-    paths: [game.tar.xz, tool, try.sh, .github/workflows/kit.yml]
+    paths: [game.tar.xz, tool, try.sh, parity.py, worker.py, .github/workflows/kit.yml]
   schedule:
     - cron: '17 3 1 */2 *'  # the images are kept for 90 days
   workflow_dispatch:
@@ -70,3 +70,41 @@ jobs:
           gh run download ${{ github.run_id }} -p 'same-*'
           tail -n +1 same-*/same.txt
           test "$(cat same-*/same.txt | sort -u | wc -l)" = 1 || echo '::warning::the same game went differently on different processors'
+
+  parity:
+    needs: image
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { persist-credentials: false }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          engine=$(head -1 engine.txt)
+          gh run download "$GITHUB_RUN_ID" -n "guest-kit-$ARCH-$engine" -D "$RUNNER_TEMP"
+          docker load -i "$RUNNER_TEMP/image.tar.gz"
+          mkdir .work mine
+          docker run --rm --init --network none --cap-drop ALL --security-opt no-new-privileges \
+            --user "$(id -u):$(id -g)" -e AOE_LOGIN=guest-kit-ci -e AOE_ENGINE="$engine" \
+            -v "$PWD:/kit:ro" -v "$PWD/.work:/kit/.work" -v "$PWD/mine:/kit/mine" \
+            -v "$PWD/games:/kit/games" "aoeworld-ai-kit:$ARCH" python3 /kit/parity.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with: { name: 'duels-${{ matrix.arch }}', path: .work/parity.txt, if-no-files-found: error }
+  verify-duels:
+    needs: parity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - run: |
+          gh run download "$GITHUB_RUN_ID" -p 'duels-*'
+          test "$(wc -l < duels-amd64/parity.txt)" = 20
+          diff -u duels-amd64/parity.txt duels-arm64/parity.txt

@@ -9,7 +9,7 @@ shown with what a program written on `aoe-sdk` can (compared by name against the
 | A human can | `aoe_sdk::Order` |
 | --- | --- |
 | move, queue moves, patrol, attack, attack-move, stop | `Move`, `MoveTo`, `QueueMove`, `Patrol`, `Attack`, `FormationMove`, `Stop` |
-| one click for a whole selection | `MoveSelection`, `AttackSelection`, `GatherSelection`, `GarrisonSelection`, `Patrol`, `TrainBatch` |
+| one click for a whole selection | `MoveSelection`, `AttackSelection`, `GatherSelection`, `GarrisonSelection`, `DropOffSelection`, `Patrol`, `TrainBatch` |
 | formations, stances, automatic scouting | `SetFormation`, `SetStance`, `AutoScout` |
 | gather, farm, reseed, hunt | `Gather`, `Farm`, `FarmReseed`, `Hunt` |
 | build, walls, bridges, help build, cancel | `Build`, `BuildWall`, `BuildBridge`, `Construct`, `CancelConstruction` |
@@ -18,11 +18,14 @@ shown with what a program written on `aoe-sdk` can (compared by name against the
 | shelter, let out, Town Bell, back to work | `Garrison`, `Ungarrison`, `TownBell`, `BackToWork` |
 | transports, relics | `Load`, `Unload`, `Relic` |
 | Market, trade, tribute | `MarketBuy`, `MarketSell`, `MarketTrade`, `Trade`, `AlliedTrade`, `Tribute` |
-| diplomacy, chat, flares, allied victory | `Diplomacy`, `DiplomacyMessage`, `Chat`, `AlliedFlare`, `AlliedVictory` |
+| diplomacy, [deals](hierarchy/deals.md), chat, flares, allied victory | `Deal`, `Diplomacy`, `DiplomacyMessage`, `Chat`, `AlliedFlare`, `AlliedVictory` |
 | Steward, Vassal, General, Governor, Abbot, Ranger | `Steward...`, `Vassal...`, `General...`, `Governor...`, `Abbot...`, `Ranger...` |
 
+Trade Carts need a Market in another realm allied to yours or under a truce.
+Trade Cogs need a Dock there. Without a partner they wait and earn nothing.
+
 No order of a human is missing. The Rust SDK has them all; the Python binding lacks the group orders, Town Bell,
-back to work, patrol, delete, chat, flares, allied trade and allied victory.
+back to work, patrol, delete, chat, flares, trade with allies or truce partners, and allied victory.
 
 Units, buildings and technologies are not a list of their own for AIs: `Train`, `Build` and `Research` take the same
 `UnitKind`, `BuildingKind` and `Tech` as the game, `rules` has their costs and requirements, and
@@ -34,7 +37,7 @@ Units, buildings and technologies are not a list of their own for AIs: `Train`, 
 | --- | --- |
 | own units, visible units and buildings, remembered buildings | yes |
 | animals, projectiles, resources with their amounts, fog, terrain and heights where explored | yes |
-| relics, diplomacy, chat, flares, scoreboard, allied markets | yes |
+| relics, diplomacy, offers and truces, chat, flares, scoreboard, allied markets | yes |
 | queued moves of its units | yes |
 | **borders: whose land is where** (`Holdings`) | **no** |
 | **where each Steward and Vassal works** (`OfficeZone`) | **no**; a unit names its Steward (`managed_by`) |

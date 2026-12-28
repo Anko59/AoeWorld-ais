@@ -7,7 +7,10 @@ const SIDE: i32 = CHUNKS * 32;
 
 /// A `SIDE` x `SIDE` map: `ground(x, y)` says (passable, water) and
 /// `explored(x, y)` whether the fog knows the tile.
-fn map(ground: impl Fn(i32, i32) -> (bool, bool), explored: impl Fn(i32, i32) -> bool) -> World {
+pub(super) fn map(
+    ground: impl Fn(i32, i32) -> (bool, bool),
+    explored: impl Fn(i32, i32) -> bool,
+) -> World {
     let mut world = started();
     world.map_hash = Some([0; 32]);
     let generator = MapChunkGenerator::new([0; 32], 0, 200);
@@ -121,6 +124,43 @@ fn lookups(run: impl FnOnce()) -> usize {
     let before = crate::catalog::CHUNK_LOOKUPS.with(std::cell::Cell::get);
     run();
     crate::catalog::CHUNK_LOOKUPS.with(std::cell::Cell::get) - before
+}
+
+#[test]
+fn distant_searches_only_visit_the_explored_island_in_ring_order() {
+    let island = TileRect::from_xywh(67, 69, 14, 11);
+    let explored = |x, y| island.contains(TileCoord::new(x, y)) && (x != 73 || y < 72);
+    let world = map(|x, _| (x < 78, x >= 78), explored);
+    let skip = [TileCoord::new(67, 69), TileCoord::new(67, 70)];
+    for (x, y) in [(42, 75), (94, 72), (72, 90), (79, 55), (71, 71), (92, 56)] {
+        let center = TileCoord::new(x, y);
+        for kind in [
+            BuildingKind::House,
+            BuildingKind::TownCenter,
+            BuildingKind::Dock,
+        ] {
+            let expected = tile_by_tile(&world, kind, center, 32, 0, &skip);
+            let n = lookups(|| {
+                assert_eq!(
+                    world.find_build_site(kind, center, 32, 0, &skip),
+                    expected,
+                    "{kind:?} from {center:?}"
+                );
+            });
+            assert!(
+                n <= 2,
+                "{n} fog and ground reads for a single explored chunk"
+            );
+        }
+    }
+    assert_eq!(
+        lookups(|| assert!(
+            world
+                .find_build_site(BuildingKind::House, TileCoord::new(9, 9), 40, 0, &[])
+                .is_none()
+        )),
+        0
+    );
 }
 
 #[test]

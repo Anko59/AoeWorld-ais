@@ -1,5 +1,8 @@
 //! Queries over a [`World`]: what a bot asks before it decides.
+mod roster;
 mod sites;
+use roster::roster;
+pub(crate) use sites::SiteSearch;
 
 use crate::{
     model::{
@@ -21,7 +24,50 @@ impl World {
         self.civilisation.as_deref()
     }
 
-    /// Relics and Monasteries the current subscription can see.
+    /// The living King, including when off the map in a seat or a ship.
+    pub fn king(&self) -> Option<crate::CrownState> {
+        if let Some(view) = self.diplomacy() {
+            return view.crown;
+        }
+        // The socket may wake a bot for its first decision on Snapshot,
+        // before the following Diplomacy frame. A seated King is already
+        // identified by the player's own garrison in that snapshot.
+        let me = self.me?;
+        self.buildings
+            .values()
+            .filter(|b| b.player == me)
+            .find_map(|b| {
+                let king = b
+                    .garrison()
+                    .iter()
+                    .find(|u| u.kind == UnitKind::King && u.hp > 0)?;
+                Some(crate::CrownState::Seated {
+                    king: king.id,
+                    capital: b.id,
+                })
+            })
+    }
+
+    /// Own finished Town Centers and Castles in entity order.
+    pub fn domain_seats(&self) -> impl Iterator<Item = Building> {
+        self.own_buildings(None).filter(|b| {
+            b.complete() && matches!(b.kind(), BuildingKind::TownCenter | BuildingKind::Castle)
+        })
+    }
+
+    /// Recent outcomes involving this realm, in delivery order.
+    pub fn conquests(&self) -> impl Iterator<Item = crate::ConquestEvent> {
+        self.diplomacy()
+            .into_iter()
+            .flat_map(|view| &view.log)
+            .filter_map(|entry| match entry.message {
+                crate::DiplomacyMessage::Conquest(event) => Some(event),
+                _ => None,
+            })
+    }
+
+    /// Private deals and messages, stances, truces and the viewer's own crown,
+    /// across subscriptions.
     pub fn diplomacy(&self) -> Option<&aoe_protocol::DiplomacyView> {
         // Diplomacy is match-wide. Changing the camera does not reset a stance.
         self.diplomacy.as_ref()
@@ -29,11 +75,13 @@ impl World {
 
     fn hostile(&self, player: PlayerId) -> bool {
         Some(player) != self.me
-            && self
-                .diplomacy()
-                .is_none_or(|view| view.stance(player) == aoe_protocol::DiplomaticStance::Enemy)
+            && self.diplomacy().is_none_or(|view| {
+                view.stance(player) == aoe_protocol::DiplomaticStance::Enemy
+                    && view.truce_seconds(player) == 0
+            })
     }
 
+    /// Relics and Monasteries the current subscription can see.
     pub fn relics(&self) -> Option<&aoe_protocol::RelicView> {
         self.relics
             .as_ref()
@@ -70,6 +118,7 @@ impl World {
         self.economy.clone().map(|state| Economy { state })
     }
 
+    #[inline]
     pub(crate) fn wrap_unit(&self, state: aoe_protocol::GameplayUnitState) -> Unit {
         Unit {
             state,
@@ -81,13 +130,30 @@ impl World {
         self.units.get(&id).map(|state| self.wrap_unit(*state))
     }
 
-    /// Living units of the slot, optionally of one kind.
-    pub fn my_units(&self, kind: Option<UnitKind>) -> Vec<Unit> {
-        self.units
+    /// Living units of the slot by id, optionally of one kind. A caller that
+    /// keeps records of its own reads them one by one, without a list.
+    #[inline]
+    pub fn own_units(&self, kind: Option<UnitKind>) -> impl Iterator<Item = Unit> {
+        let units = self
+            .units
             .values()
-            .map(|state| self.wrap_unit(*state))
-            .filter(|unit| unit.mine && unit.alive() && kind.is_none_or(|k| unit.kind() == k))
-            .collect()
+            .filter(move |u| Some(u.player) == self.me && kind.is_none_or(|k| u.kind == k))
+            .filter(|state| Unit::living(state))
+            .map(move |state| self.wrap_unit(*state));
+        roster(units, self.units.living_own().filter(|_| kind.is_none()))
+    }
+
+    /// `own_units` as a list.
+    pub fn my_units(&self, kind: Option<UnitKind>) -> Vec<Unit> {
+        // The census includes passengers and sheltered units. Use it only
+        // to reserve space, bounded by the roster this slot received.
+        let mut capacity = self.units.living_own().unwrap_or_default();
+        if let (Some(kind), Some(player)) = (kind, &self.economy) {
+            capacity = capacity.min(player.unit_counts[kind as usize] as usize);
+        }
+        let mut units = Vec::with_capacity(capacity);
+        units.extend(self.own_units(kind));
+        units
     }
 
     /// Living own units of `kind` that are doing nothing.
@@ -95,14 +161,20 @@ impl World {
         self.my_units(kind).into_iter().filter(Unit::idle).collect()
     }
 
-    /// Hostile units visible right now.
+    /// Hostile units visible right now, by id.
+    pub fn enemy_units(&self) -> impl Iterator<Item = Unit> {
+        (!self.units.all_own())
+            .then(|| self.units.values())
+            .into_iter()
+            .flatten()
+            .filter(move |state| self.hostile(state.player))
+            .filter(|state| Unit::living(state))
+            .map(move |state| self.wrap_unit(*state))
+    }
+
+    /// `enemy_units` as a list.
     pub fn visible_enemies(&self) -> Vec<Unit> {
-        self.units
-            .values()
-            .filter(|state| self.hostile(state.player))
-            .map(|state| self.wrap_unit(*state))
-            .filter(Unit::alive)
-            .collect()
+        self.enemy_units().collect()
     }
 
     /// Neutral contacts in the same fog-filtered view as enemy units. Combat
@@ -123,14 +195,15 @@ impl World {
             .collect()
     }
 
-    fn wrap_building(&self, state: &aoe_protocol::GameplayBuildingState) -> Building {
+    #[inline]
+    fn wrap_building(&self, state: &crate::world::buildings::Record) -> Building {
         let mine = Some(state.player) == self.me;
         let f = state.footprint;
         let visible = mine
             || (f.min.y..f.max.y)
                 .any(|y| (f.min.x..f.max.x).any(|x| self.fog.visible_now(TileCoord::new(x, y))));
         Building {
-            state: state.clone(),
+            state: state.state(),
             mine,
             visible,
         }
@@ -140,13 +213,20 @@ impl World {
         self.buildings.get(&id).map(|b| self.wrap_building(b))
     }
 
-    /// Own buildings, foundations included, optionally of one kind.
-    pub fn my_buildings(&self, kind: Option<BuildingKind>) -> Vec<Building> {
-        self.buildings
+    /// Own buildings by id, foundations included, optionally of one kind.
+    #[inline]
+    pub fn own_buildings(&self, kind: Option<BuildingKind>) -> impl Iterator<Item = Building> {
+        let buildings = self
+            .buildings
             .values()
-            .filter(|b| Some(b.player) == self.me && kind.is_none_or(|k| b.kind == k))
-            .map(|b| self.wrap_building(b))
-            .collect()
+            .filter(move |b| Some(b.player) == self.me && kind.is_none_or(|k| b.kind == k))
+            .map(move |b| self.wrap_building(b));
+        roster(buildings, kind.is_none().then_some(self.buildings.own()))
+    }
+
+    /// `own_buildings` as a list.
+    pub fn my_buildings(&self, kind: Option<BuildingKind>) -> Vec<Building> {
+        self.own_buildings(kind).collect()
     }
 
     /// Own buildings that are finished.
@@ -157,13 +237,19 @@ impl World {
             .collect()
     }
 
-    /// Hostile buildings the slot has seen (fog memory, possibly stale).
+    /// Hostile buildings the slot has seen (fog memory, possibly stale), by id.
+    pub fn enemy_buildings(&self) -> impl Iterator<Item = Building> {
+        (!self.buildings.all_own())
+            .then(|| self.buildings.values())
+            .into_iter()
+            .flatten()
+            .filter(move |b| self.hostile(b.player))
+            .map(move |b| self.wrap_building(b))
+    }
+
+    /// `enemy_buildings` as a list.
     pub fn known_enemy_buildings(&self) -> Vec<Building> {
-        self.buildings
-            .values()
-            .filter(|b| self.hostile(b.player))
-            .map(|b| self.wrap_building(b))
-            .collect()
+        self.enemy_buildings().collect()
     }
 
     /// The slot's first finished Town Center.
@@ -278,7 +364,7 @@ impl World {
             .then_some(b.footprint);
             // A diagonal span reserves its rasterized lane, even during construction.
             let deck = b
-                .bridge_span
+                .bridge_span()
                 .into_iter()
                 .flat_map(|span| span.tiles())
                 .map(|tile| TileRect::from_xywh(tile.x, tile.y, 1, 1));

@@ -13,8 +13,13 @@ mod build_site_scale;
 mod dock;
 #[path = "land.rs"]
 mod land;
+mod observed;
+mod pockets;
+mod seen;
+mod sites;
 #[path = "steward.rs"]
 mod steward;
+mod storage;
 mod unit_damage;
 
 const ME: PlayerId = PlayerId(3);
@@ -88,7 +93,7 @@ pub(super) fn unit(id: u32, player: PlayerId, kind: UnitKind) -> GameplayUnitSta
         auto_scout: false,
         can_auto_scout: false,
         sergeant: false,
-        cargo_count: 0,
+        cargo: 0,
         native_action: None,
         home_castle: None,
         managed_by: None,
@@ -120,6 +125,7 @@ fn building(id: u32, player: PlayerId, state: ConstructionState) -> GameplayBuil
         flags: Default::default(),
         rally_point: None,
         farm_reseeds: 0,
+        upkeep: None,
         garrison: Vec::new(),
         bridge_span: None,
     }
@@ -139,11 +145,13 @@ fn player(researched: u128, age: aoe_protocol::Age) -> GameplayPlayerState {
         age,
         researched,
         recent_deliveries: [0; 4],
-        unit_counts: [0; aoe_protocol::UnitKind::ALL.len()],
+        unit_counts: [0; aoe_protocol::UnitKind::COUNT],
         held_tiles: 0,
         held_share_ppm: 0,
         food_upkeep_per_minute: 0,
         food_upkeep_shortage: false,
+        wood_upkeep_per_minute: 0,
+        wood_upkeep_shortage: false,
         field_heroes: Vec::new(),
         research_discounts: Vec::new(),
         market_prices: MarketPrices::default(),
@@ -478,4 +486,15 @@ fn resource_snapshot_pages_accumulate_and_a_new_snapshot_clears_old_amounts() {
         snapshot_page: None,
     }));
     assert!(world.amounts.is_empty());
+}
+
+#[test]
+fn transport_capacity_and_occupancy_reach_the_ai() {
+    let mut world = started();
+    let mut ship = unit(3, ME, UnitKind::TransportShip);
+    ship.cargo = u16::from_le_bytes([21, 40]);
+    tick(&mut world, 5, |d| d.units.push(ship));
+    let ships = world.my_units(Some(UnitKind::TransportShip));
+    assert_eq!(ships[0].transport_capacity(), 40);
+    assert_eq!(ships[0].cargo_count(), 21);
 }

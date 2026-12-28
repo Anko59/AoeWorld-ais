@@ -7,6 +7,11 @@ mod wire;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Order {
     Relic(aoe_protocol::RelicAction),
+    /// Negotiate with another realm, or list the seats in sight.
+    Deal {
+        player: PlayerId,
+        action: crate::DealAction,
+    },
     Diplomacy {
         player: PlayerId,
         stance: crate::DiplomaticStance,
@@ -33,7 +38,9 @@ pub enum Order {
         building: EntityId,
         unit: Option<EntityId>,
     },
-    /// Trade Cart or Cog: shuttle between this Market or Dock and the farthest other own one.
+    /// Trade Cart or Cog: shuttle between this own Market or Dock and the farthest one
+    /// of an ally. There is no trade between two own ones: without an ally's Market
+    /// (Dock) that it can reach, more than 12 tiles away, the trader waits and earns nothing.
     Trade {
         unit: EntityId,
         building: EntityId,
@@ -299,12 +306,18 @@ pub enum Order {
         units: Vec<EntityId>,
         building: EntityId,
     },
+    /// Villagers unload at one own drop-off building; those whose load it does not take walk
+    /// beside it. Fishing Ships unload only at a Dock.
+    DropOffSelection {
+        units: Vec<EntityId>,
+        building: EntityId,
+    },
     /// One unit of `kind` at each building; a building listed twice queues two.
     TrainBatch {
         buildings: Vec<EntityId>,
         kind: UnitKind,
     },
-    /// Trade with the allied Market or Dock standing at `tile`.
+    /// Trade between the nearest own Market or Dock and the allied one standing at `tile`.
     AlliedTrade {
         unit: EntityId,
         tile: TileCoord,

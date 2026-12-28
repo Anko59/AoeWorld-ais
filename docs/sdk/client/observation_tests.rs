@@ -52,7 +52,7 @@ fn nothing_held_or_nothing_seen_is_all_new_or_all_removed() {
     let held: BTreeMap<EntityId, (u32, u8)> = [(EntityId(3), (3, 0)), (EntityId(9), (9, 1))].into();
     let seen = vec![(3, 0), (9, 1)];
     assert_eq!(
-        difference(&BTreeMap::new(), &seen, entry_id),
+        difference(&BTreeMap::<EntityId, (u32, u8)>::new(), &seen, entry_id),
         (seen.clone(), Vec::new())
     );
     assert_eq!(

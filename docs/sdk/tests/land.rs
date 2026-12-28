@@ -456,3 +456,34 @@ fn a_bridge_avoids_a_starting_tree_until_it_is_cut() {
         assert_eq!(site == (from, bank), remaining == 0);
     }
 }
+
+#[test]
+fn a_warm_route_follows_each_discovery_through_both_edges_of_a_chunk() {
+    // All the ground is downloaded. The only known path crosses two
+    // seams and a blind spot inside the middle chunk.
+    let gaps = [63, 64, 77, 95, 96];
+    let mut world = super::build_site_scale::map(
+        |_, _| (true, false),
+        |x, y| y == 70 && (60..=100).contains(&x) && !gaps.contains(&x),
+    );
+    let at = |x| TileCoord::new(x, 70);
+    let path: Vec<_> = (60..=100).map(at).collect();
+    for x in gaps {
+        assert!(!world.land_reachable(at(60), at(100)));
+        assert_eq!(world.land_frontier(at(60), at(100)), Some(at(x - 1)));
+        assert_eq!(
+            world.land_route(at(60), at(x - 1)).unwrap(),
+            path[..(x - 60) as usize]
+        );
+        world.apply(M::FogState(FogState {
+            revision: 1,
+            tick: Tick(x as u64),
+            region: TileRect::from_xywh(x, 70, 1, 1),
+            disabled: false,
+            tiles: vec![2],
+            overview: Vec::new(),
+        }));
+    }
+    assert!(world.land_reachable(at(60), at(100)));
+    assert_eq!(world.land_route(at(60), at(100)).unwrap(), path);
+}

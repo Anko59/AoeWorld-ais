@@ -79,10 +79,12 @@ node within the rules table's Euclidean radius around the exhausted node.
 Wood, gold, stone and berry replacements rank that local work area from the perimeter
 of the drop-off actually used, with resource identity breaking ties. A bounded
 1,024-tile land flood excludes disconnected work spots before at most eight
-node attempts, each with at most eight perimeter-route admissions, also capped
+attempts at nodes with a free place, each with at most eight perimeter-route admissions, also capped
 by the shared route budget. This keeps the worker in its reachable forest or
 deposit area
 while preferring the side nearest its Lumber Camp, Mining Camp or Town Center.
+A woodcutter with no tree left in that radius looks once more, twice as far from
+the last tree, because a wood's edge moves away as it is cut.
 Without a replacement or after a terminal resource-route failure it becomes
 idle. A return trip remembers failed perimeter tiles and tries other owned
 drop-off tiles. Exhausting them ends the job while preserving the carried load.
@@ -109,11 +111,11 @@ either a unit kind or a technology. Call `client.cancel_production(building,
 entry_id)` for one entry, or set `batch=True` to remove up to five matching
 waiting units. `queue_length` counts both kinds.
 
-New workers follow the production building's rally point. An exhausted resource
-node falls back to the nearest node of the same object kind within ten tiles,
-then uses ordinary gather admission and its work-slot reservations. Animal
-rallies retain their food profession after the carcass disappears and search
-the same bounded wildlife cells; shepherds and hunters do not switch professions.
+New workers follow the building's rally point. At a used-up node they take the nearest of
+its kind within ten tiles (trees: twenty, as woodcutters do). Unless a Steward employs them,
+they do what its builders do next at an own finished camp or mill, and at a farm with a farmer
+take the nearest free farm within ten tiles. Animal rallies keep their food job once a carcass
+is gone and search the same bounded cells; shepherds and hunters do not switch professions.
 
 Gather, Train, Research and CancelProduction share Move's
 bounded per-session/global command queue, sequencing and role checks. Snapshot
@@ -139,7 +141,9 @@ Synthetic evidence does not qualify finished RTS performance or hardware.
 
 ## Military food upkeep
 
-Each living military unit uses one food per game minute. Scouts, Monks,
+Each living military unit eats by its price, from one food per game minute up
+(`food_upkeep_weight`). A civilisation's own units eat like a Militia, its own
+ships like a Galley. Scouts, Monks,
 Generals and warships count, including troops in shelters or transports.
 Civilian and management units are exempt. Fractional food accrues each tick,
 carries through save and load, and is deducted when it reaches a whole food.
@@ -149,6 +153,27 @@ shortage until food returns. New military training is refused and prepaid
 queues continue. Attack cooldowns progress at half speed during a shortage
 and resume normal speed when food is credited. Missed whole-food payments
 are forgiven.
+
+A training button says what one unit eats a minute, and what the five of a
+Shift click eat. While the army eats more than came in during the last minute,
+the food in the top bar says how long the stock lasts (`food_lasts` in the
+client's `hud/header.rs`); it says nothing when that is a day or more.
+
+## Wood upkeep of buildings
+
+A building is free for 60 minutes of game time after its completion, then costs
+2 % of its own wood price a minute (#2586), taken each game second in whole wood.
+Free for ever are houses, mills, lumber and mining camps, a civilisation's own
+drop-off, farms and fish traps, walls, gates, roads, bridges, foundations and
+buildings without a wood price. A captured or upgraded building keeps its age.
+
+Upkeep never takes the last 100 wood, so a farm or a camp can always be laid.
+Below that the missing wood is forgiven, but the buildings that cost upkeep,
+except Town Centers, train and research at half speed until the bill has been
+paid in full for ten seconds. The bill is one sum a player
+(`economy/state/wood.rs`); Stewards subtract a minute of it from the wood they
+compare with the other resources, and the AI players put one more villager on
+wood for each 14 of it.
 
 ## Dark Age buildings
 
@@ -164,7 +189,7 @@ tests and wire follow. Values are Age of Empires II: Definitive Edition's.
 | Lumber Camp | 100 wood | 35 s | 600 | 2x2 | wood drop-off |
 | Mining Camp | 100 wood | 35 s | 600 | 2x2 | gold and stone drop-off |
 | Mill | 100 wood | 35 s | 600 | 2x2 | food drop-off |
-| Farm | 60 wood | 15 s | 480 | 4x4 | 140 food, needs a Mill, walked on |
+| Farm | 60 wood | 15 s | 480 | 5x5 | 140 food, needs a Mill, walked on |
 | Barracks | 175 wood | 50 s | 1200 | 3x3 | infantry training queue |
 | Palisade Wall | 2 wood a tile | 6 s a tile | 250 | 1x1 | blocks movement |
 | Outpost | 25 wood, 5 stone | 15 s | 500 | 1x1 | line of sight 20 |
@@ -233,7 +258,7 @@ Mill loses its unused queue. The Mill panel displays the server's queue count
 and add/remove availability; `FarmReseedOrder` and `farm_reseeds` carry it over
 the ordinary authenticated protocol and reconnect snapshots.
 Per-tick job work scales with active builders and gatherers. Slot lookups are
-indexed; replacement keeps the ten-tile, 1,024-flood-tile and eight-node bounds
+indexed; replacement keeps the ten-tile (twenty for trees), 1,024-flood-tile and eight-node bounds
 (at most eight perimeter admissions per node).
 Simultaneous construction completions collect builder memberships once, rather
 than scanning every builder per completed site. Synthetic tests cover 100 seats'
@@ -250,14 +275,17 @@ Auto-scout is a per-cavalry toggle. Built-in cavalry lines qualify by kind;
 imported units qualify by their DE unit class (12, 36 or 47), so Steppe Lancers
 and Camel Scouts qualify too. The server sends each unit's `can_auto_scout`
 flag, and the client button and the order check both use it.
-It finds the nearest reachable explored land frontier by integer walking cost,
-with tile coordinates breaking ties, then uses ordinary authoritative movement.
-Searches use only explored terrain, respect water, cliffs and building corners,
-and remember failed targets. A fair cursor admits eight jobs per tick, at most
-128 heap pops per job. Sixteen searches may retain up to 65,536 visited tiles
-each; searches without a frontier sleep until the player's vision changes.
-Move, Stop, attack, death and removal clear the toggle and its search memory.
-The cavalry command panel shows the server's toggle, including mixed groups.
+A scout rides from goal to goal on the border of the known land and chooses the next one a tile before it
+arrives, so it does not stop. It reads map regions (connected ground of a 32×32 chunk) in the order a walk
+reaches them and weighs the way, how much is dark round the goal (a crumb counts as 32 tiles farther), 48 tiles
+of distance to the goals of the player's other scouts, and 12 tiles for turning back. Tiles it cannot see are never
+goals; whether a half-known chunk is connected is read from the map, as every move order does. A scout begins
+to search on its own tick, one in a quarter of a second (at once in or after a ride or a hit), and reads 32 regions a tick.
+When it finds nothing, that answers its other scouts on the same land for 20 seconds. A ride that ended early, or did not get on for ten seconds, is not tried again for a minute. A hit scout neither fights nor stops: it rides on
+another way and keeps 14 tiles off that place for 90 seconds. When only such ground is left it leaves the danger
+and waits, looking again every 20 seconds. With no dark ground in reach it waits 20 seconds too, as a way may have
+opened behind its search; after a second such search it is idle and looks again after 40, then every 80 seconds.
+Move, Stop, attack, death and removal clear the toggle and its search memory; card and button show all this.
 
 Start activation also surveys the whole map on a bounded coarse lattice,
 ranking connected sampled lowlands before elevation and centre distance.
@@ -273,7 +301,8 @@ coarse lattice is a preference, not a claim of a certified route between samples
 
 Natural ore patches use one jittered cluster per 384×192 tiles for gold and
 192×96 for stone (at most eight candidates per cell, before terrain/access
-filtering). A gold patch holds 2–4 tiles, since gold never runs out (#2112);
+filtering). A quarter of the gold cells have no patch; the others hold 2–4
+tiles, since gold never runs out (#2112);
 forage and stone patches hold 4–8. Each gold tile takes five miners
 (`GOLD_MINERS_PER_TILE`); a sixth is sent to a free gold tile nearby or refused the order.
 Decorative rocks retain relief influence, with less lowland dirt
@@ -456,9 +485,12 @@ Roads are Dark Age dirt tracks: 1 wood per tile, two seconds for one villager,
 100 HP, no collision. Drag a line (up to 64 tiles), as for walls; Shift appends
 construction. Every tile must be explored, walkable and free of structures or
 resources. The whole line is validated before spending. Completed tiles give
-all land units, including enemies, 25% more movement speed while their centres
-occupy the tile. Foundations and demolished roads give no bonus. Routes and
-pathfinding costs are unchanged; an empty road index skips tile lookups.
+all land units, including enemies, 60% more movement speed while their centres
+occupy the tile; a group takes the pace of the tile under its anchor. Land
+nobody watches gives the same. Foundations and demolished roads give no bonus.
+Marches of soldiers, and trips of villagers and traders over 12 tiles, go by a
+road when the way to it, along it and on from it takes less time than the way
+without it. An empty road index skips tile lookups.
 
 The close view paints the pack's native dirt sheet into the shared terrain;
 the far map's F6 Roads & bridges layer shows known roads and crossings. Vassals

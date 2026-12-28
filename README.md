@@ -42,3 +42,21 @@ If something fails, send us what `./tool doctor` prints and what `docker logs ao
 
 All code here is under the MIT licence (`LICENSE`). The maps are made from open data: ETOPO 2022 (NOAA, public domain), HYDE 3.2.1 (DANS, CC BY 4.0), HydroSHEDS (WWF), Natural
 Earth (public domain) and a potential-biome map (CC BY-SA 4.0). The sources of each are in its package, `source_locks`.
+
+## Lend your machine
+
+If the owner has added your GitHub login to the list, you can run ranked games without writing an AI.
+Use a clean kit under your home folder with Python 3.9 or newer, Docker and a working GitHub fork.
+On macOS start Colima first. Allow about 4 GB of memory per core while the programs build.
+
+    ./tool update
+    ./tool worker --cores 2 --hours 4
+
+This runs up to two games at once for up to four hours. Press Ctrl-C to stop sooner. No game is locked
+to your computer. Workers take the list in random order and the league counts each game once.
+Update before another session. One list contains up to 50 games and works while the owner is playing.
+
+The host uses gh to publish each result and recording on a public lend- branch of your fork.
+There is no pull request. The isolated games have no network, GitHub credentials or private civilisation file.
+The league checks one random game per group of ten and every game with your own AI before counting
+the group. A difference blocks the whole account and discards its pending results.

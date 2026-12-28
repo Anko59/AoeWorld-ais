@@ -1,6 +1,6 @@
 //! Shared reachability, frontier and route queries over explored public terrain.
 use crate::World;
-use aoe_core::TileCoord;
+use aoe_core::{TileCoord, TileRect};
 use aoe_map::{ANY_PLAYER, LandBucket, RegionChunk, Regions};
 use std::{
     cmp::Reverse,
@@ -10,6 +10,7 @@ use std::{
 };
 
 mod ground;
+mod pockets;
 #[cfg(test)]
 mod tests;
 use ground::KnownLand;
@@ -149,11 +150,23 @@ impl World {
     pub(super) fn invalidate_land(&mut self, chunks: impl IntoIterator<Item = (i32, i32)>) {
         let last_x = self.width.saturating_sub(1).div_euclid(32);
         let last_y = self.height.saturating_sub(1).div_euclid(32);
-        let mut chunks = chunks
+        self.invalidate_areas(
+            chunks
+                .into_iter()
+                .filter(|&(x, y)| (0..=last_x).contains(&x) && (0..=last_y).contains(&y))
+                .map(|(x, y)| TileRect::from_xywh(x * 32, y * 32, 32, 32)),
+        );
+    }
+
+    pub(super) fn invalidate_areas(&mut self, areas: impl IntoIterator<Item = TileRect>) {
+        let (width, height) = (self.width, self.height);
+        let mut areas = areas
             .into_iter()
-            .filter(|&(x, y)| (0..=last_x).contains(&x) && (0..=last_y).contains(&y))
+            .filter(|area| {
+                area.min.x < width && area.max.x > 0 && area.min.y < height && area.max.y > 0
+            })
             .peekable();
-        if self.map_hash.is_none() || chunks.peek().is_none() {
+        if self.map_hash.is_none() || areas.peek().is_none() {
             return;
         }
         self.land_revision += 1;
@@ -167,11 +180,8 @@ impl World {
         };
         if let Some(land) = cache {
             land.routes.clear();
-            for (x, y) in chunks {
-                land.regions.invalidate(
-                    TileCoord::new(x * 32, y * 32),
-                    TileCoord::new(x * 32 + 32, y * 32 + 32),
-                );
+            for area in areas {
+                land.regions.invalidate(area.min, area.max);
             }
         }
     }

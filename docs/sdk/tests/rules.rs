@@ -159,12 +159,34 @@ fn castle_blast_research_names_the_stock_unit_that_benefits() {
     assert_eq!(row.improves, [UnitKind::TrebuchetUnpacked]);
 }
 
+#[test]
+fn the_remote_catalogue_and_the_default_sdk_share_one_roster() {
+    let seat = rules::Catalogue::decode(&[], &[]).unwrap();
+    for site in BuildingKind::ALL {
+        let training = seat.trainable(site);
+        assert_eq!(training, rules::trainable(site));
+        for kind in training {
+            let (name, _, row) = seat.unit(kind).unwrap();
+            assert!(!name.is_empty());
+            assert_eq!(row.class, rules::unit_profile(kind).class);
+            assert_eq!(seat.unit_cost(kind, &[]), Some(rules::unit_cost(kind)));
+        }
+        for age in [Age::Dark, Age::Feudal, Age::Castle, Age::Imperial] {
+            assert_eq!(
+                seat.training_options(site, age, &[]),
+                rules::training_options(site, age, &[])
+            );
+        }
+    }
+    assert!(rules::Catalogue::decode(&[0; 3], &[]).is_err());
+}
+
 /// One row and the whole table say the same about every technology.
 #[test]
 fn a_single_technology_is_its_row_of_the_table() {
     let table = rules::technologies();
     assert!(!table.is_empty());
-    for tech in Tech::ALL {
+    for tech in crate::Tech::ALL {
         let row = table.iter().find(|row| row.tech == tech);
         assert_eq!(rules::technology(tech), row);
     }

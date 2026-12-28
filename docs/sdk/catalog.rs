@@ -155,7 +155,7 @@ impl StartingNodes {
 
 /// Keep each kind together so looking for fish skips an entire forest.
 #[derive(Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
-struct ChunkNodes([Box<[Node]>; 4]);
+struct ChunkNodes([nodes::Group; 4]);
 
 impl FromIterator<Node> for ChunkNodes {
     fn from_iter<I: IntoIterator<Item = Node>>(nodes: I) -> Self {
@@ -163,7 +163,7 @@ impl FromIterator<Node> for ChunkNodes {
         for node in nodes {
             groups[node.kind as usize].push(node);
         }
-        Self(groups.map(Vec::into_boxed_slice))
+        Self(groups.map(nodes::Group::pack))
     }
 }
 
@@ -173,16 +173,19 @@ impl ChunkNodes {
             Some(kind) => std::slice::from_ref(&self.0[kind as usize]),
             None => self.0.as_slice(),
         };
-        groups.iter().flat_map(|group| group.iter().copied())
+        groups.iter().flat_map(nodes::Group::iter)
     }
 }
+
+mod ground;
+mod nodes;
+pub(crate) use ground::GroundChunk;
 
 /// The immutable ground and resources the SDK reads from a public map chunk.
 #[derive(Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct TerrainObservation {
     pub(crate) key: (i32, i32),
-    #[serde(with = "probe_ground")]
-    ground: [Ground; 1024],
+    ground: GroundChunk,
     nodes: ChunkNodes,
 }
 
@@ -206,7 +209,7 @@ impl TerrainObservation {
         }
         Some(Self {
             key,
-            ground,
+            ground: GroundChunk::pack(ground),
             nodes: nodes.into_iter().collect(),
         })
     }
@@ -229,7 +232,7 @@ impl TerrainObservation {
             .collect();
         Self {
             key: (chunk.x, chunk.y),
-            ground,
+            ground: GroundChunk::pack(ground),
             nodes,
         }
     }
@@ -246,12 +249,15 @@ pub struct ResourceCatalog {
 
 impl ResourceCatalog {
     /// Chunks not yet requested, marked as requested (at most `limit`).
-    pub(crate) fn take_wanted(&mut self, wanted: &[(i32, i32)], limit: usize) -> Vec<(i32, i32)> {
+    pub(crate) fn take_wanted(
+        &mut self,
+        wanted: impl IntoIterator<Item = ChunkKey>,
+        limit: usize,
+    ) -> Vec<ChunkKey> {
         let fresh: Vec<_> = wanted
-            .iter()
+            .into_iter()
             .filter(|chunk| !self.chunks.contains_key(chunk) && !self.requested.contains(chunk))
             .take(limit)
-            .copied()
             .collect();
         self.requested.extend(fresh.iter().copied());
         fresh
@@ -300,7 +306,7 @@ impl ResourceCatalog {
         self.chunks.len()
     }
 
-    pub(crate) fn ground_chunk(&self, chunk: (i32, i32)) -> Option<&[Ground; 1024]> {
+    pub(crate) fn ground_chunk(&self, chunk: (i32, i32)) -> Option<&GroundChunk> {
         #[cfg(test)]
         CHUNK_LOOKUPS.with(|n| n.set(n.get() + 1));
         self.chunks
@@ -334,23 +340,24 @@ thread_local! {
 #[cfg(test)]
 mod tests;
 
-// Serde's array implementations stop at 32 elements.
-mod probe_ground {
-    use super::Ground;
-    use serde::{Deserialize, Deserializer, Serialize, Serializer};
-
-    pub(super) fn serialize<S: Serializer>(
-        ground: &[Ground; 1024],
-        serializer: S,
-    ) -> Result<S::Ok, S::Error> {
-        ground.as_slice().serialize(serializer)
+impl ResourceCatalog {
+    pub(crate) fn index_bytes(&self) -> usize {
+        self.chunks.len() * size_of::<(ChunkKey, Arc<TerrainObservation>)>()
+            + self.requested.len() * size_of::<ChunkKey>()
     }
+}
 
-    pub(super) fn deserialize<'de, D: Deserializer<'de>>(
-        deserializer: D,
-    ) -> Result<[Ground; 1024], D::Error> {
-        Vec::<Ground>::deserialize(deserializer)?
-            .try_into()
-            .map_err(|_| serde::de::Error::custom("expected 1024 terrain cells"))
+impl TerrainObservation {
+    /// Retained public ground and node lists. The host can count this once
+    /// on insertion, regardless of how many seats have seen this chunk.
+    pub fn storage_bytes(&self) -> usize {
+        size_of::<Self>()
+            + self.ground.storage_bytes()
+            + self
+                .nodes
+                .0
+                .iter()
+                .map(nodes::Group::storage_bytes)
+                .sum::<usize>()
     }
 }

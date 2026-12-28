@@ -173,6 +173,10 @@ fn all_orders() -> Vec<Order> {
             units: vec![id(1), id(2)],
             building: id(7),
         },
+        Order::DropOffSelection {
+            units: vec![id(1), id(2)],
+            building: id(7),
+        },
         Order::TrainBatch {
             buildings: vec![id(7), id(7), id(8)],
             kind: UnitKind::Militia,
@@ -266,8 +270,8 @@ fn every_order_maps_to_a_wire_message_that_round_trips() {
     // selective and all-unit ejection use the same current Ungarrison order.
     // Bridge, garrison/ejection, load/unload and formation share the current combined wire.
     // Combat stance adds one bounded group command.
-    // Delete, bell, back to work, patrol, selections, batches, allied orders and chat add 13.
-    assert_eq!(seen.len(), 40, "distinct wire variants: {seen:?}");
+    // Delete, bell, back to work, patrol, selections, batches, allied orders and chat add 14.
+    assert_eq!(seen.len(), 41, "distinct wire variants: {seen:?}");
 }
 
 #[test]

@@ -92,6 +92,27 @@ pub struct Orders {
 }
 
 impl Orders {
+    /// An empty decision whose orders are numbered from `next`, for a player that plays
+    /// its seat inside the process that holds the seat's mirror.
+    pub fn starting(next: u64) -> Self {
+        Self {
+            next,
+            messages: Vec::new(),
+            refused: Vec::new(),
+            focus: None,
+        }
+    }
+
+    /// What the player asked for, once it has decided.
+    pub fn finish(self) -> Sent {
+        Sent {
+            next: self.next,
+            messages: self.messages,
+            refused: self.refused,
+            focus: self.focus,
+        }
+    }
+
     /// Send one order. Its verdict arrives later as `Event::OrderResult` with this number.
     pub fn send(&mut self, order: Order) -> u64 {
         let sequence = self.next;
@@ -110,6 +131,17 @@ impl Orders {
     pub fn focus_view(&mut self, tile: Option<TileCoord>) {
         self.focus = Some(tile);
     }
+}
+
+/// One decision's orders, as [`Orders::finish`] returns them.
+pub struct Sent {
+    /// The number of the next order.
+    pub next: u64,
+    pub messages: Vec<GameplayClientMessage>,
+    /// Refusals the seat made itself, to hand to the player with its next events.
+    pub refused: Vec<Event>,
+    /// A new place to look at (`None` inside: follow the realm), when the player moved.
+    pub focus: Option<Option<TileCoord>>,
 }
 
 /// An AI: called at every decision of its seat, in game-clock order.
@@ -150,12 +182,7 @@ pub fn play_on(
         let tick = mirror.world().tick();
         if mirror.world().ready() && last != Some(tick) {
             last = Some(tick);
-            let mut orders = Orders {
-                next,
-                messages: Vec::new(),
-                refused: Vec::new(),
-                focus: None,
-            };
+            let mut orders = Orders::starting(next);
             player.decide(mirror.world(), &std::mem::take(&mut events), &mut orders);
             next = orders.next;
             events.extend(orders.refused);

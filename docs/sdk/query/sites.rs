@@ -2,6 +2,54 @@
 use crate::catalog::Ground;
 use crate::{model::BuildingKind, world::World};
 use aoe_core::{TileCoord, TileRect};
+use std::sync::Mutex;
+
+/// One unsuccessful search without exclusions. A narrower search with
+/// more constraints cannot turn up a site until the slot learns of a
+/// change to the ground or an obstacle. Never keep a caller's avoid list.
+#[derive(Debug, Default)]
+pub(crate) struct SiteSearch(Mutex<Option<Search>>);
+
+#[derive(Debug, Clone, Copy)]
+struct Search {
+    kind: BuildingKind,
+    origins: TileRect,
+    gap: i32,
+}
+
+impl Clone for SiteSearch {
+    fn clone(&self) -> Self {
+        // A guest may keep querying an older view during the next delivery.
+        Self::default()
+    }
+}
+
+impl SiteSearch {
+    pub(crate) fn clear(&mut self) {
+        *self = Self::default();
+    }
+
+    fn remember_miss(&self, query: Search) {
+        if let Ok(mut last) = self.0.try_lock() {
+            *last = Some(query);
+        }
+    }
+
+    fn rules_out(&self, query: Search) -> bool {
+        // Queries of the same view can run concurrently. A busy cache
+        // just means this reader will do its own search.
+        self.0.try_lock().is_ok_and(|last| {
+            last.is_some_and(|old| {
+                old.kind == query.kind
+                    && old.gap <= query.gap
+                    && old.origins.min.x <= query.origins.min.x
+                    && old.origins.min.y <= query.origins.min.y
+                    && old.origins.max.x >= query.origins.max.x
+                    && old.origins.max.y >= query.origins.max.y
+            })
+        })
+    }
+}
 
 impl World {
     /// A tile for a new `kind` building near `near`, or `None`: every footprint
@@ -25,41 +73,58 @@ impl World {
         }
         let side = kind.side();
         let depth = kind.depth();
-        // Only what overlaps the farthest candidate grown by its gap can block.
-        let reach = max_radius.max(0) + side.max(depth) + gap.max(0);
-        let area = TileRect::new(
-            TileCoord::new(near.x - reach, near.y - reach),
-            TileCoord::new(near.x + reach + 1, near.y + reach + 1),
-        );
-        // A legal top-left tile leaves the whole footprint two tiles
-        // inside the map. A refused site rules out only that exact origin.
+        // The entire footprint must fit in the explored bounds and leave
+        // two tiles at the map edge. Still test every hole inside the bounds.
+        let seen = self.fog.explored_bounds()?;
         let origins = TileRect::new(
-            TileCoord::new((near.x - max_radius).max(2), (near.y - max_radius).max(2)),
             TileCoord::new(
-                (near.x + max_radius + 1).min(self.width - side - 1),
-                (near.y + max_radius + 1).min(self.height - depth - 1),
+                (near.x - max_radius).max(2).max(seen.min.x),
+                (near.y - max_radius).max(2).max(seen.min.y),
+            ),
+            TileCoord::new(
+                (near.x + max_radius + 1).min(seen.max.x.min(self.width - 2) - side + 1),
+                (near.y + max_radius + 1).min(seen.max.y.min(self.height - 2) - depth + 1),
             ),
         );
         if origins.width() <= 0 || origins.height() <= 0 {
             return None;
         }
+        let query = Search { kind, origins, gap };
+        if self.site_search.rules_out(query) {
+            return None;
+        }
+        // Obstacles in the gap still count, including those outside the fog bounds.
+        let pad = gap.max(0);
+        let area = TileRect::new(
+            TileCoord::new(origins.min.x - pad, origins.min.y - pad),
+            TileCoord::new(
+                origins.max.x + side - 1 + pad,
+                origins.max.y + depth - 1 + pad,
+            ),
+        );
         let mut blocked = self.blocked_origins(origins, area, kind, gap);
+        let mut excluded = false;
         for &tile in avoid {
-            if origins.contains(tile) {
+            if origins.contains(tile) && !blocked.contains(tile) {
+                excluded = true;
                 blocked.mark(TileRect::from_xywh(tile.x, tile.y, 1, 1));
             }
         }
-        // Candidates and their footprints stay within `reach` of `near`; the
-        // chunks under them are looked up once each, as the search needs them.
+        // Keep the square ring order. Skip whole rings and rows that
+        // cannot contain an explored footprint.
         let mut chunks = SiteChunks::new(self, area);
-        for radius in 0..=max_radius {
-            for dy in -radius..=radius {
+        let (left, right) = (origins.min.x - near.x, origins.max.x - 1 - near.x);
+        let (top, bottom) = (origins.min.y - near.y, origins.max.y - 1 - near.y);
+        let first = 0.max(left).max(-right).max(top).max(-bottom);
+        let last = (-left).max(right).max(-top).max(bottom);
+        for radius in first..=last {
+            for dy in top.max(-radius)..=bottom.min(radius) {
                 // A ring: its top and bottom rows whole, else its two ends.
-                let step = if dy.abs() == radius { 1 } else { 2 * radius };
-                let mut dx = -radius;
-                while dx <= radius {
+                let full = dy.abs() == radius;
+                let mut dx = if full { left.max(-radius) } else { -radius };
+                while dx <= right.min(radius) {
                     let origin = TileCoord::new(near.x + dx, near.y + dy);
-                    if origins.contains(origin)
+                    if dx >= left
                         && !blocked.contains(origin)
                         && Self::suitable_ground(
                             kind,
@@ -69,9 +134,12 @@ impl World {
                     {
                         return Some(origin);
                     }
-                    dx += step.max(1);
+                    dx += if full { 1 } else { 2 * radius };
                 }
             }
+        }
+        if !excluded {
+            self.site_search.remember_miss(query);
         }
         None
     }
@@ -205,7 +273,10 @@ struct SiteChunks<'a> {
 }
 
 /// One chunk's exact-fog bits (`None`: never seen) and ground (`None`: unread).
-type ChunkPair<'a> = (Option<&'a [u8; 1024]>, Option<&'a [Ground; 1024]>);
+type ChunkPair<'a> = (
+    Option<&'a crate::fog::Explored>,
+    Option<&'a crate::catalog::GroundChunk>,
+);
 
 impl<'a> SiteChunks<'a> {
     const SIDE: i32 = 32;

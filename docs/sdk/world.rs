@@ -15,7 +15,9 @@ use std::{
 };
 
 mod bridges;
+pub(crate) mod buildings;
 mod land;
+mod units;
 
 /// Bound on remembered dying units (an event dedup set, not game state).
 const MAX_DYING_MEMORY: usize = 8_192;
@@ -38,9 +40,10 @@ pub struct World {
     pub(crate) subscription: u64,
     /// The newest subscription asked for.
     pub(crate) asked: u64,
-    pub(crate) units: BTreeMap<EntityId, GameplayUnitState>,
-    pub(crate) buildings: BTreeMap<EntityId, GameplayBuildingState>,
+    pub(crate) units: units::Units,
+    pub(crate) buildings: buildings::Buildings,
     pub(crate) bridges: aoe_map::ResourceOverlay,
+    pub(crate) site_search: crate::query::SiteSearch,
     land_index: land::SharedLand,
     land_revision: u64,
     pub(crate) relics: Option<aoe_protocol::RelicView>,
@@ -80,6 +83,12 @@ impl World {
         else {
             return None;
         };
+        // Fog projects overview pixels onto chunks using these dimensions,
+        // even for sessions that never download terrain.
+        let supported = 1..=aoe_core::MAX_WORLD_DIMENSION_TILES;
+        if !supported.contains(width_tiles) || !supported.contains(height_tiles) {
+            return None;
+        }
         Some(Self {
             world_id: *world_id,
             tick: 0,
@@ -92,9 +101,10 @@ impl World {
             civilisation: None,
             subscription: 0,
             asked: 0,
-            units: BTreeMap::new(),
-            buildings: BTreeMap::new(),
+            units: units::Units::default(),
+            buildings: buildings::Buildings::default(),
             bridges: Default::default(),
+            site_search: Default::default(),
             land_index: Default::default(),
             land_revision: 0,
             animals: BTreeMap::new(),
@@ -137,9 +147,10 @@ impl World {
                 players,
                 buildings,
             } if self.answers(revision) => {
+                self.site_search.clear();
                 self.subscription = revision;
                 self.tick = tick.0;
-                self.units = units.into_iter().map(|u| (u.id, u)).collect();
+                self.units = units::Units::Indexed(units.into_iter().map(|u| (u.id, u)).collect());
                 self.move_queues.clear();
                 let mut overlay = aoe_map::ResourceOverlay::default();
                 for b in &buildings {
@@ -149,7 +160,6 @@ impl World {
                     self.bridges = overlay;
                     self.reset_land_index();
                 }
-                self.buildings = buildings.into_iter().map(|b| (b.id, b)).collect();
                 self.dying_seen = self
                     .units
                     .values()
@@ -159,6 +169,7 @@ impl World {
                 if self.me.is_none() {
                     self.me = self.identify(&players);
                 }
+                self.buildings = buildings::Buildings::snapshot(buildings, self.me);
                 self.economy = players.into_iter().find(|p| Some(p.player) == self.me);
                 self.snapshot_seen = true;
             }
@@ -169,6 +180,8 @@ impl World {
                 entered,
                 left,
             } if self.answers(revision) => {
+                // A new revision can hide the previous view's ground relics.
+                self.site_search.clear();
                 self.subscription = revision;
                 self.tick = tick.0;
                 if let Some(view) = &mut self.diplomacy {
@@ -194,6 +207,9 @@ impl World {
                 changed_buildings,
                 building_removals,
             } if revision == self.subscription => {
+                if !changed_buildings.is_empty() || !building_removals.is_empty() {
+                    self.site_search.clear();
+                }
                 let previous_tick = self.tick;
                 self.tick = tick.0;
                 for unit in changed_units {
@@ -225,6 +241,9 @@ impl World {
                 self.diplomacy = Some(view);
             }
             M::Relics(view) if view.revision == self.subscription => {
+                if self.relics().is_some_and(|held| held.ground != view.ground) {
+                    self.site_search.clear();
+                }
                 self.relics = Some(view);
             }
             M::WildlifeState {
@@ -241,20 +260,31 @@ impl World {
                 let size = (self.width, self.height);
                 let toggled = self.fog.disabled() != fog.disabled;
                 let changed = Arc::make_mut(&mut self.fog).apply(fog, size);
+                if toggled || !changed.is_empty() {
+                    self.site_search.clear();
+                }
                 if toggled {
                     self.reset_land_index();
                 } else {
-                    self.invalidate_land(changed);
+                    self.invalidate_areas(changed.into_values());
                 }
                 self.fog_dirty = true;
             }
             M::FogDelta(delta) if delta.revision == self.subscription => {
                 if let Some(changed) = Arc::make_mut(&mut self.fog).apply_delta(&delta) {
-                    self.invalidate_land(changed);
+                    if !changed.is_empty() {
+                        self.site_search.clear();
+                    }
+                    self.invalidate_areas(changed.into_values());
                     self.fog_dirty = true;
                 }
             }
             M::ResourceState(state) => {
+                // A positive amount still blocks the tile. A cut tree or
+                // replacement of the starting kit can open a site.
+                if state.from_revision.is_none() || state.changes.iter().any(|c| c.remaining == 0) {
+                    self.site_search.clear();
+                }
                 if state.from_revision.is_none()
                     && state.snapshot_page.is_none_or(|(offset, _)| offset == 0)
                 {
@@ -283,43 +313,8 @@ impl World {
     }
 
     fn apply_unit(&mut self, unit: GameplayUnitState, previous_tick: u64, events: &mut Vec<Event>) {
-        let mine = Some(unit.player) == self.me;
         let old = self.units.insert(unit.id, unit);
-        if mine {
-            if old.is_none() && !dying(&unit) {
-                events.push(Event::UnitSpawned {
-                    id: unit.id,
-                    kind: unit.kind,
-                });
-            }
-            // A unit returning from garrison or a view change can still
-            // carry the hit it had when it disappeared.
-            if let Some(hit) = unit.last_hit
-                && old.map_or(hit.tick.0 >= previous_tick, |unit| {
-                    unit.last_hit != Some(hit)
-                })
-            {
-                events.push(Event::UnderAttack {
-                    target: unit.id,
-                    attacker: Some(hit.attacker),
-                    building: false,
-                    tile: unit.position.tile_floor(),
-                });
-            }
-        }
-        if dying(&unit) && self.dying_seen.insert(unit.id) {
-            if self.dying_seen.len() > MAX_DYING_MEMORY {
-                self.dying_seen.clear();
-                self.dying_seen.insert(unit.id);
-            }
-            events.push(Event::UnitDied {
-                id: unit.id,
-                kind: unit.kind,
-                owner: unit.player,
-                mine,
-                tile: unit.position.tile_floor(),
-            });
-        }
+        self.unit_events(&unit, old.as_ref(), previous_tick, events);
     }
 
     fn apply_building(&mut self, building: GameplayBuildingState, events: &mut Vec<Event>) {
@@ -386,6 +381,8 @@ impl World {
     }
 
     fn refresh_observed_land(&mut self, key: (i32, i32)) {
+        // A node beyond the explored edge can still be in the requested gap.
+        self.site_search.clear();
         if self.fog.disabled() || self.fog.exact_chunk(key).is_some() {
             self.invalidate_land([key]);
         }
@@ -412,5 +409,30 @@ pub(crate) fn apply_amounts(
         {
             Arc::make_mut(starting).insert(node);
         }
+    }
+}
+
+impl World {
+    /// Estimate private mirror storage from collection sizes without scanning
+    /// entities. Shared terrain is counted once by the serving catalog. Shared
+    /// resource snapshots, path caches and tree node overhead are excluded.
+    pub fn mirror_storage_bytes(&self) -> usize {
+        let units = self.units.storage_bytes();
+        let buildings = self.buildings.storage_bytes();
+        let amounts = if Arc::strong_count(&self.amounts) == 1 {
+            self.amounts.len() * (size_of::<u64>() + size_of::<u16>())
+        } else {
+            0
+        };
+        size_of::<Self>()
+            + units
+            + buildings
+            + amounts
+            + self.animals.len() * (size_of::<EntityId>() + size_of::<Animal>())
+            + self.projectiles.capacity() * size_of::<Projectile>()
+            + self.dying_seen.len() * size_of::<EntityId>()
+            + self.move_queues.capacity() * size_of::<aoe_protocol::MoveQueue>()
+            + self.catalog.index_bytes()
+            + self.fog.storage_bytes()
     }
 }
