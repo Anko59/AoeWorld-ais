@@ -1,0 +1,16 @@
+{
+ "id": "entry_r3_267__gatekeeper_tide",
+ "name": "Gatekeeper Tide",
+ "idea": "Bundled Iron Castle Tide, plus: declare Neutral realms Enemy at once and accept pure gifts.",
+ "family": "entry_r3_267__gatekeeper_tide",
+ "kind": "open",
+ "parents": [],
+ "state": "duplicate",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ },
+ "large_games": 0
+}

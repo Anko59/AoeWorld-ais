@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_229_open_s2__crown_harvest",
+ "name": "Crown Harvest",
+ "idea": "Sweep the home ring for 75 seconds from the nearest spoke. Fund rams first and direct siege hosts toward a visible king or the oldest known enemy town. Scale food cavalry production to absorb late farm surpluses.",
+ "family": "landing",
+ "kind": "open",
+ "parents": [
+  "r3_163_a_better_beachhead_tide_more",
+  "entry_r3_229__crown_harvest"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 2
+}

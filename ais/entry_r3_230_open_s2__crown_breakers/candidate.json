@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_230_open_s2__crown_breakers",
+ "name": "Crown Breakers",
+ "idea": "Scout nearby gaps in the fog first, then mass rams and detach a close assault party to seize towns during field battles.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_171__border_bowmen",
+  "entry_r3_230__crown_breakers"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

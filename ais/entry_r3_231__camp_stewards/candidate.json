@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_231__camp_stewards",
+ "name": "Camp Stewards",
+ "idea": "Redistribute idle workers to lightly staffed timber and gold camps, then search outward for accessible work to sustain siege campaigns.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_227__crown_breakers"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.4,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

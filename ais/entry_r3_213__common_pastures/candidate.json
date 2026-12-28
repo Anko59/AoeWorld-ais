@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_213__common_pastures",
+ "name": "Common Pastures",
+ "idea": "Settle early, then convert farm surpluses into armored light cavalry when gold mines run dry. Keep spears proportional to enemy riders.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.4,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 2
+}

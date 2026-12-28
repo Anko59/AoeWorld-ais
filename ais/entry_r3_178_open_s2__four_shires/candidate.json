@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_178_open_s2__four_shires",
+ "name": "Four Shires",
+ "idea": "Grow four towns behind a small knight screen. Reserve stone and maintain villager production during quiet army shortages, then mass cavalry and supporting bows.",
+ "family": "knight wave",
+ "kind": "open",
+ "parents": [
+  "entry_r3_178__saddle_and_string"
+ ],
+ "state": "active",
+ "decision_hz": 1.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 6
+}

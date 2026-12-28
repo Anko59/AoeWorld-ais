@@ -1,0 +1,20 @@
+{
+ "id": "entry_r3_252_open_s2__gatebreakers",
+ "name": "Gatebreakers",
+ "idea": "Scout expanding inland rings after gathering sheep, route workers toward nearby drops and prioritize timber during shortages, build siege earlier and send rams through field battles to capture seats while infantry screens them.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_240__orchard_guard",
+  "entry_r3_235__short_haul",
+  "entry_r3_252__gatebreakers"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

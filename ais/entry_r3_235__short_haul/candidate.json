@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_235__short_haul",
+ "name": "Short Haul",
+ "idea": "Expand with Pasture Guard and sustain cavalry by routing idle labor toward distinct resources with short return trips to camps.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_185__pasture_guard"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

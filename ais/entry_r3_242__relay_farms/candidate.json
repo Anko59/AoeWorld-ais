@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_242__relay_farms",
+ "name": "Relay Farms",
+ "idea": "Match farmers to individual fields. Prioritize stables during gold shortages and sell surplus timber for swords.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_192__crop_rotation"
+ ],
+ "state": "dropped",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 1
+}

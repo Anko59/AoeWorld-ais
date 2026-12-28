@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_251_open_s2__forest_sappers",
+ "name": "Forest Sappers",
+ "idea": "Favor clustered timber and put early houses opposite the woodline. Build an earlier siege train behind a spreading farm economy. Seek the royal seat and detach nearby infantry to finish captures under fire.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_251__crown_breakers"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_234__gate_company",
+ "name": "Gate Company",
+ "idea": "Expand through early settler crews. Send rams and a close melee escort straight at seats during field battles, favoring the oldest known town as a likely capital.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_171__border_bowmen"
+ ],
+ "state": "replaced",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

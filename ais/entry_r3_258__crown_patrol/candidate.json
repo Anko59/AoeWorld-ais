@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_258__crown_patrol",
+ "name": "Crown Patrol",
+ "idea": "Keep siege pressure while prioritizing threats near the royal town and dispatching local relief to secondary raids.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_251_open_s2__forest_sappers"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

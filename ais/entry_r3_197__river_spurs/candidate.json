@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_197__river_spurs",
+ "name": "River Spurs",
+ "idea": "Finance a mounted vanguard from surplus gold and convert farm surpluses into light cavalry as mines run dry. Raid exposed workers during siege preparation.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_176__orchard_riders"
+ ],
+ "state": "dropped",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 1
+}

@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_220__orchard_outriders",
+ "name": "Orchard Outriders",
+ "idea": "Protect sword production with timber sales and use surplus food for light cavalry before resorting to mass spears.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_171__border_bowmen"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

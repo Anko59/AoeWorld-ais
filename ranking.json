@@ -1,8 +1,73 @@
 [
  {
+  "id": "entry_r3_270__royal_progress",
+  "name": "Royal Progress",
+  "rating": 1659
+ },
+ {
+  "id": "entry_r3_269__mill_patrol",
+  "name": "Mill Patrol",
+  "rating": 1646
+ },
+ {
+  "id": "entry_r3_229_open_s2__crown_harvest",
+  "name": "Crown Harvest",
+  "rating": 1622
+ },
+ {
+  "id": "r3_156_counter_everything",
+  "name": "Weighed Swords",
+  "rating": 1612
+ },
+ {
+  "id": "r3_149_a_better_crown_guard",
+  "name": "Crown Guard, priced right",
+  "rating": 1604
+ },
+ {
   "id": "entry_r3_170__yew_orchard",
   "name": "Yew Orchard",
-  "rating": 1531
+  "rating": 1603
+ },
+ {
+  "id": "r3_150_one_deadly_ball",
+  "name": "Closing Fist",
+  "rating": 1602
+ },
+ {
+  "id": "entry_r3_178_open_s2__four_shires",
+  "name": "Four Shires",
+  "rating": 1602
+ },
+ {
+  "id": "r3_162_land_grabber",
+  "name": "Homesteads",
+  "rating": 1590
+ },
+ {
+  "id": "r3_142_landing",
+  "name": "Beachhead Tide",
+  "rating": 1586
+ },
+ {
+  "id": "entry_r3_264__crown_breakers",
+  "name": "Crown Breakers",
+  "rating": 1579
+ },
+ {
+  "id": "r3_147_crown_guard_and_foreseen_cas",
+  "name": "Paper Crown",
+  "rating": 1579
+ },
+ {
+  "id": "r3_135_foreseen_castle_tide_and_win",
+  "name": "Foreseen Tide on Firm Ground",
+  "rating": 1577
+ },
+ {
+  "id": "entry_r3_262__quiver_watch",
+  "name": "Quiver Watch",
+  "rating": 1576
  },
  {
   "id": "reference",

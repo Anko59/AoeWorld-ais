@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_210__border_reivers",
+ "name": "Border Reivers",
+ "idea": "Expand by pre-positioned settlement crews. Field a mixed knight and sword army, splitting off a mounted patrol to hit exposed workers between defensive alarms.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

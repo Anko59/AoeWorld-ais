@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_227_open_s2__crown_breakers",
+ "name": "Crown Breakers",
+ "idea": "Scout inland first, then escort larger ram trains toward the earliest known enemy seat while infantry engages its defenders.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_220__orchard_outriders",
+  "entry_r3_227__crown_breakers"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 1
+}

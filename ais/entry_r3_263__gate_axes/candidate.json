@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_263__gate_axes",
+ "name": "Gate Axes",
+ "idea": "Intercept siege engines with nearby melee squads at every threatened seat. Scout the middle early and bring a deeper ram train to the first capital assault.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_254__crown_siege"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 1
+}

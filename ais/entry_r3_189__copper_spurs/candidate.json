@@ -13,5 +13,6 @@
   "model": "gpt-6.3-astra",
   "effort": "low",
   "by": ""
- }
+ },
+ "large_games": 0
 }

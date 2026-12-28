@@ -1,0 +1,16 @@
+{
+ "id": "entry_r3_272__harvest_envoy",
+ "name": "Harvest Envoy",
+ "idea": "The bundled Harvest Ledger runs town and war; a wrapper declares neutrals enemies and accepts gifts.",
+ "family": "entry_r3_272__harvest_envoy",
+ "kind": "open",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ },
+ "large_games": 2
+}

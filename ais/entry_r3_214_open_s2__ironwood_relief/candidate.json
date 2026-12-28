@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_214_open_s2__ironwood_relief",
+ "name": "Ironwood Relief",
+ "idea": "Prioritize the first town, recall troops against combined raids and divert food to emergency recruits.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_214__ironwood_convoy",
+  "entry_r3_207__town_watches"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 1
+}

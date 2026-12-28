@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_253_open_s2__millwright_vanguard",
+ "name": "Millwright Vanguard",
+ "idea": "Earlier timber, milling and housing support a forty-villager workshop and concentrated attacks on the oldest known enemy town.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_253__crown_breakers"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 1
+}

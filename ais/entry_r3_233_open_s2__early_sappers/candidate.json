@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_233_open_s2__early_sappers",
+ "name": "Early Sappers",
+ "idea": "Start the mill sooner and bias Dark Age workers toward food for earlier age research. Estimate the enemy capital by the earliest known town ID. Concentrate reinforced ram columns on that seat and commit nearby swords to finish the capture under fire.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_171__border_bowmen",
+  "entry_r3_233__crown_breakers"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

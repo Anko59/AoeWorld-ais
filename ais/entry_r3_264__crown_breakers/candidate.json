@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_264__crown_breakers",
+ "name": "Crown Breakers",
+ "idea": "Protect seated rulers from sorties and concentrate ram companies on nearby seats, preferring a known capital. Orchard economy with mixed bow and infantry escorts.",
+ "family": "landing",
+ "kind": "open",
+ "parents": [
+  "entry_r3_170__yew_orchard"
+ ],
+ "state": "active",
+ "decision_hz": 1.4,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 1
+}

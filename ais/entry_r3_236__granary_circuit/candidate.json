@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_236__granary_circuit",
+ "name": "Granary Circuit",
+ "idea": "Rotate farm construction among settlements, retry crowded plots at other mills and open outer farming districts when timber accumulates. Finance a sword and mounted army with surplus lumber.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_193__march_studs"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 1
+}

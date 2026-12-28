@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_229__crown_harvest",
+ "name": "Crown Harvest",
+ "idea": "Fund rams first and direct siege hosts toward a visible king or the oldest known enemy town. Scale food cavalry production to absorb late farm surpluses.",
+ "family": "landing",
+ "kind": "open",
+ "parents": [
+  "r3_163_a_better_beachhead_tide_more"
+ ],
+ "state": "replaced",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

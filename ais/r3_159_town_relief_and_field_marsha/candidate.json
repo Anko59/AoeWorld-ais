@@ -14,5 +14,6 @@
   "model": "claude-haiku-5-5",
   "effort": "high",
   "by": ""
- }
+ },
+ "large_games": 0
 }

@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_232__ashwood_levy",
+ "name": "Ashwood Levy",
+ "idea": "Build a field army alongside the third town. Shift production toward archers when food runs short and back to infantry against riders.",
+ "family": "landing",
+ "kind": "open",
+ "parents": [
+  "entry_r3_170__yew_orchard"
+ ],
+ "state": "replaced",
+ "decision_hz": 1.25,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 3
+}

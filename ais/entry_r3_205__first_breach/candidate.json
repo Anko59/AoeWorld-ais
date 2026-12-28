@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_205__first_breach",
+ "name": "First Breach",
+ "idea": "Use the expanding towns of Homesteads to supply an early two-ram assault. Scale siege replacements to the number of active fronts and stiffen the spear screen against cavalry.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.4,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 1
+}

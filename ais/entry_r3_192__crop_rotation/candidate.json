@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_192__crop_rotation",
+ "name": "Crop Rotation",
+ "idea": "Choose farm districts by nearby labor, reserve footprints during planning and rotate idle gatherers. Use more food cavalry in gold shortages.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "dropped",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 2
+}

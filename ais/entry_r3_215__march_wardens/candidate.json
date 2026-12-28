@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_215__march_wardens",
+ "name": "March Wardens",
+ "idea": "Survey whole resource cells for new settlements. Back the distributed infantry economy with a mounted reserve sized to visible enemy spears, using knights on rich mines and light cavalry when gold runs out.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "replaced",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

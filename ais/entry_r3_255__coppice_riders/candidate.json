@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_255__coppice_riders",
+ "name": "Coppice Riders",
+ "idea": "Find local work first, rotate long-distance resource searches and invest surplus food in cavalry as gold dries up.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_240__orchard_guard"
+ ],
+ "state": "dropped",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 3
+}

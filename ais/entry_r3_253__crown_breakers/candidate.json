@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_253__crown_breakers",
+ "name": "Crown Breakers",
+ "idea": "Expand behind infantry, then concentrate rams on seats and commit nearby swords to the oldest known town even during a melee.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_240__orchard_guard"
+ ],
+ "state": "replaced",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

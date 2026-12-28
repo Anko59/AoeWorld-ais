@@ -1,0 +1,18 @@
+{
+ "id": "r3_167_a_better_employed_tide_with",
+ "name": "Castle Guard",
+ "idea": "Build the first Castle where its arrows cover the most exposed workers and towns. Gather under its arrows, answer the largest raid first and launch a full siege column with a reserve at home.",
+ "family": "infantry tide",
+ "kind": "improve",
+ "parents": [
+  "r3_153_unbroken_tide_and_full_emplo"
+ ],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 7
+}

@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_262__quiver_watch",
+ "name": "Quiver Watch",
+ "idea": "Use gold-free ranged counters against massed archers and concentrate volleys on wounded targets within firing range.",
+ "family": "landing",
+ "kind": "open",
+ "parents": [
+  "entry_r3_170__yew_orchard"
+ ],
+ "state": "active",
+ "decision_hz": 1.4,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 2
+}

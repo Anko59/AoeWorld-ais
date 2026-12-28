@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_226_open_s2__crown_breakers",
+ "name": "Crown Breakers",
+ "idea": "Stock-sensitive opening with concentrated seat assaults and a larger siege train.",
+ "family": "landing",
+ "kind": "open",
+ "parents": [
+  "r3_163_a_better_beachhead_tide_more",
+  "entry_r3_226__crown_breakers"
+ ],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 3
+}

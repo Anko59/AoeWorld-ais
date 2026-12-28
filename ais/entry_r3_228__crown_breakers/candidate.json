@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_228__crown_breakers",
+ "name": "Crown Breakers",
+ "idea": "Settlement crews and archer screens with dedicated seat-breaking rams and melee siege interception.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_223__orchard_marksmen"
+ ],
+ "state": "replaced",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

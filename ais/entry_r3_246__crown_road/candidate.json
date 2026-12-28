@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_246__crown_road",
+ "name": "Crown Road",
+ "idea": "Build compact mixed-resource towns and send siege columns after the oldest known enemy town or visible royal garrison. Prioritize cavalry during gold shortages.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_192__crop_rotation"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 2
+}

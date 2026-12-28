@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_250__first_keep",
+ "name": "First Keep",
+ "idea": "Build siege workshops alongside the first infantry mass and direct escorted ram columns toward the oldest known enemy town center.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_240__orchard_guard"
+ ],
+ "state": "replaced",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

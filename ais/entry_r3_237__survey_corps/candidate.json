@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_237__survey_corps",
+ "name": "Survey Corps",
+ "idea": "Reserve construction footprints within each decision and cluster new farms near available labor. Fund mounted reserves and siege from expanding towns.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_193__march_studs"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

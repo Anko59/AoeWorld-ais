@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_248__second_growth",
+ "name": "Second Growth",
+ "idea": "Replace exhausted camps and dispatch idle crews to distinct resources, favoring short hauls to working depots.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_240__orchard_guard"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

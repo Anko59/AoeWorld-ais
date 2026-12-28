@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_252__gatebreakers",
+ "name": "Gatebreakers",
+ "idea": "Build siege earlier and send rams through field battles to capture seats while infantry screens them.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_240__orchard_guard"
+ ],
+ "state": "replaced",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

@@ -11,5 +11,6 @@
   "model": "mistralai/mistral-5-flash",
   "effort": "medium",
   "by": ""
- }
+ },
+ "large_games": 0
 }

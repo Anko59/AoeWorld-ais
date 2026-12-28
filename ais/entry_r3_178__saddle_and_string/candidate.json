@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_178__saddle_and_string",
+ "name": "Saddle and String",
+ "idea": "Fast Castle cavalry with a bow line that grows during food shortages and against spears. Sell deep reserves even at low prices.",
+ "family": "knight wave",
+ "kind": "open",
+ "parents": [
+  "r3_138_knight_wave"
+ ],
+ "state": "replaced",
+ "decision_hz": 1.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 5
+}

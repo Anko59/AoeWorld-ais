@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_260__timber_guild",
+ "name": "Timber Guild",
+ "idea": "Share camp jobs across idle workers and expand behind infantry and siege.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_251_open_s2__forest_sappers"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

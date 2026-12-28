@@ -14,5 +14,6 @@
   "model": "gpt-6.1-terra",
   "effort": "medium",
   "by": ""
- }
+ },
+ "large_games": 0
 }

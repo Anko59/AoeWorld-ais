@@ -1,0 +1,19 @@
+{
+ "id": "r3_153_unbroken_tide_and_full_emplo",
+ "name": "Employed Tide with friends",
+ "idea": "Unbroken Tide's swordsman hosts behind rams, run by a town where every field gets a farmer and every idle Villager reachable work. It takes allies as safe borders, strikes first at realms busy with others, and has its first Feudal guard in time.",
+ "family": "infantry tide",
+ "kind": "combine",
+ "parents": [
+  "r3_118_infantry_tide",
+  "r3_129_full_employment_and_villager"
+ ],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ },
+ "large_games": 2
+}

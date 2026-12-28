@@ -1,0 +1,16 @@
+{
+ "id": "entry_r3_268__boom_and_push",
+ "name": "Boom and Push",
+ "idea": "Keep the Town Center producing Villagers while houses and farms keep ahead of population; gather wood and some gold near home; build a Barracks once the town has 18 Villagers, answer raids with idle soldiers, and march the army on the nearest visible enemy building once it reaches 25 soldiers, retreating to regroup below 8.",
+ "family": "entry_r3_268__boom_and_push",
+ "kind": "open",
+ "parents": [],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ },
+ "large_games": 2
+}

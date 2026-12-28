@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_181__hedgerow",
+ "name": "Hedgerow",
+ "idea": "Settle resource towns in parallel and use spare timber to field crossbows behind sword and ram columns, switching to skirmishers when gold dries up.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

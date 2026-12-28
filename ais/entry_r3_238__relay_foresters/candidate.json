@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_238__relay_foresters",
+ "name": "Relay Foresters",
+ "idea": "Survey productive camps and dispatch idle workers by travel distance and repeated hauling cost. Replace depleted camps to sustain infantry expansion.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_192__crop_rotation"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.55,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

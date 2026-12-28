@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_269__mill_patrol",
+ "name": "Mill Patrol",
+ "idea": "Scout across the map to patrol hostile mills and lumber camps, tying up workers during the boom. March compact sword and siege companies against the founding town.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_246__crown_road"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ },
+ "large_games": 1
+}

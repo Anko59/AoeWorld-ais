@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_241__greenwood_relay",
+ "name": "Greenwood Relay",
+ "idea": "Replace depleted camps and route idle workers to uncrowded resources beside distant drop sites.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_192__crop_rotation"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

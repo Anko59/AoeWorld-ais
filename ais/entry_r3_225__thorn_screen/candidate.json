@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_225__thorn_screen",
+ "name": "Thorn Screen",
+ "idea": "Use recent enemy missile counts to train a skirmisher screen from frontier ranges. Shift spare timber into gold-free ranged support as mines run dry.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_171__border_bowmen"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.4,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 1
+}

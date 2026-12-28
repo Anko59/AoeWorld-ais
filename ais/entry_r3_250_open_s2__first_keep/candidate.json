@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_250_open_s2__first_keep",
+ "name": "First Keep",
+ "idea": "Favor food through the first eight villagers, expand farms when wood piles up, and escort rams to the oldest known enemy Town Center.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_240__orchard_guard",
+  "entry_r3_250__first_keep"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

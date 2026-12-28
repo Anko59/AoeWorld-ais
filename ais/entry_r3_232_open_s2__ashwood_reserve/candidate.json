@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_232_open_s2__ashwood_reserve",
+ "name": "Ashwood Reserve",
+ "idea": "Grow quiet towns quickly in multiplayer and hold a larger reserve against a second front.",
+ "family": "landing",
+ "kind": "open",
+ "parents": [
+  "entry_r3_232__ashwood_levy"
+ ],
+ "state": "replaced",
+ "decision_hz": 1.25,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

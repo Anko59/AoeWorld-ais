@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_215_open_s2__coppice_lancers",
+ "name": "Coppice Lancers",
+ "idea": "Pair builders at the first lumber camp and shift early workers toward food. Prioritize a stable with the second town from 32 villagers and spend available gold on knights unless enemy spears are massed.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber",
+  "entry_r3_215__march_wardens"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

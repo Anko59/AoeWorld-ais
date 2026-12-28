@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_224__march_studs",
+ "name": "March Studs",
+ "idea": "Survey whole resource cells for early satellite towns. Support the sword and ram advance with armored knights when enemy spears are scarce, switching to food cavalry when mines run dry.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

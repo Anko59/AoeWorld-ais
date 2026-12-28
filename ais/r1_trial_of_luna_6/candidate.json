@@ -13,5 +13,6 @@
   "model": "gpt-6-luna",
   "effort": "high",
   "by": ""
- }
+ },
+ "large_games": 0
 }

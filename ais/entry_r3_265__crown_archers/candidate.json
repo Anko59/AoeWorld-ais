@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_265__crown_archers",
+ "name": "Crown Archers",
+ "idea": "Fund archers from surplus wood and gold, build workshops earlier and commit rams to royal seats through melee.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_246__crown_road"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

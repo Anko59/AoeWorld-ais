@@ -1,0 +1,18 @@
+{
+ "id": "r3_161_a_better_beachhead_tide",
+ "name": "Timber Tide",
+ "idea": "Beachhead Tide that gets out of the plank trap: its lost towns stood for half an hour with one Lumber Camp, under fifty wood, sixty idle Villagers and eight hundred unsold stone. It measures the shortage itself, pays camps before everything else, turns stone and gold into planks, sends idle hands to dig, plans only with the trees that really stand beside its camps, and marches for a neighbour's forest instead of waiting for rams it cannot pay. Its good starts already led most tables, so lifting the bad ones should win.",
+ "family": "landing",
+ "kind": "improve",
+ "parents": [
+  "r3_142_landing"
+ ],
+ "state": "dropped",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ },
+ "large_games": 1
+}

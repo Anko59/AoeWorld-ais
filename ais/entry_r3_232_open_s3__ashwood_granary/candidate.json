@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_232_open_s3__ashwood_granary",
+ "name": "Ashwood Granary",
+ "idea": "Shift surplus lumber crews to food for earlier age advances, then grow behind a home reserve in multiplayer.",
+ "family": "landing",
+ "kind": "open",
+ "parents": [
+  "entry_r3_232_open_s2__ashwood_reserve"
+ ],
+ "state": "dropped",
+ "decision_hz": 1.25,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 2
+}

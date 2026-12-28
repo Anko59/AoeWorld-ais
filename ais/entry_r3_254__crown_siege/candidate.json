@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_254__crown_siege",
+ "name": "Crown Siege",
+ "idea": "Expand through farm towns, then concentrate rams and infantry on the likely original capital even under fire.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_240__orchard_guard"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 1
+}

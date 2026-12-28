@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_194__longbow_boroughs",
+ "name": "Longbow Boroughs",
+ "idea": "Advance settlers and frontier ranges. Timber and gold fund a crossbow line behind massed swords while food feeds growing towns. Rotate stranded workers through resource searches.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 0
+}

@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_193__march_studs",
+ "name": "March Studs",
+ "idea": "Settle resource belts with Homesteads crews. Keep a mounted reserve in the main army, training knights from surplus gold and shifting to light cavalry to protect timber supplies when mines run dry.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ },
+ "large_games": 1
+}
