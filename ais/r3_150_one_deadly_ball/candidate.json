@@ -5,12 +5,12 @@
  "family": "one deadly ball",
  "kind": "scratch",
  "parents": [],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 1.0,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "xhigh",
   "by": ""
  },
- "large_games": 15
+ "large_games": 18
 }
