@@ -1,0 +1,164 @@
+"""Run from the public kit. Only the host talks to the guest's fork."""
+import argparse
+import base64
+import concurrent.futures
+import gzip
+import json
+import math
+import os
+import random
+import re
+import secrets
+import signal
+import subprocess
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+REPO = "Anko59/AoeWorld-ais"
+LIMIT = 24 << 20
+SAVE = re.compile(r"[0-9]{1,24}-start\.(json|save)")
+
+
+def inside(name):
+    from league import games, store
+    from league.guest import serve
+
+    serve.prepare()
+    serve.confined()
+    if games.CIVILISATIONS.exists():
+        raise SystemExit("Workers use only the general civilisation")
+    spec = queue()["games"][name]
+    _, row = serve.Desk().game(spec)
+    if not row or row["failed"]:
+        raise RuntimeError("Game did not finish cleanly")
+    line = games.stored(name)
+    folder, = (store.ROOT / "recordings").glob(f"*/{name}")
+    files = {p.name: base64.b64encode(p.read_bytes()).decode() for p in folder.iterdir()
+             if p.is_file() and (p.name == "orders.jsonl" or SAVE.fullmatch(p.name))}
+    if "orders.jsonl" not in files or len(files) != 3:
+        raise RuntimeError("No recording")
+    # No logs, environment, commands, candidate files or caller-supplied paths.
+    report = {key: line[key] for key in ("result", "seats", "programs")}
+    with gzip.open(serve.WORK / "return.gz", "wt") as out:
+        json.dump([report, files], out, allow_nan=False)
+
+
+def queue():
+    return json.loads(Path("upcoming.json").read_text())
+
+
+def api(path, body=None, method="POST"):
+    args = ["gh", "api", path]
+    if body:
+        args += ["--method", method, "--input", "-"]
+    result = subprocess.run(args, input=json.dumps(body) if body else None, capture_output=True, text=True, timeout=60)
+    if result.returncode:
+        if "HTTP 404" in result.stderr:
+            return None
+        raise RuntimeError(result.stderr[:300])
+    return json.loads(result.stdout)
+
+
+class Branch:
+    def __init__(self, batch):
+        user = api("user")
+        login = user["login"]
+        self.root = f"repos/{login}/AoeWorld-ais/git/"
+        self.who = dict(name=login, email=f"{user['id']}+{login}@users.noreply.github.com")
+        self.branch = "heads/lend-" + batch
+        previous = api(self.root + "ref/" + self.branch)
+        self.head = previous["object"]["sha"] if previous else None
+        previous_tree = api(self.root + "trees/" + self.head) if self.head else {}
+        self.tree = previous_tree.get("sha")
+        self.done = {e["path"] for e in previous_tree.get("tree", [])}
+
+    def send(self, name, data):
+        if len(data) > LIMIT:
+            raise ValueError("Recording too large")
+        blob = api(self.root + "blobs", dict(encoding="base64", content=base64.b64encode(data).decode()))
+        entry = dict(path=name, mode="100644", type="blob", sha=blob["sha"])
+        tree = api(self.root + "trees", dict(tree=[entry], **({"base_tree": self.tree} if self.tree else {})))
+        parent = self.head or api(f"repos/{REPO}/commits/main")["sha"]
+        commit = api(self.root + "commits", dict(message=name, parents=[parent], tree=tree["sha"], author=self.who, committer=self.who))
+        if self.head:
+            changed = api(self.root + "refs/" + self.branch, dict(sha=commit["sha"], force=False), "PATCH")
+        else:
+            changed = api(self.root + "refs", dict(ref="refs/" + self.branch, sha=commit["sha"]))
+        self.head = changed["object"]["sha"]
+        self.tree = tree["sha"]
+        print("Sent", name, flush=True)
+
+
+def play(slot, name, engine, stop, deadline):
+    folder, container = slot
+    args = ["docker", "run", "--rm", "--init", "--name", container, "--network", "none", "--cpus=1",
+            "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--user", f"{os.getuid()}:{os.getgid()}",
+            "-e", "AOE_ENGINE=" + engine]
+    for item in ("worker.py", "upcoming.json", "maps", "ais", "arenas.json", "games.jsonl"):
+        args += ["-v", f"{Path.cwd() / item}:/kit/{item}:ro"]
+    for item in (".work", "games", "mine"):
+        (folder / item).mkdir(parents=True, exist_ok=True)
+        args += ["-v", f"{folder / item}:/kit/{item}"]
+    if stop.is_set() or time.monotonic() >= deadline:
+        return None
+    with subprocess.Popen([*args, "aoeworld-ai-kit:" + engine, "python3", "/kit/worker.py", "--inside", name]) as process:
+        while process.poll() is None:
+            if stop.wait(0.5) or time.monotonic() >= deadline:
+                subprocess.run(["docker", "rm", "-f", container], timeout=30)
+                return None
+        if process.returncode:
+            raise RuntimeError(f"Unable to play {name}")
+    return (folder / ".work/return.gz").read_bytes()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--cores", type=int)
+    parser.add_argument("--hours", type=float)
+    parser.add_argument("--inside", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.inside:
+        return inside(args.inside)
+    if not args.cores or args.cores < 1 or not args.hours or not math.isfinite(args.hours) or args.hours <= 0:
+        parser.error("give positive --cores and --hours")
+    deadline = time.monotonic() + args.hours * 3600
+    stop = threading.Event()
+    for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, lambda *_: stop.set())
+    plan = queue()
+    if not plan["games"]:
+        raise SystemExit("No games available. Try ./tool update later.")
+    engine = Path("engine.txt").read_text().split()[0]
+    if plan["engine"] != engine or not re.fullmatch("[0-9a-f]{16}", engine):
+        raise SystemExit("Update the kit first")
+    batch = plan["batch"]
+    if not re.fullmatch("[0-9a-f]{16}", batch) or any(not re.fullmatch(f"lend-{batch}-[0-9]+-[0-9]+", name)
+                                                      or spec["id"] != name for name, spec in plan["games"].items()):
+        raise SystemExit("Invalid game list")
+    branch = Branch(batch)
+    # No exclusive claim. Another machine can finish any interrupted game, even during a pause.
+    todo = list(set(plan["games"]) - branch.done)
+    random.shuffle(todo)
+    with tempfile.TemporaryDirectory(dir=Path.home()) as root, concurrent.futures.ThreadPoolExecutor(min(args.cores, 50)) as pool:
+        slots = [(Path(root) / str(i), "aoe-lend-" + secrets.token_hex(8)) for i in range(min(args.cores, len(todo)))]
+        active = {}
+        try:
+            while not stop.is_set() and time.monotonic() < deadline and (active or todo):
+                while slots and todo:
+                    name, slot = todo.pop(), slots.pop()
+                    active[pool.submit(play, slot, name, engine, stop, deadline)] = (slot, name)
+                done, _ = concurrent.futures.wait(active, timeout=1, return_when=concurrent.futures.FIRST_COMPLETED)
+                for future in done:
+                    slot, name = active.pop(future)
+                    data = future.result()
+                    if data and not stop.is_set():
+                        branch.send(name, data)
+                    slots.append(slot)
+        finally:
+            stop.set()
+
+
+if __name__ == "__main__":
+    main()
