@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_211__lean_season",
+ "name": "Lean Season",
+ "idea": "Frontier settlements switch from swords to bows when food runs low. Rotate job searches among stranded workers.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_180__fletcher_s_march",
+ "name": "Fletcher's March",
+ "idea": "Found resource towns early and put ranges near the front. Spend timber and gold on a back rank of archers while food funds settlers and swords. Sell excess timber to keep the army upgraded.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

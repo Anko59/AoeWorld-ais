@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_185__pasture_guard",
+ "name": "Pasture Guard",
+ "idea": "Expand with Homesteads, then switch to mass food-only cavalry as mines run dry. Keep timber for farms and houses unless enemy cavalry demand pikes. Rotate idle workers through wider searches.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_188__timberland_hussars",
+ "name": "Timberland Hussars",
+ "idea": "Expand through resource towns, then prioritize food-only cavalry when mines run dry. Rotate stranded workers and sell excess supplies for siege and swords.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

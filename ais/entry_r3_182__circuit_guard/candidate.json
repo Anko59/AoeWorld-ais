@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_182__circuit_guard",
+ "name": "Circuit Guard",
+ "idea": "Reserve cavalry for rapid relief of scattered Homesteads and dispatch separate companies to simultaneous raids.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

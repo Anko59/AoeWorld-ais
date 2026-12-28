@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_173__march_wardens",
+ "name": "March Wardens",
+ "idea": "Found frontier towns early and turn excess timber into crossbows and skirmishers behind the sword and ram assault. Rotate idle crews through wider resource searches.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_201__harvest_circuit",
+ "name": "Harvest Circuit",
+ "idea": "Rotate idle villagers through jobs scored by walking and hauling distance across a growing network of towns. Expand early behind a small sword guard and sell spare timber to keep swords in production.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

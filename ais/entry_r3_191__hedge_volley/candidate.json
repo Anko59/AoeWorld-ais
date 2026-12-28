@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_191__hedge_volley",
+ "name": "Hedge Volley",
+ "idea": "Expanding fortified towns sustain a sword and ram offensive. Forward ranges turn surplus timber into crossbows behind the swords, shifting to skirmishers during gold shortages.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_176__orchard_riders",
+ "name": "Orchard Riders",
+ "idea": "Expand with Homesteads, then detach a small mounted wing to sweep exposed mines and wood lines while the infantry gathers siege. Rotate idle workers and convert scarce gold into swords by shifting excess spear production to light cavalry.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

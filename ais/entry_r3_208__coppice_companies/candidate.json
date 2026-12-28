@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_208__coppice_companies",
+ "name": "Coppice Companies",
+ "idea": "Dispersed towns support mixed infantry companies. Ranges spend timber and gold on bows when food runs short, then switch to skirmishers behind the spear line as mines run out. Rotate unemployed workers through local resource searches.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

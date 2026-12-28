@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_212__frontier_companies",
+ "name": "Frontier Companies",
+ "idea": "Expand with Homesteads and use spare timber for a second line. Match visible enemy shooters with skirmishers and convert wood and gold into archers during food shortages.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

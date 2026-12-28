@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_209__orchard_longbows",
+ "name": "Orchard Longbows",
+ "idea": "Build forward ranges in expanding towns to support swords with a second rank of bows. Convert spare wood into soldiers during food shortages.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

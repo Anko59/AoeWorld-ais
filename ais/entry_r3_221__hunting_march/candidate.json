@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_221__hunting_march",
+ "name": "Hunting March",
+ "idea": "Claim new towns early and back up swords with crossbows. Spend surplus food on light cavalry and wood on skirmishers as mines run dry.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "trial",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

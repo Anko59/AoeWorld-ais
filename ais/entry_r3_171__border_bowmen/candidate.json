@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_171__border_bowmen",
+ "name": "Border Bowmen",
+ "idea": "Build archery ranges at frontier towns and spend spare wood and gold on a second rank behind the swords. Rotate distant work assignments when local resources run out.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

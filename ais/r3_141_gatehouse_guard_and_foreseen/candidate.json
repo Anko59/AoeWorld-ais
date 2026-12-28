@@ -8,7 +8,7 @@
   "r3_096_a_town_that_holds",
   "r3_127_a_better_iron_castle_tide_mo"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 1.0,
  "author": {
   "model": "gpt-6.3-astra",

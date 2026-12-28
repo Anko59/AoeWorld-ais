@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_187__orchard_watch",
+ "name": "Orchard Watch",
+ "idea": "Spread resource towns with forward barracks. Train a supporting bow line when wood is plentiful, switching to skirmishers when gold must go to swords and rams.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

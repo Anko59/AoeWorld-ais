@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_190__timber_cavalry",
+ "name": "Timber Cavalry",
+ "idea": "Follow woodcutters with fresh lumber camps, place farms near available hands and turn surplus gold into heavy cavalry.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_176__orchard_riders"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

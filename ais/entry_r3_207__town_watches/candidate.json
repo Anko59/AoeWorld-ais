@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_207__town_watches",
+ "name": "Town Watches",
+ "idea": "Keep local defenders across a spreading empire. Dispatch separate relief columns to simultaneous raids by estimated travel time and hold the army back during a combined invasion.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

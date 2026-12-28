@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_189__copper_spurs",
+ "name": "Copper Spurs",
+ "idea": "Expand through frontier towns. When gold dries up shift production toward food-only cavalry and skirmishers before filling barracks with spears.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_171__border_bowmen"
+ ],
+ "state": "replaced",
+ "decision_hz": 0.4,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

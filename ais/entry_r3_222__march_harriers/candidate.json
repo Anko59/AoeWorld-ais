@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_222__march_harriers",
+ "name": "March Harriers",
+ "idea": "Found towns on resource seams and put a stable beside each new settlement. Spend gold on armored knights, support them with skirmishers and switch to pikes against massed riders.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "trial",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_200__post_riders",
+ "name": "Post Riders",
+ "idea": "Expand into mining towns and keep a mounted reserve for local defense. Spend surplus gold on knights while infantry and siege carry the main attack.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

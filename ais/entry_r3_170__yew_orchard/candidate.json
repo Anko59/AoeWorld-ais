@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_170__yew_orchard",
+ "name": "Yew Orchard",
+ "idea": "Grow several towns and turn surplus timber into a line of archers behind swords and rams. Expand the shooting line against infantry and keep training through a late food glut.",
+ "family": "landing",
+ "kind": "open",
+ "parents": [
+  "r3_163_a_better_beachhead_tide_more"
+ ],
+ "state": "active",
+ "decision_hz": 1.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

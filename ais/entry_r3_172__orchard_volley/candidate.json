@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_172__orchard_volley",
+ "name": "Orchard Volley",
+ "idea": "Surplus timber funds a second line of bows behind swords. Switch to skirmishers as gold runs low, prioritize siege and expand production in prosperous towns.",
+ "family": "landing",
+ "kind": "open",
+ "parents": [
+  "r3_163_a_better_beachhead_tide_more"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_183__loose_rein",
+ "name": "Loose Rein",
+ "idea": "Send an early mounted raiding party from a growing network of towns. Spend gold on knights when enemy spears are scarce, then shift back to swords and siege against pike formations.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_176__orchard_riders"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}

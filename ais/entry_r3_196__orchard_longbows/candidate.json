@@ -1,0 +1,17 @@
+{
+ "id": "entry_r3_196__orchard_longbows",
+ "name": "Orchard Longbows",
+ "idea": "Resource towns feed a sword and ram flood with a supporting bow line paid for from surplus timber. Cut the bow quota against cavalry and prioritize range upgrades that also protect towns.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "r3_162_land_grabber"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "by": ""
+ }
+}
