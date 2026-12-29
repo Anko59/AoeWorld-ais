@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_273_open_s2__royal_granary",
+ "name": "Royal Granary",
+ "idea": "Royal Progress with one changed steward rule: in the Castle Age, when the granary runs empty while wood piles up, the Steward gives fields 78 percent of the hands, since gold is too thin to buy food.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_270__royal_progress"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ },
+ "large_games": 1
+}

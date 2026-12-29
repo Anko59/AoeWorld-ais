@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_272_open_s3__harvest_envoy",
+ "name": "Harvest Envoy",
+ "idea": "Royal Progress's land grab and travelling King, plus an arsenal that turns the late wood glut into food, gold, bows, skirmishers, knights and siege.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_270__royal_progress",
+  "entry_r3_272_open_s2__harvest_envoy"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ },
+ "large_games": 0
+}

@@ -1,78 +1,78 @@
 [
  {
-  "id": "entry_r3_270__royal_progress",
-  "name": "Royal Progress",
-  "rating": 1657
+  "id": "entry_r3_229_open_s2__crown_harvest",
+  "name": "Crown Harvest",
+  "rating": 1640
  },
  {
   "id": "entry_r3_269__mill_patrol",
   "name": "Mill Patrol",
-  "rating": 1608
+  "rating": 1623
  },
  {
   "id": "entry_r3_264__crown_breakers",
   "name": "Crown Breakers",
-  "rating": 1606
- },
- {
-  "id": "entry_r3_229_open_s2__crown_harvest",
-  "name": "Crown Harvest",
-  "rating": 1605
- },
- {
-  "id": "entry_r3_170__yew_orchard",
-  "name": "Yew Orchard",
-  "rating": 1601
- },
- {
-  "id": "r3_162_land_grabber",
-  "name": "Homesteads",
-  "rating": 1601
- },
- {
-  "id": "r3_149_a_better_crown_guard",
-  "name": "Crown Guard, priced right",
-  "rating": 1597
- },
- {
-  "id": "entry_r3_178_open_s2__four_shires",
-  "name": "Four Shires",
-  "rating": 1591
+  "rating": 1594
  },
  {
   "id": "r3_135_foreseen_castle_tide_and_win",
   "name": "Foreseen Tide on Firm Ground",
-  "rating": 1582
+  "rating": 1585
  },
  {
-  "id": "entry_r3_267_open_s2__granary_progress",
-  "name": "Granary Progress",
-  "rating": 1579
+  "id": "entry_r3_170__yew_orchard",
+  "name": "Yew Orchard",
+  "rating": 1584
  },
  {
-  "id": "entry_r3_271_open_s2__open_country",
-  "name": "Open Country",
-  "rating": 1576
+  "id": "entry_r3_178_open_s2__four_shires",
+  "name": "Four Shires",
+  "rating": 1580
  },
  {
-  "id": "r3_142_landing",
-  "name": "Beachhead Tide",
+  "id": "r3_149_a_better_crown_guard",
+  "name": "Crown Guard, priced right",
+  "rating": 1578
+ },
+ {
+  "id": "entry_r3_272_open_s3__harvest_envoy",
+  "name": "Harvest Envoy",
   "rating": 1575
+ },
+ {
+  "id": "r3_162_land_grabber",
+  "name": "Homesteads",
+  "rating": 1572
  },
  {
   "id": "r3_147_crown_guard_and_foreseen_cas",
   "name": "Paper Crown",
-  "rating": 1570
+  "rating": 1561
  },
  {
-  "id": "entry_r3_268_open_s2__boom_and_push",
-  "name": "Boom and Push",
-  "rating": 1553
+  "id": "r3_142_landing",
+  "name": "Beachhead Tide",
+  "rating": 1560
+ },
+ {
+  "id": "entry_r3_267_open_s2__granary_progress",
+  "name": "Granary Progress",
+  "rating": 1540
+ },
+ {
+  "id": "entry_r3_270_open_s2__royal_progress",
+  "name": "Royal Progress",
+  "rating": 1539
  },
  {
   "id": "entry_r3_262__quiver_watch",
   "name": "Quiver Watch",
-  "rating": 1541
+  "rating": 1535
+ },
+ {
+  "id": "entry_r3_271_open_s2__open_country",
+  "name": "Open Country",
+  "rating": 1530
  },
  {
   "id": "reference",
