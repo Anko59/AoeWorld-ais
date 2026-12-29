@@ -150,6 +150,9 @@ pub fn villager_capacity() -> u16 {
 /// One entry of the current public technology tree, including prerequisites.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Technology {
+    pub civilisation_specific: bool,
+    /// Base duration before research speed modifiers.
+    pub seconds: u32,
     pub tech: Tech,
     pub building: BuildingKind,
     pub age: crate::Age,
@@ -182,52 +185,51 @@ fn technology_table() -> &'static [Technology] {
 }
 
 fn read_technologies() -> Vec<Technology> {
-    sim::TECH_RULES
-        .iter()
-        .filter_map(|row| {
-            let tech = Tech::ALL
-                .into_iter()
-                .find(|t| native_tech(*t) == row.tech)?;
-            let building = BuildingKind::ALL
-                .into_iter()
-                .find(|b| native_building(*b) == row.building)?;
-            let (upgrades, unlocks, improves) = production::technology_units(row);
-            let mut result = Technology {
-                tech,
-                building,
-                age: public_age(row.age),
-                prerequisite: None,
-                building_count: 0,
-                building_kinds: Vec::new(),
-                upgrades,
-                unlocks,
-                improves,
-                economic: matches!(
-                    row.effect,
-                    sim::TechEffect::GatherRate { .. }
-                        | sim::TechEffect::FarmFood(_)
-                        | sim::TechEffect::FarmFoodAndCarry { .. }
-                        | sim::TechEffect::VillagerEconomy { .. }
-                ),
-            };
-            match row.requires {
-                sim::TechRequirement::Technology(required) => {
-                    result.prerequisite =
-                        Tech::ALL.into_iter().find(|t| native_tech(*t) == required);
-                }
-                sim::TechRequirement::BuildingKinds { count, kinds } => {
-                    result.building_count = count;
-                    result.building_kinds = BuildingKind::ALL
-                        .into_iter()
-                        .filter(|b| kinds.contains(&native_building(*b)))
-                        .collect();
-                }
-                sim::TechRequirement::Age(age) => result.age = public_age(age),
-                sim::TechRequirement::None => {}
-            }
-            Some(result)
-        })
+    sim::civilisation::Catalogue(None)
+        .technologies()
+        .filter_map(technology_card)
         .collect()
+}
+
+fn technology_card(row: sim::TechRules) -> Option<Technology> {
+    let tech = Tech::from_code(row.tech as u8)?;
+    let building = BuildingKind::from_code(row.building as u8)?;
+    let (upgrades, unlocks, improves) = production::technology_units(&row);
+    let mut result = Technology {
+        seconds: row.seconds,
+        civilisation_specific: matches!(row.effect, sim::TechEffect::Catalogue),
+        tech,
+        building,
+        age: public_age(row.age),
+        prerequisite: None,
+        building_count: 0,
+        building_kinds: Vec::new(),
+        upgrades,
+        unlocks,
+        improves,
+        economic: matches!(
+            row.effect,
+            sim::TechEffect::GatherRate { .. }
+                | sim::TechEffect::FarmFood(_)
+                | sim::TechEffect::FarmFoodAndCarry { .. }
+                | sim::TechEffect::VillagerEconomy { .. }
+        ),
+    };
+    match row.requires {
+        sim::TechRequirement::Technology(required) => {
+            result.prerequisite = Tech::ALL.into_iter().find(|t| native_tech(*t) == required);
+        }
+        sim::TechRequirement::BuildingKinds { count, kinds } => {
+            result.building_count = count;
+            result.building_kinds = BuildingKind::ALL
+                .into_iter()
+                .filter(|b| kinds.contains(&native_building(*b)))
+                .collect();
+        }
+        sim::TechRequirement::Age(age) => result.age = public_age(age),
+        sim::TechRequirement::None => {}
+    }
+    Some(result)
 }
 
 /// Gold the price moves per 100-unit trade, in each direction.

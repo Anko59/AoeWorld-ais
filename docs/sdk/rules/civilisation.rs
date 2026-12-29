@@ -42,24 +42,19 @@ impl Civilisation {
                 training.insert(BuildingKind::CODES[site.kind as usize], kinds);
             }
         }
-        let mut technologies = planning_technologies();
-        technologies.retain(|row| rules.tech_available(native_tech(row.tech)));
-        technologies.extend(rules.imported_technologies().filter_map(|(tech, row)| {
-            let tech = Tech::from_code(tech as u8)?;
-            let building = BuildingKind::from_code(row.site as u8)?;
-            Some(Technology {
-                tech,
-                building,
-                age: public_age(row.age),
-                prerequisite: None,
-                building_count: 0,
-                building_kinds: Vec::new(),
-                upgrades: Vec::new(),
-                unlocks: Vec::new(),
-                improves: Vec::new(),
-                economic: false,
+        let shared = planning_technologies();
+        let mut technologies: Vec<_> = catalogue
+            .technologies()
+            .filter(|row| rules.tech_available(row.tech))
+            .filter_map(|row| {
+                let mut card = shared
+                    .get(row.tech as usize)
+                    .cloned()
+                    .or_else(|| super::technology_card(row))?;
+                card.seconds = row.seconds;
+                Some(card)
             })
-        }));
+            .collect();
         bind_technology_units(&rules, &units, &mut technologies);
         Self {
             rules,
@@ -289,7 +284,7 @@ fn bind_technology_units(
 
 /// Project the standard Blacksmith and other shared combat effects once for
 /// native planners that rank research by the kinds it benefits.
-fn planning_technologies() -> Vec<Technology> {
+fn planning_technologies() -> &'static [Technology] {
     static ROWS: OnceLock<Vec<Technology>> = OnceLock::new();
     ROWS.get_or_init(|| {
         let mut rows = super::technologies();
@@ -306,7 +301,6 @@ fn planning_technologies() -> Vec<Technology> {
         }
         rows
     })
-    .clone()
 }
 
 fn unit_profiles(rules: &CivilisationRules) -> BTreeMap<UnitKind, (UnitProfile, [f64; 4])> {

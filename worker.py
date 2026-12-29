@@ -41,7 +41,7 @@ def inside(name):
     if "orders.jsonl" not in files or len(files) != 3:
         raise RuntimeError("No recording")
     # No logs, environment, commands, candidate files or caller-supplied paths.
-    report = {key: line[key] for key in ("result", "seats", "programs")}
+    report = {key: line[key] for key in ("result", "seats", "programs", "realm_names", "provinces")}
     with gzip.open(serve.WORK / "return.gz", "wt") as out:
         json.dump([report, files], out, allow_nan=False)
 

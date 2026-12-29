@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_267_open_s2__granary_progress",
+ "name": "Granary Progress",
+ "idea": "Royal Progress (entry_r3_270) that stops fighting the Steward's shelters, reaches far trees when wood runs out, and turns late wood gluts into fields, sales and soldiers.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_270__royal_progress"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ },
+ "large_games": 2
+}

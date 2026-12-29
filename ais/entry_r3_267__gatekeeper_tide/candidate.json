@@ -5,7 +5,7 @@
  "family": "entry_r3_267__gatekeeper_tide",
  "kind": "open",
  "parents": [],
- "state": "duplicate",
+ "state": "replaced",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-sonnet-5-6",

@@ -112,7 +112,7 @@ entry_id)` for one entry, or set `batch=True` to remove up to five matching
 waiting units. `queue_length` counts both kinds.
 
 New workers follow the building's rally point. At a used-up node they take the nearest of
-its kind within ten tiles (trees: twenty, as woodcutters do). Unless a Steward employs them,
+its kind within ten tiles (twenty for a tree rally). Unless a Steward employs them,
 they do what its builders do next at an own finished camp or mill, and at a farm with a farmer
 take the nearest free farm within ten tiles. Animal rallies keep their food job once a carcass
 is gone and search the same bounded cells; shepherds and hunters do not switch professions.
@@ -211,12 +211,12 @@ animation while working; other construction and repairs report `Building`.
 Approaching workers keep their movement task.
 Builders walk to a tile beside it; each tick the foundation gains `builders + 2`
 of `3 x base seconds x tick rate` work, the AoE II rule `base x 3 / (n + 2)`: one
-builder takes the base time, three take three fifths of it. On completion, builders follow their queued foundations first. A farm builder
-then farms its completed farm; other builders seek the nearest unfinished owned
-foundation within ten tiles of their position. Distance
-is measured to the nearest footprint tile; ties use entity ID, and the nearest
-four approaches are tried. Without another foundation, builders beside a new
-camp or mill gather the nearest matching resource, and farm builders farm.
+builder takes the base time, three take three fifths of it. Explicit queues come first.
+One villager works a newly finished farm. The other builders continue to nearby
+foundations within a thirty-tile walk. Without another site, builders beside a new
+camp or mill gather the nearest matching resource. When a resource runs out, an
+unmanaged human gatherer seeks the same kind within ten tiles or waits idle. Nearby
+foundations can call resting builders and spare Steward hands.
 Holding Shift while placing keeps the same building armed and appends orders
 (up to 32 pending foundations per builder). Each accepted foundation is charged
 immediately; a refused placement leaves existing work and queues intact.
@@ -258,7 +258,7 @@ Mill loses its unused queue. The Mill panel displays the server's queue count
 and add/remove availability; `FarmReseedOrder` and `farm_reseeds` carry it over
 the ordinary authenticated protocol and reconnect snapshots.
 Per-tick job work scales with active builders and gatherers. Slot lookups are
-indexed; replacement keeps the ten-tile (twenty for trees), 1,024-flood-tile and eight-node bounds
+indexed. Replacement keeps the ten-tile (twenty for computer cutters and new tree orders), 1,024-flood-tile and eight-node bounds
 (at most eight perimeter admissions per node).
 Simultaneous construction completions collect builder memberships once, rather
 than scanning every builder per completed site. Synthetic tests cover 100 seats'

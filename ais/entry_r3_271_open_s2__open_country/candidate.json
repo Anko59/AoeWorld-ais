@@ -1,0 +1,20 @@
+{
+ "id": "entry_r3_271_open_s2__open_country",
+ "name": "Open Country",
+ "idea": "Many towns, travelling King, masons and rams of Royal Progress, on ground chosen by a register of all foreign buildings, friends too. Shut-in towns fell trees for Houses, native foot is upgraded, and a late hoard of wood becomes rams, spears, fields and gold while axes go to the mines. The scout haunts enemy camps and a small first host with two rams leaves early, as in Mill Patrol.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_270__royal_progress",
+  "entry_r3_269__mill_patrol",
+  "entry_r3_246__crown_road"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ },
+ "large_games": 1
+}

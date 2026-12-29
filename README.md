@@ -24,6 +24,8 @@ stays as it is.
 
 ## Watch a game
 
+The image caches city and region names from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). If the download fails, games use invented names.
+
 The last ten games of `./tool play` can be watched in your browser. This one is for you, in a Terminal:
 
     ./tool watch mine-3 ~/aoeworld-art
