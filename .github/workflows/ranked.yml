@@ -1,0 +1,45 @@
+name: Ranked games
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        required: true
+        type: string
+      pilot:
+        required: true
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ranked
+  cancel-in-progress: false
+jobs:
+  games:
+    if: github.repository == 'Anko59/AoeWorld-ais' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(inputs.pilot && '[0]' || '[0,1,2,3,4,5]') }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: { persist-credentials: false }
+      - run: python3 ranked.py image
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: python3 ranked.py play
+        env:
+          BATCH: ${{ inputs.batch }}
+          PILOT: ${{ inputs.pilot }}
+          LANE: ${{ matrix.lane }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ranked-${{ matrix.lane }}
+          path: returns/lend-*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
