@@ -40,14 +40,34 @@ def assigned(plan, engine, batch, pilot, lane):
         if (not re.fullmatch(f"lend-{batch}-[0-9]+-[0-9]+", name) or name != spec["id"] or not spec["public"]
                 or spec["final"] or spec["arena"].get("save") or spec["stage"] != "ffa20" or len(spec["seats"]) != 20):
             raise ValueError("Invalid public game")
-    return names[:2] if pilot else names[lane::6]
+    if pilot:
+        return names[:2]
+    lanes = plan["lanes"]
+    if not 0 <= lane < lanes <= 6:
+        raise ValueError("Invalid lane")
+    return names[lane::lanes]
+
+
+def collect(folder, name, revision):
+    path = folder / ".work/observation.json"
+    if not path.is_file() or path.is_symlink() or path.stat().st_size > 1024 * 1024:
+        return
+    try:
+        sample = json.loads(path.read_bytes())
+    except ValueError:
+        return
+    if isinstance(sample, dict) and sample.get("id") == name and sample.get("engine") == revision:
+        out = Path("observations")
+        out.mkdir(exist_ok=True)
+        (out / (name + ".json")).write_text(json.dumps(sample))
 
 
 def play(worker, engine):
     plan = json.loads(Path("ranked.json").read_text())
+    plan["lanes"] = int(os.environ["LANES"])
     names = assigned(plan, engine, os.environ["BATCH"], os.environ["PILOT"] == "true", int(os.environ["LANE"]))
     Path("upcoming.json").write_text(json.dumps(plan))
-    deadline = time.monotonic() + 310 * 60
+    deadline = time.monotonic() + 85 * 60
     stop = threading.Event()
     out = Path("returns")
     out.mkdir()
@@ -55,7 +75,10 @@ def play(worker, engine):
     width = 2 if free >= 8 * 1024**2 else 1
 
     def games(slot):
-        for name in names[slot::width]:
+        todo = names[slot::width]
+        retried = set()
+        while todo:
+            name = todo.pop(0)
             if time.monotonic() >= deadline:
                 return
             print("Starting", name, flush=True)
@@ -65,9 +88,13 @@ def play(worker, engine):
                     data = worker.play(place, name, engine, stop, deadline)
                 except (RuntimeError, OSError, subprocess.SubprocessError) as error:
                     print(error, file=sys.stderr, flush=True)
+                    if name not in retried:
+                        retried.add(name)
+                        todo.append(name)
                     continue
                 if data and len(data) <= worker.LIMIT:
                     (out / name).write_bytes(data)
+                    collect(place[0], name, plan["revision"])
                     print("Finished", name, flush=True)
 
     with concurrent.futures.ThreadPoolExecutor(width) as pool:

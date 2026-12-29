@@ -11,7 +11,6 @@ completed seat kills the King and transfers the kingdom to the conqueror.
 Governors manage provinces and can found Town Centers and set resource shares.
 
 World::king() reports the King and capital or the tick exile begins.
-Directed diplomacy requires contact. World::met_realms() lists contacts oldest first. In events, what='met' names the other realm in by.
 World::diplomacy() includes deals and truces. Order::Deal supports offers,
 counteroffers, acceptance, refusal and withdrawal. Either side can exchange
 resources and land (domains or provinces). Terms can set a mutual stance

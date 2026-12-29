@@ -5,6 +5,10 @@ on:
       batch:
         required: true
         type: string
+      lanes:
+        required: true
+        type: choice
+        options: ['1', '2', '3', '4', '6']
       pilot:
         required: true
         type: boolean
@@ -19,11 +23,11 @@ jobs:
   games:
     if: github.repository == 'Anko59/AoeWorld-ais' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
-    timeout-minutes: 345
+    timeout-minutes: 95
     strategy:
       fail-fast: false
       matrix:
-        lane: ${{ fromJSON(inputs.pilot && '[0]' || '[0,1,2,3,4,5]') }}
+        lane: ${{ fromJSON(inputs.lanes == '6' && '[0,1,2,3,4,5]' || inputs.lanes == '4' && '[0,1,2,3]' || inputs.lanes == '3' && '[0,1,2]' || inputs.lanes == '2' && '[0,1]' || '[0]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: { persist-credentials: false }
@@ -34,6 +38,7 @@ jobs:
         env:
           BATCH: ${{ inputs.batch }}
           PILOT: ${{ inputs.pilot }}
+          LANES: ${{ inputs.lanes }}
           LANE: ${{ matrix.lane }}
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -42,4 +47,11 @@ jobs:
           path: returns/lend-*
           if-no-files-found: error
           compression-level: 0
+          retention-days: 2
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: observations-${{ matrix.lane }}
+          path: observations/
+          if-no-files-found: ignore
           retention-days: 2

@@ -1,88 +1,78 @@
 [
  {
+  "id": "entry_r3_269_open_s2__orchard_patrol",
+  "name": "Orchard Patrol",
+  "rating": 1607
+ },
+ {
   "id": "entry_r3_229_open_s2__crown_harvest",
   "name": "Crown Harvest",
-  "rating": 1618
- },
- {
-  "id": "entry_r3_272_open_s3__harvest_envoy",
-  "name": "Harvest Envoy",
-  "rating": 1616
- },
- {
-  "id": "r3_135_foreseen_castle_tide_and_win",
-  "name": "Foreseen Tide on Firm Ground",
-  "rating": 1592
- },
- {
-  "id": "entry_r3_178_open_s2__four_shires",
-  "name": "Four Shires",
-  "rating": 1591
+  "rating": 1602
  },
  {
   "id": "entry_r3_170__yew_orchard",
   "name": "Yew Orchard",
+  "rating": 1594
+ },
+ {
+  "id": "entry_r3_272_open_s3__harvest_envoy",
+  "name": "Harvest Envoy",
+  "rating": 1593
+ },
+ {
+  "id": "entry_r3_178_open_s2__four_shires",
+  "name": "Four Shires",
   "rating": 1587
  },
  {
   "id": "r3_147_crown_guard_and_foreseen_cas",
   "name": "Paper Crown",
-  "rating": 1583
- },
- {
-  "id": "r3_149_a_better_crown_guard",
-  "name": "Crown Guard, priced right",
-  "rating": 1581
+  "rating": 1584
  },
  {
   "id": "entry_r3_264__crown_breakers",
   "name": "Crown Breakers",
-  "rating": 1580
+  "rating": 1573
+ },
+ {
+  "id": "r3_149_a_better_crown_guard",
+  "name": "Crown Guard, priced right",
+  "rating": 1572
  },
  {
   "id": "r3_162_land_grabber",
   "name": "Homesteads",
-  "rating": 1570
- },
- {
-  "id": "entry_r3_269_open_s2__orchard_patrol",
-  "name": "Orchard Patrol",
-  "rating": 1568
- },
- {
-  "id": "r3_142_landing",
-  "name": "Beachhead Tide",
-  "rating": 1553
+  "rating": 1567
  },
  {
   "id": "entry_r3_270_open_s2__royal_progress",
   "name": "Royal Progress",
-  "rating": 1548
+  "rating": 1564
  },
  {
-  "id": "entry_r3_267_open_s2__granary_progress",
-  "name": "Granary Progress",
-  "rating": 1546
+  "id": "r3_142_landing",
+  "name": "Beachhead Tide",
+  "rating": 1542
  },
  {
   "id": "entry_r3_273_open_s3__royal_granary",
   "name": "Royal Granary",
-  "rating": 1537
+  "rating": 1539
  },
  {
-  "id": "entry_r3_268_open_s3__boom_and_push",
-  "name": "Boom and Push",
-  "rating": 1535
+  "id": "entry_r3_267_open_s2__granary_progress",
+  "name": "Granary Progress",
+  "rating": 1537
  },
  {
   "id": "entry_r3_262__quiver_watch",
   "name": "Quiver Watch",
-  "rating": 1532
+  "rating": 1528
  },
  {
   "id": "entry_r3_271_open_s2__open_country",
   "name": "Open Country",
-  "rating": 1528
+  "rating": 1519
  },
  {
   "id": "reference",
