@@ -1,38 +1,38 @@
 [
  {
-  "id": "entry_r3_269_open_s2__orchard_patrol",
-  "name": "Orchard Patrol",
-  "rating": 1607
+  "id": "entry_r3_274__close_harvest",
+  "name": "Close Harvest",
+  "rating": 1640
  },
  {
   "id": "entry_r3_229_open_s2__crown_harvest",
   "name": "Crown Harvest",
-  "rating": 1602
+  "rating": 1597
  },
  {
   "id": "entry_r3_170__yew_orchard",
   "name": "Yew Orchard",
-  "rating": 1594
- },
- {
-  "id": "entry_r3_272_open_s3__harvest_envoy",
-  "name": "Harvest Envoy",
-  "rating": 1593
- },
- {
-  "id": "entry_r3_178_open_s2__four_shires",
-  "name": "Four Shires",
   "rating": 1587
  },
  {
   "id": "r3_147_crown_guard_and_foreseen_cas",
   "name": "Paper Crown",
+  "rating": 1586
+ },
+ {
+  "id": "entry_r3_178_open_s2__four_shires",
+  "name": "Four Shires",
+  "rating": 1585
+ },
+ {
+  "id": "entry_r3_269_open_s2__orchard_patrol",
+  "name": "Orchard Patrol",
   "rating": 1584
  },
  {
-  "id": "entry_r3_264__crown_breakers",
-  "name": "Crown Breakers",
-  "rating": 1573
+  "id": "entry_r3_272_open_s3__harvest_envoy",
+  "name": "Harvest Envoy",
+  "rating": 1575
  },
  {
   "id": "r3_149_a_better_crown_guard",
@@ -42,37 +42,47 @@
  {
   "id": "r3_162_land_grabber",
   "name": "Homesteads",
-  "rating": 1567
+  "rating": 1566
  },
  {
   "id": "entry_r3_270_open_s2__royal_progress",
   "name": "Royal Progress",
-  "rating": 1564
+  "rating": 1566
  },
  {
   "id": "r3_142_landing",
   "name": "Beachhead Tide",
-  "rating": 1542
- },
- {
-  "id": "entry_r3_273_open_s3__royal_granary",
-  "name": "Royal Granary",
-  "rating": 1539
+  "rating": 1557
  },
  {
   "id": "entry_r3_267_open_s2__granary_progress",
   "name": "Granary Progress",
-  "rating": 1537
+  "rating": 1550
+ },
+ {
+  "id": "entry_r3_277__wolfbane_harvest",
+  "name": "Wolfbane Harvest",
+  "rating": 1549
+ },
+ {
+  "id": "entry_r3_273_open_s3__royal_granary",
+  "name": "Royal Granary",
+  "rating": 1548
+ },
+ {
+  "id": "entry_r3_275__short_roads",
+  "name": "Short Roads",
+  "rating": 1536
  },
  {
   "id": "entry_r3_262__quiver_watch",
   "name": "Quiver Watch",
-  "rating": 1528
+  "rating": 1523
  },
  {
   "id": "entry_r3_271_open_s2__open_country",
   "name": "Open Country",
-  "rating": 1519
+  "rating": 1515
  },
  {
   "id": "reference",

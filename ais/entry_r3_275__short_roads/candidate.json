@@ -1,0 +1,20 @@
+{
+ "id": "entry_r3_275__short_roads",
+ "name": "Short Roads",
+ "idea": "Real walking routes decide where people work: no camp, field or House goes up where the way round a river or cliff is long, and every Villager on a long walk is turned to work beside a drop-off. Many towns, a flood of swords and rams, spare timber sold and armed, a King who lives far from the war.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_270__royal_progress",
+  "entry_r3_272_open_s2__harvest_envoy",
+  "entry_r3_267_open_s2__granary_progress"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ },
+ "large_games": 3
+}

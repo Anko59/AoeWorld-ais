@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_277__wolfbane_harvest",
+ "name": "Wolfbane Harvest",
+ "idea": "Harvest Envoy with a safer and faster opening: wolves are not left among the farms, lingering scouts are driven off, the small Feudal town keeps training, and large realms field more men and stand together at home.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_272_open_s3__harvest_envoy"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ },
+ "large_games": 3
+}
