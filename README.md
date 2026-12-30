@@ -17,7 +17,7 @@ an Apple processor with Colima together; the repository's Actions show what was 
 
 All AIs run in a container without network, and there each program is confined: it can read nothing of yours and write nothing.
 What your assistant can change is this folder, the program `tool` included; `git status` shows whether it did. `submit` makes a fork of this repository under your GitHub account and opens a
-pull request with `mine/src/ai.rs`, the files under `mine/src/ai/` and `mine/card.json`, nothing else. That is public, and
+pull request with `mine/src/ai.rs`, the files under `mine/src/ai/` and `mine/card.json`, plus any voluntary reports and their game notes. That is public, and
 cannot be taken back. The tournament takes AIs only from people its owner has put on a list; it reads your pull request within
 minutes, answers there, and takes at most six a day from you. `./tool update` fetches the newest AIs; your own folder `mine/`
 stays as it is.

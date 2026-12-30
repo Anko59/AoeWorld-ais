@@ -1,5 +1,5 @@
 use super::*;
-use aoe_protocol::{AbbotCommand, GeneralCommand, GovernorCommand, RangerCommand};
+use aoe_protocol::{AbbotCommand, CaptainCommand, GovernorCommand, RangerCommand};
 
 fn check(expected: M, order: Order) {
     let message = order.message(17).expect("encodable hierarchy order");
@@ -25,17 +25,17 @@ macro_rules! commands {
 #[test]
 fn every_hierarchy_command_has_a_matching_sdk_order() {
     let unit = id(7);
-    let general = id(9);
+    let captain = id(9);
     let at = TileCoord::new(21, 33);
     let near = at;
     let destination = WorldPosition::from_tile_center(at).unwrap();
     let weights = [40, 30, 20, 10];
     let enabled = true;
     let mix = [35, 25, 20, 15, 5];
-    commands!(GeneralOrder, entity_id, unit, GeneralCommand,
-        MoveAlone { destination } => Order::GeneralMove { unit, to: destination },
-        SetTraining { enabled } => Order::GeneralTrain { unit, enabled },
-        SetMix { mix } => Order::GeneralMix { unit, mix },
+    commands!(CaptainOrder, entity_id, unit, CaptainCommand,
+        Pacify { destination } => Order::CaptainPacify { unit, to: destination },
+        SetTraining { enabled } => Order::CaptainTrain { unit, enabled },
+        SetMix { mix } => Order::CaptainMix { unit, mix },
     );
     commands!(GovernorOrder, governor_id, unit, GovernorCommand,
         Focus { weights } => Order::GovernorFocus { unit, weights },
@@ -44,7 +44,7 @@ fn every_hierarchy_command_has_a_matching_sdk_order() {
         Release => Order::GovernorRelease { unit },
     );
     commands!(AbbotOrder, abbot_id, unit, AbbotCommand,
-        AttachGeneral { general } => Order::AbbotAttachGeneral { unit, general },
+        AttachCaptain { captain } => Order::AbbotAttachCaptain { unit, captain },
         AttachTown { at } => Order::AbbotAttachTown { unit, at },
         CollectRelics => Order::AbbotCollectRelics { unit },
         Release => Order::AbbotRelease { unit },
@@ -88,22 +88,22 @@ fn every_hierarchy_command_has_a_matching_sdk_order() {
         Order::VassalSettings { unit, settings },
     );
     check(
-        M::GeneralMoveAloneSelectionOrder {
+        M::CaptainPacifySelectionOrder {
             sequence,
-            entity_ids: vec![unit, general],
+            entity_ids: vec![unit, captain],
             destination,
         },
-        Order::GeneralMoveAloneSelection {
-            units: vec![unit, general],
+        Order::CaptainPacifySelection {
+            units: vec![unit, captain],
             to: destination,
         },
     );
 }
 
 #[test]
-fn general_selection_is_bounded_and_unique_before_dispatch() {
+fn captain_selection_is_bounded_and_unique_before_dispatch() {
     let to = WorldPosition::from_tile_center(TileCoord::new(21, 33)).unwrap();
-    let message = |units| Order::GeneralMoveAloneSelection { units, to }.message(17);
+    let message = |units| Order::CaptainPacifySelection { units, to }.message(17);
     assert!(message(vec![]).is_none());
     assert!(message(vec![id(1), id(2), id(1)]).is_none());
     let limit = u32::try_from(aoe_core::MAX_FORMATION_MEMBERS).unwrap();

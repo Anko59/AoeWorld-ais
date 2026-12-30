@@ -29,12 +29,18 @@ impl Order {
                 command,
             }
         }
-        if let Order::GeneralMoveAloneSelection { units, .. } = self
+        if let Order::CaptainPacifySelection { units, .. } = self
             && !M::valid_selection(units)
         {
             return None;
         }
         Some(match self.clone() {
+            // Such a list cannot be decoded, and the server drops the seat.
+            Order::TrainBatch { buildings, .. }
+                if !(1..=aoe_protocol::MAX_TRAIN_BATCH).contains(&buildings.len()) =>
+            {
+                return None;
+            }
             Order::Relic(action) => M::RelicOrder { sequence, action },
             Order::Deal { player, action } => {
                 if !action.valid() {
@@ -157,20 +163,20 @@ impl Order {
                 destination: aoe_core::WorldPosition::from_tile_center(to).ok()?,
                 attack_move,
             },
-            Order::GeneralMove { unit, to } => M::GeneralOrder {
+            Order::CaptainPacify { unit, to } => M::CaptainOrder {
                 sequence,
                 entity_id: unit,
-                command: aoe_protocol::GeneralCommand::MoveAlone { destination: to },
+                command: aoe_protocol::CaptainCommand::Pacify { destination: to },
             },
-            Order::GeneralMoveAloneSelection { units, to } => M::GeneralMoveAloneSelectionOrder {
+            Order::CaptainPacifySelection { units, to } => M::CaptainPacifySelectionOrder {
                 sequence,
                 entity_ids: units,
                 destination: to,
             },
-            Order::GeneralTrain { unit, enabled } => M::GeneralOrder {
+            Order::CaptainTrain { unit, enabled } => M::CaptainOrder {
                 sequence,
                 entity_id: unit,
-                command: aoe_protocol::GeneralCommand::SetTraining { enabled },
+                command: aoe_protocol::CaptainCommand::SetTraining { enabled },
             },
             Order::StewardSettings {
                 unit,
@@ -188,8 +194,8 @@ impl Order {
                 sequence,
                 steward_id: unit,
             },
-            Order::AbbotAttachGeneral { unit, general } => {
-                abbot(sequence, unit, A::AttachGeneral { general })
+            Order::AbbotAttachCaptain { unit, captain } => {
+                abbot(sequence, unit, A::AttachCaptain { captain })
             }
             Order::AbbotAttachTown { unit, at } => abbot(sequence, unit, A::AttachTown { at }),
             Order::AbbotCollectRelics { unit } => abbot(sequence, unit, A::CollectRelics),
@@ -207,15 +213,21 @@ impl Order {
                 governor(sequence, unit, C::TrainSteward { at })
             }
             Order::GovernorRelease { unit } => governor(sequence, unit, C::Release),
+            Order::ManagerReserve { share } => {
+                if share.is_some_and(|s| s > 100) {
+                    return None;
+                }
+                M::ManagerReserveOrder { sequence, share }
+            }
             Order::VassalSettings { unit, settings } => M::VassalSettingsOrder {
                 sequence,
                 vassal_id: unit,
                 settings,
             },
-            Order::GeneralMix { unit, mix } => M::GeneralOrder {
+            Order::CaptainMix { unit, mix } => M::CaptainOrder {
                 sequence,
                 entity_id: unit,
-                command: aoe_protocol::GeneralCommand::SetMix { mix },
+                command: aoe_protocol::CaptainCommand::SetMix { mix },
             },
             Order::Stop { unit } => M::StopOrder {
                 sequence,

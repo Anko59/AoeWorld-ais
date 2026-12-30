@@ -97,6 +97,37 @@ impl RegionGround for KnownLand<'_> {
     }
 }
 
+/// The ground that may be walked: everything not known to be blocked.
+pub(super) struct MaybeLand<'a>(pub(super) &'a World);
+
+impl RegionGround for MaybeLand<'_> {
+    fn tile(&self, tile: TileCoord) -> RegionTile {
+        if self.0.in_bounds(tile) && !self.0.known_blocked(tile) {
+            RegionTile::Open
+        } else {
+            RegionTile::Blocked
+        }
+    }
+
+    fn edge_clear(&self, from: TileCoord, to: TileCoord) -> bool {
+        // An edge can be judged only between two known tiles.
+        !(self.0.land_known(from) && self.0.land_known(to))
+            || KnownLand(self.0).edge_clear(from, to)
+    }
+
+    fn diagonal_override(&self, from: TileCoord, to: TileCoord) -> Option<bool> {
+        Some(self.0.bridges.bridge_edge(from, to).unwrap_or_else(|| {
+            [TileCoord::new(from.x, to.y), TileCoord::new(to.x, from.y)]
+                .into_iter()
+                .all(|corner| !self.0.known_blocked(corner) && self.edge_clear(from, corner))
+        }))
+    }
+
+    fn gate_owner(&self, _: u32) -> u32 {
+        aoe_map::ANY_PLAYER
+    }
+}
+
 impl KnownLand<'_> {
     fn capture(
         &self,

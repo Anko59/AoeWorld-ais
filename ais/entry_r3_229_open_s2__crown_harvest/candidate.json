@@ -8,12 +8,12 @@
   "r3_163_a_better_beachhead_tide_more",
   "entry_r3_229__crown_harvest"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 2.0,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "low",
   "by": ""
  },
- "large_games": 86
+ "large_games": 142
 }

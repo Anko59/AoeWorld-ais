@@ -1,14 +1,22 @@
 //! The build-site search: the nearest free footprint around a tile.
 use crate::catalog::Ground;
-use crate::{model::BuildingKind, world::World};
-use aoe_core::{TileCoord, TileRect};
+use crate::model::BuildingKind;
+use crate::world::{Change, Turn, Villagers, World};
+use aoe_core::{EntityId, TileCoord, TileRect};
 use std::sync::Mutex;
 
 /// One unsuccessful search without exclusions. A narrower search with
 /// more constraints cannot turn up a site until the slot learns of a
 /// change to the ground or an obstacle. Never keep a caller's avoid list.
 #[derive(Debug, Default)]
-pub(crate) struct SiteSearch(Mutex<Option<Search>>);
+pub(crate) struct SiteSearch {
+    last: Mutex<Option<(Search, Miss)>>,
+    pub(crate) turn: Mutex<Option<Turn>>,
+}
+
+/// How the villagers stood when a miss was theirs; `None` when the ground
+/// alone leaves no site.
+type Miss = Option<Villagers>;
 
 #[derive(Debug, Clone, Copy)]
 struct Search {
@@ -29,25 +37,65 @@ impl SiteSearch {
         *self = Self::default();
     }
 
-    fn remember_miss(&self, query: Search) {
-        if let Ok(mut last) = self.0.try_lock() {
-            *last = Some(query);
+    /// Something besides the ground changed: the villagers' walk still holds.
+    pub(crate) fn forget_miss(&mut self) {
+        if let Ok(last) = self.last.get_mut() {
+            *last = None;
+        }
+        // Units may have come or gone without a new tick: read them again.
+        if let Ok(Some(turn)) = self.turn.get_mut() {
+            turn.read_again();
         }
     }
 
-    fn rules_out(&self, query: Search) -> bool {
+    /// The terrain and resources of chunk `key` came in: read them again.
+    pub(crate) fn chunk_arrived(&mut self, key: (i32, i32)) {
+        self.forget_miss();
+        if let Ok(Some(turn)) = self.turn.get_mut() {
+            turn.read_chunk_again(key);
+        }
+    }
+
+    /// The ground or an obstacle changed in `areas`. The walk holds unless
+    /// one of them touches land it has reached.
+    pub(crate) fn ground_changed(&mut self, areas: &[TileRect]) {
+        self.forget_miss();
+        if let Ok(turn) = self.turn.get_mut()
+            && turn.as_mut().is_some_and(|turn| !turn.keeps(areas))
+        {
+            *turn = None;
+        }
+    }
+
+    /// A building now blocks `new` instead of `old`.
+    pub(crate) fn building_changed(&mut self, id: EntityId, change: Change) {
+        let (old, new) = change;
+        let areas: Vec<_> = old.into_iter().chain(new).collect();
+        self.ground_changed(&areas);
+        if let Ok(Some(turn)) = self.turn.get_mut() {
+            turn.block(id, old, new);
+        }
+    }
+
+    fn remember_miss(&self, query: Search, villagers: Miss) {
+        if let Ok(mut last) = self.last.try_lock() {
+            *last = Some((query, villagers));
+        }
+    }
+
+    /// The remembered miss that covers `query`.
+    fn miss(&self, query: Search) -> Option<Miss> {
         // Queries of the same view can run concurrently. A busy cache
         // just means this reader will do its own search.
-        self.0.try_lock().is_ok_and(|last| {
-            last.is_some_and(|old| {
-                old.kind == query.kind
-                    && old.gap <= query.gap
-                    && old.origins.min.x <= query.origins.min.x
-                    && old.origins.min.y <= query.origins.min.y
-                    && old.origins.max.x >= query.origins.max.x
-                    && old.origins.max.y >= query.origins.max.y
-            })
-        })
+        let last = self.last.try_lock().ok()?;
+        let (old, villagers) = last.as_ref()?;
+        (old.kind == query.kind
+            && old.gap <= query.gap
+            && old.origins.min.x <= query.origins.min.x
+            && old.origins.min.y <= query.origins.min.y
+            && old.origins.max.x >= query.origins.max.x
+            && old.origins.max.y >= query.origins.max.y)
+            .then(|| villagers.clone())
     }
 }
 
@@ -60,6 +108,8 @@ impl World {
     /// fills its streets shuts in the soldiers standing there. A top-left tile in
     /// `avoid` is never returned: a caller whose nearest site was refused asks
     /// again without it and gets the next one, not the same one forever.
+    /// Ordinary buildings stand on dry ground, and no known ground cuts every
+    /// villager of the slot off from the site. A Fish Trap is a boat's work.
     pub fn find_build_site(
         &self,
         kind: BuildingKind,
@@ -90,8 +140,20 @@ impl World {
             return None;
         }
         let query = Search { kind, origins, gap };
-        if self.site_search.rules_out(query) {
-            return None;
+        // Read the villagers only once some place passes the cheaper tests.
+        let mut builders = None;
+        match self.site_search.miss(query) {
+            Some(None) => return None,
+            Some(Some(before)) => {
+                let now = builders.get_or_insert_with(|| self.builders());
+                if now
+                    .as_ref()
+                    .is_some_and(|now| self.reach_no_more(&before, &now.villagers))
+                {
+                    return None;
+                }
+            }
+            None => {}
         }
         // Obstacles in the gap still count, including those outside the fog bounds.
         let pad = gap.max(0);
@@ -113,6 +175,7 @@ impl World {
         // Keep the square ring order. Skip whole rings and rows that
         // cannot contain an explored footprint.
         let mut chunks = SiteChunks::new(self, area);
+        let mut unreached = false;
         let (left, right) = (origins.min.x - near.x, origins.max.x - 1 - near.x);
         let (top, bottom) = (origins.min.y - near.y, origins.max.y - 1 - near.y);
         let first = 0.max(left).max(-right).max(top).max(-bottom);
@@ -124,22 +187,31 @@ impl World {
                 let mut dx = if full { left.max(-radius) } else { -radius };
                 while dx <= right.min(radius) {
                     let origin = TileCoord::new(near.x + dx, near.y + dy);
+                    let rect = TileRect::from_xywh(origin.x, origin.y, side, depth);
                     if dx >= left
                         && !blocked.contains(origin)
-                        && Self::suitable_ground(
-                            kind,
-                            TileRect::from_xywh(origin.x, origin.y, side, depth),
-                            &mut chunks,
-                        )
+                        && Self::suitable_ground(kind, rect, &mut chunks)
                     {
-                        return Some(origin);
+                        let reached = kind == BuildingKind::FishTrap
+                            || builders
+                                .get_or_insert_with(|| self.builders())
+                                .as_mut()
+                                .is_none_or(|builders| builders.reach(rect));
+                        if reached {
+                            return Some(origin);
+                        }
+                        unreached = true;
                     }
                     dx += if full { 1 } else { 2 * radius };
                 }
             }
         }
         if !excluded {
-            self.site_search.remember_miss(query);
+            let villagers = builders
+                .flatten()
+                .filter(|_| unreached)
+                .map(|builders| builders.villagers.clone());
+            self.site_search.remember_miss(query, villagers);
         }
         None
     }
@@ -190,7 +262,11 @@ impl World {
                     }
                     dry |= land;
                     wet |= water;
-                } else if !ground.passable() {
+                } else if !ground.passable()
+                    // Of the land buildings only walls, gates and roads stand on shallows.
+                    || ground.water()
+                        && !(kind.is_line() || kind.is_gate() || kind == BuildingKind::FishTrap)
+                {
                     return false;
                 }
             }

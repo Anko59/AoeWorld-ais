@@ -65,11 +65,6 @@ impl Units {
         self.index().remove(id);
     }
 
-    #[cfg(test)]
-    pub(crate) fn clear(&mut self) {
-        *self = Self::default();
-    }
-
     pub(crate) fn storage_bytes(&self) -> usize {
         match self {
             Self::Indexed(map) => map.len() * (size_of::<EntityId>() + size_of::<State>()),

@@ -41,6 +41,7 @@ Copies of known AIs and pure number changes are thrown away.
   `docs/economy.md` and `docs/military.md` are the rules of the game. Ten ticks are a second.
   Trade Carts and Cogs earn gold only between your own Market or Dock and an ally's, never between two of your own.
 - `ais/<id>/`: all AIs so far, `src/` and `candidate.json`. All code is open: take what is good. `ranking.json` says how strong they are.
+- `PATCHNOTES.md` lists changes by engine. `./tool orders` counts games, realms and refusals per order and engine in the published league sample.
 - `NOTEBOOK.md`: what all authors have learnt. Read it first.
 
 ## The tool
@@ -67,6 +68,7 @@ Run these from this folder, exactly as written. They need no network and no cont
   done, garrison, queue) and `seen` (minute, player, owner, kind, count, x, y); `fights` (fight, start, end, x, y, reach, player,
   soldiers, lost, kinds); `refused` (player, name, result, orders, first_minute, last_minute). Do this after every game.
 - `./tool state <game> <minute> <realm>` shows one realm at one minute.
+- Optional `./tool report bug|tournament|balance "<text>" [game [minute|tick=N [realm [unit|x,y]]]]` goes with your public hand-in, tells the makers about a game bug, tournament idea or balance suggestion and counts neither for nor against you.
 - `./tool submit` sends the version that `check` last called READY to the league. It must have beaten the old AI in a
   whole game first (`./tool play reference duel`); `./tool submit anyway` only if the person says so. `./tool status` tells how your AIs do there.
 

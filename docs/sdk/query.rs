@@ -68,9 +68,15 @@ impl World {
 
     /// Private deals and messages, stances, truces and the viewer's own crown,
     /// across subscriptions.
+    /// The met list includes first-hand contacts even with default enemy stance.
     pub fn diplomacy(&self) -> Option<&aoe_protocol::DiplomacyView> {
         // Diplomacy is match-wide. Changing the camera does not reset a stance.
         self.diplomacy.as_ref()
+    }
+
+    /// Realms available for diplomacy, in order of first contact.
+    pub fn met_realms(&self) -> &[PlayerId] {
+        self.diplomacy().map_or(&[], |view| &view.met)
     }
 
     fn hostile(&self, player: PlayerId) -> bool {

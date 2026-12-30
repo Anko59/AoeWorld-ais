@@ -16,6 +16,7 @@ fn diplomacy_filters_combat_queries_without_hiding_the_allied_unit() {
     let view = DiplomacyView {
         revision: world.subscription,
         viewer: world.me().unwrap(),
+        met: vec![other],
         seats: vec![DiplomacySeat {
             player: other,
             name: None,
@@ -26,6 +27,7 @@ fn diplomacy_filters_combat_queries_without_hiding_the_allied_unit() {
         ..DiplomacyView::default()
     };
     world.apply(S::Diplomacy(view));
+    assert_eq!(world.met_realms(), &[other]);
     assert!(world.visible_enemies().is_empty());
     assert!(world.unit(EntityId(10)).is_some());
     assert_eq!(

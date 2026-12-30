@@ -153,14 +153,14 @@ fn soldier(kind: U) -> bool {
             | U::Engineer
             | U::Scout
             | U::Monk
-            | U::General
             | U::Captain
+            | U::Admiral
             | U::Abbot
             | U::Ranger
             | U::Marshal
             | U::Chancellor
             | U::Merchant
-            | U::Admiral
+            | U::HighAdmiral
     )
 }
 

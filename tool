@@ -247,10 +247,10 @@ main() {
     watch) ART=$3; watch "$2" ;;
     update) git pull --ff-only && say "Up to date. Run ./tool start again." ;;
     wait) answer "${2:-45}" ;;
-    check | copy | play | losses | games | query | state | notes | submit | status | same) ask "$@" ;;
+    check | copy | play | losses | games | orders | report | query | state | notes | submit | status | same) ask "$@" ;;
     *) say "usage: ./tool start | worker --cores N --hours H | doctor | update | watch <game> [folder with the game's art]     (for you, in a Terminal)"
        say "       ./tool check | copy <id> | play [opponent] [duel|ffa4|ffa8|ffa20] | wait [seconds] | losses [id] | games [id]"
-       say "       ./tool query <game> \"SELECT ...\" | state <game> <minute> <realm> | notes | submit | status" ;;
+       say "       ./tool query <game> \"SELECT ...\" | state <game> <minute> <realm> | notes | orders | report <kind> <text> [game minute realm unit|x,y] | submit | status" ;;
   esac
 }
 main "$@"

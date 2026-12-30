@@ -85,18 +85,18 @@ pub enum Order {
         unit: EntityId,
         to: TileCoord,
     },
-    /// Walk the General alone: his army holds its place and is not led.
-    GeneralMove {
+    /// Clear the route and destination with this Captain’s companies.
+    CaptainPacify {
         unit: EntityId,
         to: WorldPosition,
     },
-    /// Move selected Generals together without leading their armies.
-    GeneralMoveAloneSelection {
+    /// Give each selected Captain the same objective for his own army.
+    CaptainPacifySelection {
         units: Vec<EntityId>,
         to: WorldPosition,
     },
-    /// Press (or release) the General's Train button.
-    GeneralTrain {
+    /// Press (or release) the Captain's Train button.
+    CaptainTrain {
         unit: EntityId,
         enabled: bool,
     },
@@ -111,15 +111,19 @@ pub enum Order {
     StewardDismiss {
         unit: EntityId,
     },
+    /// Protect this percentage of each resource peak, or None to keep today's stocks.
+    ManagerReserve {
+        share: Option<u8>,
+    },
     /// Set an owned Vassal's fortification strength, road density and building speed (0–100).
     VassalSettings {
         unit: EntityId,
         settings: [u8; 3],
     },
-    /// An Abbot follows a General so its monks heal the army; held by the King.
-    AbbotAttachGeneral {
+    /// An Abbot follows a Captain so its monks heal the army; held by the King.
+    AbbotAttachCaptain {
         unit: EntityId,
-        general: EntityId,
+        captain: EntityId,
     },
     /// An Abbot stands in the town at a tile and its monks fetch relics for its Monastery.
     AbbotAttachTown {
@@ -167,9 +171,9 @@ pub enum Order {
     GovernorRelease {
         unit: EntityId,
     },
-    /// Set the General's unit-mix sliders, 0..=100 per role (infantry,
+    /// Set the Captain's unit-mix sliders, 0..=100 per role (infantry,
     /// archers, cavalry, siege, scouts).
-    GeneralMix {
+    CaptainMix {
         unit: EntityId,
         mix: [u8; 5],
     },
@@ -313,6 +317,7 @@ pub enum Order {
         building: EntityId,
     },
     /// One unit of `kind` at each building; a building listed twice queues two.
+    /// One order takes 1 to 5 entries; any other number is refused unsent.
     TrainBatch {
         buildings: Vec<EntityId>,
         kind: UnitKind,

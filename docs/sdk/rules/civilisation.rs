@@ -69,6 +69,14 @@ impl Civilisation {
         self.rules.id()
     }
 
+    /// Base class bonus of one unit against another by this civilisation's
+    /// own combat profiles, which know its special units. Another
+    /// civilisation's special unit is not among them and gives 0.
+    pub fn unit_counter_bonus(&self, attacker: UnitKind, target: UnitKind) -> u16 {
+        self.rules
+            .counter_bonus(native_unit(attacker), native_unit(target))
+    }
+
     pub fn starting_scout(&self) -> UnitKind {
         public_unit(self.rules.starting_scout())
     }

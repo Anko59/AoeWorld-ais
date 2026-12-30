@@ -350,8 +350,8 @@ impl Ai {
             self.start.describe(),
             self.refusals
         );
-        for g in turn.view.units.iter().filter(|u| u.kind() == UnitKind::General) {
-            if let Some(a) = g.general() {
+        for g in turn.view.units.iter().filter(|u| u.kind() == UnitKind::Captain) {
+            if let Some(a) = g.captain() {
                 eprintln!("    General {:?} {:?} {:?} +{} training {} mix {:?} at {:?}", g.id(), a.state, a.counts, a.queued, a.training, a.mix, g.tile());
             }
         }

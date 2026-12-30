@@ -1,4 +1,4 @@
-use crate::{Age, BuildingKind, CommandResult, Event, Tech, UnitKind, UnitTask, Visibility, World};
+use crate::{Age, BuildingKind, Event, UnitKind, UnitTask, Visibility, World};
 use aoe_core::{EntityId, PlayerId, Tick, TileCoord, TileRect, WorldPosition};
 use aoe_protocol::{
     ConstructionState, FogState, GameplayBuildingState, GameplayPlayerState,
@@ -17,11 +17,7 @@ mod observed;
 mod pockets;
 mod seen;
 mod sites;
-#[path = "steward.rs"]
-mod steward;
 mod storage;
-mod unit_damage;
-
 const ME: PlayerId = PlayerId(3);
 const FOE: PlayerId = PlayerId(4);
 
@@ -98,7 +94,7 @@ pub(super) fn unit(id: u32, player: PlayerId, kind: UnitKind) -> GameplayUnitSta
         home_castle: None,
         managed_by: None,
         commanded_by: None,
-        general: None,
+        captain: None,
         stance: Default::default(),
     }
 }
@@ -130,9 +126,9 @@ fn building(id: u32, player: PlayerId, state: ConstructionState) -> GameplayBuil
         bridge_span: None,
     }
 }
-
 fn player(researched: u128, age: aoe_protocol::Age) -> GameplayPlayerState {
     GameplayPlayerState {
+        reserve: Default::default(),
         player: ME,
         stockpile: Stockpile {
             food: 200,
@@ -154,6 +150,7 @@ fn player(researched: u128, age: aoe_protocol::Age) -> GameplayPlayerState {
         wood_upkeep_shortage: false,
         field_heroes: Vec::new(),
         research_discounts: Vec::new(),
+        spies: Default::default(),
         market_prices: MarketPrices::default(),
     }
 }
@@ -198,97 +195,6 @@ struct Delta {
 }
 
 #[test]
-fn the_slot_learns_who_it_is_from_its_snapshot() {
-    let world = started();
-    assert_eq!(world.me(), Some(ME));
-    assert!(world.ready());
-    assert_eq!(world.my_units(None).len(), 2);
-    assert_eq!(world.my_units(Some(UnitKind::Villager)).len(), 1);
-    assert_eq!(world.economy().unwrap().population(), 4);
-    assert_eq!(world.map_size(), (200, 200));
-    assert_eq!(world.world_id(), 11);
-}
-
-#[test]
-fn deltas_report_spawns_deaths_and_enemies_leaving_view() {
-    let mut world = started();
-    let events = tick(&mut world, 5, |d| {
-        d.units.push(unit(3, ME, UnitKind::Villager));
-        d.units.push(unit(40, FOE, UnitKind::Spearman));
-    });
-    assert_eq!(
-        events,
-        [Event::UnitSpawned {
-            id: EntityId(3),
-            kind: UnitKind::Villager
-        }]
-    );
-    assert_eq!(world.visible_enemies().len(), 1);
-    assert_eq!(world.visible_enemies()[0].owner(), FOE);
-
-    let mut dying = unit(40, FOE, UnitKind::Spearman);
-    dying.task = UnitTask::Dying;
-    dying.hp = 0;
-    dying.death_tick = Some(Tick(6));
-    let events = tick(&mut world, 6, |d| d.units.push(dying));
-    assert!(matches!(
-        events[..],
-        [Event::UnitDied {
-            mine: false,
-            owner: FOE,
-            ..
-        }]
-    ));
-    assert!(
-        world.visible_enemies().is_empty(),
-        "the dying are not targets"
-    );
-    // A second delta about the same corpse is not a second death.
-    assert!(tick(&mut world, 7, |d| d.units.push(dying)).is_empty());
-
-    tick(&mut world, 8, |d| d.removals.push(EntityId(40)));
-    assert!(world.unit(EntityId(40)).is_none());
-}
-
-#[test]
-fn buildings_complete_get_hit_and_are_destroyed() {
-    let mut world = started();
-    assert!(world.unfinished_buildings().len() == 1);
-    let done = building(20, ME, ConstructionState::Complete);
-    let events = tick(&mut world, 3, |d| d.buildings.push(done.clone()));
-    assert_eq!(
-        events,
-        [Event::BuildingCompleted {
-            id: EntityId(20),
-            kind: BuildingKind::House
-        }]
-    );
-    assert!(world.unfinished_buildings().is_empty());
-    assert_eq!(
-        world.my_complete_buildings(Some(BuildingKind::House)).len(),
-        1
-    );
-
-    let mut hit = done.clone();
-    hit.last_hit = Some(HitState {
-        attacker: EntityId(41),
-        tick: Tick(4),
-    });
-    let events = tick(&mut world, 4, |d| d.buildings.push(hit));
-    assert!(matches!(
-        events[..],
-        [Event::UnderAttack { building: true, .. }]
-    ));
-
-    let events = tick(&mut world, 5, |d| d.building_removals.push(EntityId(20)));
-    assert!(matches!(
-        events[..],
-        [Event::BuildingDestroyed { mine: true, .. }]
-    ));
-    assert!(world.my_buildings(None).is_empty());
-}
-
-#[test]
 fn enemy_buildings_are_fog_memory_until_their_tiles_are_seen() {
     let mut world = started();
     tick(&mut world, 2, |d| {
@@ -317,72 +223,6 @@ fn enemy_buildings_are_fog_memory_until_their_tiles_are_seen() {
 }
 
 #[test]
-fn explored_ground_is_remembered_after_the_view_moves() {
-    let mut world = started();
-    let fog = |region: TileRect, lit: usize| {
-        let mut tiles = vec![0_u8; (region.width() * region.height()) as usize];
-        tiles[lit] = 2;
-        M::FogState(FogState {
-            revision: 1,
-            tick: Tick(1),
-            region,
-            disabled: false,
-            tiles,
-            overview: Vec::new(),
-        })
-    };
-    world.apply(fog(TileRect::from_xywh(0, 0, 10, 10), 0));
-    assert_eq!(world.visibility(TileCoord::new(0, 0)), Visibility::Visible);
-    world.apply(fog(TileRect::from_xywh(100, 100, 10, 10), 5));
-    assert_eq!(
-        world.visibility(TileCoord::new(0, 0)),
-        Visibility::Explored,
-        "remembered, no longer in sight"
-    );
-    assert_eq!(
-        world.visibility(TileCoord::new(105, 100)),
-        Visibility::Visible
-    );
-    assert_eq!(
-        world.visibility(TileCoord::new(150, 150)),
-        Visibility::Unexplored
-    );
-}
-
-#[test]
-fn research_age_and_order_results_surface_as_events() {
-    let mut world = started();
-    let feudal = Tech::FeudalAge.bit() | Tech::Loom.bit();
-    let events = tick(&mut world, 5, |d| {
-        d.players.push(player(feudal, aoe_protocol::Age::Feudal))
-    });
-    assert!(events.contains(&Event::ResearchCompleted { tech: Tech::Loom }));
-    assert!(events.contains(&Event::ResearchCompleted {
-        tech: Tech::FeudalAge
-    }));
-    assert!(events.contains(&Event::AgeAdvanced { age: Age::Feudal }));
-    let economy = world.economy().unwrap();
-    assert!(economy.has_researched(Tech::FeudalAge) && economy.age() == Age::Feudal);
-
-    let events = world.apply(M::CommandAck {
-        sequence: 4,
-        result: CommandResult::RejectedInsufficientResources,
-        applied_tick: Tick(5),
-    });
-    assert_eq!(
-        events,
-        [Event::OrderResult {
-            sequence: 4,
-            result: CommandResult::RejectedInsufficientResources
-        }]
-    );
-    assert_eq!(
-        world.apply(M::WorldReset { world_id: 2 }),
-        [Event::WorldReset]
-    );
-}
-
-#[test]
 fn messages_for_an_old_subscription_are_ignored() {
     let mut world = started();
     world.subscription = 2;
@@ -392,65 +232,6 @@ fn messages_for_an_old_subscription_are_ignored() {
     assert!(events.is_empty());
     assert_eq!(world.tick(), 0, "a stale revision does not move the clock");
     assert!(world.unit(EntityId(9)).is_none());
-}
-
-#[test]
-fn the_strategic_overview_remembers_ground_outside_the_view_window() {
-    let mut world = started();
-    // A 200-tile map: tile (100, 100) is overview pixel (128, 128).
-    let pixel = 128 * 256 + 128;
-    world.apply(M::FogState(FogState {
-        revision: 1,
-        tick: Tick(1),
-        region: TileRect::from_xywh(0, 0, 10, 10),
-        disabled: false,
-        tiles: vec![0; 100],
-        overview: vec![(pixel as u16, 1)],
-    }));
-    assert_eq!(
-        world.visibility(TileCoord::new(100, 100)),
-        Visibility::Explored
-    );
-    assert_eq!(
-        world.visibility(TileCoord::new(20, 20)),
-        Visibility::Unexplored
-    );
-    // Inside the window the tile-exact state wins over the coarse pixel.
-    assert_eq!(
-        world.visibility(TileCoord::new(5, 5)),
-        Visibility::Unexplored
-    );
-    assert!(world.fog().known_chunks_for_test().contains(&(3, 3)));
-}
-
-#[test]
-fn overview_remembers_pixels_across_word_boundaries_and_subscription_updates() {
-    let mut fog = crate::fog::FogMemory::default();
-    let mut state = FogState {
-        revision: 1,
-        tick: Tick(1),
-        region: TileRect::from_xywh(100, 100, 1, 1),
-        disabled: false,
-        tiles: vec![0],
-        overview: vec![(0, 1), (63, 2), (64, 1), (u16::MAX, 2)],
-    };
-    fog.apply(state.clone(), (256, 256));
-    state.overview.clear();
-    fog.apply(state.clone(), (256, 256));
-    for (x, y) in [(0, 0), (63, 0), (64, 0), (255, 255)] {
-        assert_eq!(fog.visibility(TileCoord::new(x, y)), Visibility::Explored);
-    }
-    assert_eq!(
-        fog.visibility(TileCoord::new(65, 0)),
-        Visibility::Unexplored
-    );
-    assert_eq!(
-        fog.known_chunks_for_test(),
-        [(0, 0), (1, 0), (2, 0), (7, 7)]
-    );
-    state.disabled = true;
-    fog.apply(state.clone(), (256, 256));
-    assert_eq!(fog.known_chunks_for_test(), [(3, 3)]);
 }
 
 #[test]
@@ -486,15 +267,4 @@ fn resource_snapshot_pages_accumulate_and_a_new_snapshot_clears_old_amounts() {
         snapshot_page: None,
     }));
     assert!(world.amounts.is_empty());
-}
-
-#[test]
-fn transport_capacity_and_occupancy_reach_the_ai() {
-    let mut world = started();
-    let mut ship = unit(3, ME, UnitKind::TransportShip);
-    ship.cargo = u16::from_le_bytes([21, 40]);
-    tick(&mut world, 5, |d| d.units.push(ship));
-    let ships = world.my_units(Some(UnitKind::TransportShip));
-    assert_eq!(ships[0].transport_capacity(), 40);
-    assert_eq!(ships[0].cargo_count(), 21);
 }

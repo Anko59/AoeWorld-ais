@@ -3,6 +3,7 @@ import argparse
 import base64
 import concurrent.futures
 import gzip
+import hashlib
 import json
 import math
 import os
@@ -34,11 +35,22 @@ def inside(name):
     serve.confined()
     if games.CIVILISATIONS.exists():
         raise SystemExit("Workers use only the general civilisation")
-    spec = queue()["games"][name]
-    _, row = serve.Desk().game(spec)
+    plan = queue()
+    spec = plan["games"][name]
+    if "revision" in plan:
+        check_draw(spec, plan["revision"])
+        spec["observe"] = True
+    played, row = serve.Desk().game(spec)
     if not row or row["failed"]:
         raise RuntimeError("Game did not finish cleanly")
     line = games.stored(name)
+    if spec.get("observe"):
+        try:
+            counts = store.read(played.dir / "game.metrics.json")
+            sample = observation(spec, plan["revision"], line, counts)
+            store.write(serve.WORK / "observation.json", sample)
+        except (OSError, KeyError, TypeError, ValueError):
+            print(f"No usable observation for {name}", file=sys.stderr)
     folder, = (store.ROOT / "recordings").glob(f"*/{name}")
     files = {p.name: base64.b64encode(p.read_bytes()).decode() for p in folder.iterdir()
              if p.is_file() and (p.name == "orders.jsonl" or SAVE.fullmatch(p.name))}
@@ -48,6 +60,32 @@ def inside(name):
     report = {key: line[key] for key in ("result", "seats", "programs", "realm_names", "provinces")}
     with gzip.open(serve.WORK / "return.gz", "wt") as out:
         json.dump([report, files], out, allow_nan=False)
+
+
+def check_draw(spec, revision):
+    if (not re.fullmatch("[0-9a-f]{40}", revision) or not spec["public"] or spec["final"]
+            or spec["purpose"] != "league" or not spec["record"] or spec["arena"].get("save")
+            or "reference" not in spec["seats"] or spec.get("seat_civilisations")):
+        raise ValueError("Expected a complete public draw with a reference seat")
+
+
+def observation(spec, revision, line, counts):
+    from league import games
+
+    ticks = line["result"]["ended_at_tick"]
+    if ticks != counts["ticks"] or ticks <= 0 or line["programs"]["civilisations"] != [None] * len(spec["seats"]):
+        raise ValueError("Wrong observation")
+    scenes = counts.pop("scenes", [])
+    packed = {}
+    for scene in scenes:
+        data = gzip.compress(json.dumps(scene, separators=(",", ":")).encode(), compresslevel=1, mtime=0)
+        code = base64.b64encode(data).decode()
+        if sum(map(len, packed.values())) + len(code) < 950_000:
+            packed[str(scene["tick"])] = code
+    result = hashlib.sha256(json.dumps(line["result"], sort_keys=True, allow_nan=False).encode()).hexdigest()
+    return dict(id=spec["id"], engine=revision, map=spec["arena"]["name"], size=len(spec["seats"]),
+                result=result, scenes=packed,
+                ais=spec["seats"], game_minutes=ticks / games.TICK_HZ / 60, **counts)
 
 
 def queue():

@@ -3,7 +3,7 @@
 //! collect those troops without ever giving them a direct order.
 use super::{Ai, Ask, Turn, near, toward};
 use aoe_sdk::{
-    Age, BuildingKind as B, Economy, EntityId, Order, RallyTarget, SquadKind, Tech,
+    Age, BuildingKind as B, Economy, EntityId, Order, RallyTarget, CompanyKind, Tech,
     TileCoord, UnitKind as U, WorldPosition, distance_squared,
 };
 use std::collections::{BTreeMap, BTreeSet};
@@ -51,8 +51,8 @@ impl Ai {
                 }
             }
         }
-        let queued = sites.iter().any(|b| b.state.queued_units().any(|k| k == U::General));
-        let officers = turn.view.units.iter().filter(|u| u.kind()==U::General).count();
+        let queued = sites.iter().any(|b| b.state.queued_units().any(|k| k == U::Captain));
+        let officers = turn.view.units.iter().filter(|u| u.kind()==U::Captain).count();
         let first = self.staff.raised == 0;
         self.staff.expecting = queued;
         let s = eco.stockpile();
@@ -69,7 +69,7 @@ impl Ai {
             self.staff.started = None;
             return false;
         }
-        let price = turn.unit_cost(U::General);
+        let price = turn.unit_cost(U::Captain);
         let flow = eco.state.recent_deliveries;
         let soon = u64::from(s.gold) + flow[2]*if first {4} else {2} >= u64::from(price.gold)
             && u64::from(s.food) + flow[0]*2 >= u64::from(price.food);
@@ -85,7 +85,7 @@ impl Ai {
         self.staff.expecting = true;
         self.purse = price.gold;
         if castle.complete() && castle.state.production_queue.is_empty() && turn.pay(price) {
-            self.send(turn, Order::Train { building:castle.id(), kind:U::General },Ask::Other("commission"));
+            self.send(turn, Order::Train { building:castle.id(), kind:U::Captain },Ask::Other("commission"));
             self.staff.started = None;
             self.staff.raised += 1;
             self.staff.retry = turn.now+70*turn.hz;
@@ -111,12 +111,12 @@ impl Ai {
         // purchase empties the bank, but should not cancel his authority.
         let review = turn.now >= self.staff.review;
         if review { self.staff.review = turn.now + 16 * turn.hz; }
-        for g in turn.view.units.iter().filter(|g| g.kind()==U::General && g.alive()) {
-            let Some(a) = g.general() else {continue};
+        for g in turn.view.units.iter().filter(|g| g.kind()==U::Captain && g.alive()) {
+            let Some(a) = g.captain() else {continue};
             let [inf,arch,heavy,engines,scout] = a.counts.map(usize::from);
             let n = usize::from(a.army_size);
-            let room = |arm:SquadKind| {
-                a.squads.iter().any(|sq| sq.is_none_or(|q| q.kind == arm && q.size < arm.capacity()))
+            let room = |arm:CompanyKind| {
+                a.companies.iter().any(|sq| sq.is_none_or(|q| q.kind == arm && q.size < arm.capacity()))
             };
             let garrison = self.staff.depot.is_some_and(|t| near(g.tile(),t,45));
             // Do not open a second siege squad when one full squad will do.
@@ -124,20 +124,20 @@ impl Ai {
             let mut mix = [0;5];
             let rich = s.gold > 600 && turn.bank.food > 320;
             let food = crisis || soldiers*3 < workers || turn.bank.food > 75 || workers >= 85;
-            if room(SquadKind::Infantry) && food {
+            if room(CompanyKind::Infantry) && food {
                 mix[0] = 85;
             }
-            if room(SquadKind::Archers) && arch < (n/6 + 2).min(15)
+            if room(CompanyKind::Archers) && arch < (n/6 + 2).min(15)
                 && (s.wood > 95 || arch < 3 && n >= 14 || crisis) {
                 mix[1] = 14;
             }
-            if room(SquadKind::Cavalry) && heavy+scout < (n/7+2).min(10)
+            if room(CompanyKind::Cavalry) && heavy+scout < (n/7+2).min(10)
                 && food && (rich || bows >= 6 && s.gold > 160 || s.food > 550
                     || heavy+scout < 2 && n >= 22 && riders < 12 && s.gold >= 135) {
                 if rich || s.gold >= 135 { mix[2] = 12; }
                 if light { mix[4] = if rich {3} else {11}; }
             }
-            if room(SquadKind::Siege) && n>=28 && engines < (n/25+1).min(5)
+            if room(CompanyKind::Siege) && n>=28 && engines < (n/25+1).min(5)
                 && !self.war.ramless && s.wood >= 155 && !crisis {
                 mix[3] = 4;
             }
@@ -148,10 +148,10 @@ impl Ai {
             let enable = !saving && mix != [0;5] && (review || a.training || crisis || a.mix == [35,30,20,10,5])
                 && (garrison || n>0) && (inf < 165 || mix[1..].iter().any(|w| *w>0));
             if enable && a.mix != mix {
-                self.send(turn,Order::GeneralMix {unit:g.id(),mix},Ask::Other("mix"));
+                self.send(turn,Order::CaptainMix {unit:g.id(),mix},Ask::Other("mix"));
             }
             if a.training != enable {
-                self.send(turn,Order::GeneralTrain {unit:g.id(),enabled:enable},Ask::Other("recruit"));
+                self.send(turn,Order::CaptainTrain {unit:g.id(),enabled:enable},Ask::Other("recruit"));
             }
             if enable { tutors.push((g.tile(),mix)); }
         }

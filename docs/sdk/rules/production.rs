@@ -34,7 +34,7 @@ pub struct UnitProfile {
     pub line: UnitKind,
     pub class: aoe_core::UnitClass,
     pub age: Age,
-    /// Strength of a full-health unit in the General's force comparison.
+    /// Strength of a full-health unit in the Captain's force comparison.
     pub strength: u64,
     pub armed: bool,
     /// Base attack range in whole tiles, before research.
@@ -76,6 +76,8 @@ pub fn unit_profile(kind: UnitKind) -> UnitProfile {
 }
 
 /// Base class bonus against a unit. Does not read either player's research.
+/// Knows no civilisation-specific unit: ask
+/// [`Civilisation::unit_counter_bonus`](super::Civilisation::unit_counter_bonus).
 pub fn unit_counter_bonus(attacker: UnitKind, target: UnitKind) -> u16 {
     sim::class_bonus(native_unit(attacker), native_unit(target))
 }

@@ -155,7 +155,7 @@ impl Ai {
             let price = cost.food + cost.wood + cost.gold;
             let rider = rules::unit_counter_bonus(UnitKind::Spearman, kind) > 5;
             // A Knight rides down more men than his price says; a ram fights nobody.
-            let edge = if kind == UnitKind::General { 0.21 } else if p.siege {
+            let edge = if kind == UnitKind::Captain { 0.21 } else if p.siege {
                 0.3
             } else if rider && price > 90 {
                 1.6
@@ -714,7 +714,7 @@ struct Command {
 }
 impl Command {
     fn id(&self) -> EntityId { self.leader.id() }
-    fn officer(&self) -> bool { self.leader.kind() == UnitKind::General }
+    fn officer(&self) -> bool { self.leader.kind() == UnitKind::Captain }
 }
 
 fn centre(group: &[&Command]) -> TileCoord {
@@ -738,7 +738,7 @@ impl Ai {
             soldiers.push(*u);
             if let Some(id) = u.commanded_by() {
                 rosters.entry(id).or_default().push(*u);
-            } else if u.kind()!=UnitKind::General { free.push(*u); }
+            } else if u.kind()!=UnitKind::Captain { free.push(*u); }
         }
         let enemies: Vec<_> = turn.view.foes.iter().copied()
             .filter(|e| e.alive() && !self.profile(e.kind()).naval).collect();
@@ -756,7 +756,7 @@ impl Ai {
         let seeker = self.seek(turn,home,&free,&enemies);
         free.retain(|u| !self.war.seekers.contains_key(&u.id()));
         let mut commands = Vec::new();
-        for g in soldiers.iter().filter(|u| u.kind()==UnitKind::General) {
+        for g in soldiers.iter().filter(|u| u.kind()==UnitKind::Captain) {
             let men = rosters.remove(&g.id()).unwrap_or_default();
             let at = if men.is_empty() {g.tile()} else {
                 let m = mean(&men);

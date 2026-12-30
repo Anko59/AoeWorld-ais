@@ -41,8 +41,8 @@ impl Unit {
     pub fn commanded_by(&self) -> Option<EntityId> {
         self.state.commanded_by
     }
-    pub fn general(&self) -> Option<aoe_protocol::GeneralStatus> {
-        self.state.general
+    pub fn captain(&self) -> Option<aoe_protocol::CaptainStatus> {
+        self.state.captain
     }
     pub fn transport_capacity(&self) -> u8 {
         self.state.transport_capacity()
@@ -75,13 +75,13 @@ impl Unit {
                 | UnitKind::Governor
                 | UnitKind::Abbot
                 | UnitKind::Ranger
-                | UnitKind::Captain
+                | UnitKind::Admiral
                 | UnitKind::Merchant
                 | UnitKind::King
                 | UnitKind::Pioneer
                 | UnitKind::Chancellor
                 | UnitKind::Marshal
-                | UnitKind::Admiral
+                | UnitKind::HighAdmiral
                 | UnitKind::Spymaster
                 | UnitKind::HighChaplain
                 | UnitKind::MasterOfCoin
@@ -145,6 +145,9 @@ pub struct Economy {
 }
 
 impl Economy {
+    pub fn manager_reserve(&self) -> aoe_protocol::ManagerReserve {
+        self.state.reserve
+    }
     pub fn stockpile(&self) -> Stockpile {
         self.state.stockpile
     }

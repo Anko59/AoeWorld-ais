@@ -17,6 +17,7 @@ use std::{
 mod bridges;
 pub(crate) mod buildings;
 mod land;
+pub(crate) use land::{Change, Turn, Villagers};
 mod units;
 
 /// Bound on remembered dying units (an event dedup set, not game state).
@@ -181,7 +182,7 @@ impl World {
                 left,
             } if self.answers(revision) => {
                 // A new revision can hide the previous view's ground relics.
-                self.site_search.clear();
+                self.site_search.forget_miss();
                 self.subscription = revision;
                 self.tick = tick.0;
                 if let Some(view) = &mut self.diplomacy {
@@ -208,7 +209,7 @@ impl World {
                 building_removals,
             } if revision == self.subscription => {
                 if !changed_buildings.is_empty() || !building_removals.is_empty() {
-                    self.site_search.clear();
+                    self.site_search.forget_miss();
                 }
                 let previous_tick = self.tick;
                 self.tick = tick.0;
@@ -223,10 +224,21 @@ impl World {
                     self.apply_player(player, &mut events);
                 }
                 for building in changed_buildings {
+                    let held = self.buildings.get(&building.id);
+                    let old = held.and_then(|b| land::blocks(b.kind, b.footprint, b.construction));
+                    let new =
+                        land::blocks(building.kind, building.footprint, building.construction);
+                    if old != new {
+                        self.site_search.building_changed(building.id, (old, new));
+                    }
                     self.apply_building(building, &mut events);
                 }
                 for id in building_removals {
                     if let Some(old) = self.buildings.remove(&id) {
+                        let was = land::blocks(old.kind, old.footprint, old.construction);
+                        if was.is_some() {
+                            self.site_search.building_changed(id, (was, None));
+                        }
                         self.observe_bridge(Some(&old), None);
                         events.push(Event::BuildingDestroyed {
                             id,
@@ -242,7 +254,7 @@ impl World {
             }
             M::Relics(view) if view.revision == self.subscription => {
                 if self.relics().is_some_and(|held| held.ground != view.ground) {
-                    self.site_search.clear();
+                    self.site_search.forget_miss();
                 }
                 self.relics = Some(view);
             }
@@ -261,7 +273,7 @@ impl World {
                 let toggled = self.fog.disabled() != fog.disabled;
                 let changed = Arc::make_mut(&mut self.fog).apply(fog, size);
                 if toggled || !changed.is_empty() {
-                    self.site_search.clear();
+                    self.site_search.forget_miss();
                 }
                 if toggled {
                     self.reset_land_index();
@@ -273,7 +285,7 @@ impl World {
             M::FogDelta(delta) if delta.revision == self.subscription => {
                 if let Some(changed) = Arc::make_mut(&mut self.fog).apply_delta(&delta) {
                     if !changed.is_empty() {
-                        self.site_search.clear();
+                        self.site_search.forget_miss();
                     }
                     self.invalidate_areas(changed.into_values());
                     self.fog_dirty = true;
@@ -282,7 +294,13 @@ impl World {
             M::ResourceState(state) => {
                 // A positive amount still blocks the tile. A cut tree or
                 // replacement of the starting kit can open a site.
-                if state.from_revision.is_none() || state.changes.iter().any(|c| c.remaining == 0) {
+                // So does a tree that stands again, or a starting node learned.
+                if state.from_revision.is_none()
+                    || state
+                        .changes
+                        .iter()
+                        .any(|c| self.opens_or_shuts(c.id, c.remaining))
+                {
                     self.site_search.clear();
                 }
                 if state.from_revision.is_none()
@@ -301,6 +319,17 @@ impl World {
             _ => {}
         }
         events
+    }
+
+    /// Whether `remaining` at resource `id` takes an obstacle away or puts
+    /// one up. A node of the map stands until it is known to be spent; one of
+    /// a starting kit is not there until it is named.
+    pub(crate) fn opens_or_shuts(&self, id: u64, remaining: u16) -> bool {
+        let stood = self
+            .amounts
+            .get(&id)
+            .map_or(id < STARTING_ID_BASE, |&amount| amount > 0);
+        stood != (remaining > 0)
     }
 
     /// Which player is this slot? A fogged snapshot lists only its own
@@ -382,7 +411,7 @@ impl World {
 
     fn refresh_observed_land(&mut self, key: (i32, i32)) {
         // A node beyond the explored edge can still be in the requested gap.
-        self.site_search.clear();
+        self.site_search.chunk_arrived(key);
         if self.fog.disabled() || self.fog.exact_chunk(key).is_some() {
             self.invalidate_land([key]);
         }

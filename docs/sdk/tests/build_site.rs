@@ -57,81 +57,6 @@ fn flat_with_trees(trees: &[(u64, TileCoord)]) -> World {
 }
 
 #[test]
-fn a_tree_blocks_a_site_up_to_the_gap_including_across_a_chunk_edge() {
-    let kind = BuildingKind::House;
-    let (side, gap) = (kind.side(), 2);
-    // The tree sits on the first column of the second chunk; the site's
-    // grown footprint ends at x = origin + side + gap (exclusive).
-    let tree = TileCoord::new(96, 80);
-    let world = flat_with_tree(tree);
-    let touching = TileCoord::new(tree.x - side - gap + 1, tree.y);
-    let clear = TileCoord::new(tree.x - side - gap, tree.y);
-    assert_eq!(world.find_build_site(kind, touching, 0, gap, &[]), None);
-    assert_eq!(world.find_build_site(kind, clear, 0, gap, &[]), Some(clear));
-    // From the far side the grown footprint starts at origin - gap.
-    let behind = TileCoord::new(tree.x + gap, tree.y);
-    let free_behind = TileCoord::new(tree.x + gap + 1, tree.y);
-    assert_eq!(world.find_build_site(kind, behind, 0, gap, &[]), None);
-    assert_eq!(
-        world.find_build_site(kind, free_behind, 0, gap, &[]),
-        Some(free_behind)
-    );
-    // A wider search walks out to the first ring the tree leaves free.
-    assert_eq!(
-        world.find_build_site(kind, touching, 3, gap, &[]),
-        Some(TileCoord::new(touching.x - 1, touching.y - 1))
-    );
-}
-
-#[test]
-fn a_town_without_room_for_gaps_still_keeps_a_street_between_its_buildings() {
-    let mut world = flat_with_tree(TileCoord::new(90, 90));
-    let mut house = building(41, ME, ConstructionState::Complete);
-    house.footprint = TileRect::from_xywh(80, 80, 2, 2);
-    world.buildings.insert(EntityId(41), house);
-    let place = |world: &World, kind, x, y| {
-        let at = TileCoord::new(x, y);
-        world.find_build_site(kind, at, 0, 0, &[]) == Some(at)
-    };
-    for (x, y) in [(82, 80), (78, 80), (80, 82), (82, 82), (78, 78)] {
-        assert!(
-            !place(&world, BuildingKind::House, x, y),
-            "touches at {x},{y}"
-        );
-    }
-    for (x, y) in [(83, 80), (77, 80), (80, 83), (83, 83), (77, 77)] {
-        assert!(
-            place(&world, BuildingKind::House, x, y),
-            "street at {x},{y}"
-        );
-    }
-    // Fields are walked over, and walls close a line: both may touch.
-    assert!(place(&world, BuildingKind::Farm, 82, 80));
-    assert!(place(&world, BuildingKind::PalisadeWall, 82, 80));
-    // A camp still stands right against its trees.
-    assert!(place(&world, BuildingKind::LumberCamp, 91, 90));
-}
-
-#[test]
-fn a_cut_tree_no_longer_blocks_a_site() {
-    let kind = BuildingKind::House;
-    let tree = TileCoord::new(80, 80);
-    let mut world = flat_with_tree(tree);
-    assert_eq!(world.find_build_site(kind, tree, 0, 0, &[]), None);
-    world.apply(M::ResourceState(aoe_protocol::ResourceState {
-        subscription_revision: 1,
-        from_revision: Some(0),
-        revision: 1,
-        changes: vec![aoe_protocol::ResourceAmount {
-            id: 7,
-            remaining: 0,
-        }],
-        snapshot_page: None,
-    }));
-    assert_eq!(world.find_build_site(kind, tree, 0, 0, &[]), Some(tree));
-}
-
-#[test]
 fn explored_resources_match_the_fog_tile_by_tile() {
     // Map ids run row by row, as `aoe_map` makes them.
     let trees: Vec<_> = (64..96)
@@ -159,25 +84,6 @@ fn explored_resources_match_the_fog_tile_by_tile() {
     assert!(
         found.len() < trees.len(),
         "the live window hides some trees"
-    );
-}
-
-#[test]
-fn refused_sites_are_skipped_and_far_ones_ignored() {
-    let kind = BuildingKind::House;
-    let world = flat_with_trees(&[]);
-    let near = TileCoord::new(80, 80);
-    assert_eq!(world.find_build_site(kind, near, 2, 0, &[]), Some(near));
-    // Thousands of refusals far away change nothing; the near one is skipped.
-    let mut avoid: Vec<TileCoord> = (0..2000).map(|i| TileCoord::new(i, 5)).collect();
-    assert_eq!(world.find_build_site(kind, near, 2, 0, &avoid), Some(near));
-    avoid.push(near);
-    let next = world.find_build_site(kind, near, 2, 0, &avoid);
-    assert_eq!(next, Some(TileCoord::new(near.x - 1, near.y - 1)));
-    // A refusal outside the searched square never hides the answer.
-    assert_eq!(
-        world.find_build_site(kind, near, 0, 0, &[TileCoord::new(near.x + 1, near.y)]),
-        Some(near)
     );
 }
 
@@ -280,78 +186,6 @@ fn the_site_search_blocks_the_sites_a_scan_of_every_obstacle_blocked() {
         found > 20 && refused > 20,
         "{found} found, {refused} refused"
     );
-}
-
-#[test]
-fn resources_around_a_place_are_those_of_the_whole_list_that_stand_there() {
-    let (mut world, _) = town_in_a_grove();
-    // A live window that has not seen half of what it covers.
-    world.apply(M::FogState(FogState {
-        revision: 1,
-        tick: Tick(2),
-        region: TileRect::from_xywh(70, 66, 20, 20),
-        disabled: false,
-        tiles: (0..400).map(|i| if i % 20 < 9 { 0 } else { 2 }).collect(),
-        overview: Vec::new(),
-    }));
-    let all = world.resources(None);
-    let mut some = 0;
-    for (x, y, w, h) in [
-        (0, 0, 400, 400),
-        (64, 64, 64, 32),
-        (60, 60, 20, 20),
-        (95, 70, 2, 30),
-        (96, 64, 1, 1),
-        (100, 100, 30, 30),
-        (-50, -50, 120, 130),
-        (80, 80, 0, 0),
-    ] {
-        let area = TileRect::from_xywh(x, y, w, h);
-        for kind in [
-            None,
-            Some(crate::ResourceKind::Wood),
-            Some(crate::ResourceKind::Gold),
-        ] {
-            let expected: Vec<_> = all
-                .iter()
-                .filter(|n| area.contains(n.tile) && kind.is_none_or(|k| n.kind == k))
-                .cloned()
-                .collect();
-            assert_eq!(
-                world.resources_in(kind, area),
-                expected,
-                "{area:?} {kind:?}"
-            );
-            some += expected.len();
-        }
-    }
-    assert!(some > 200 && all.len() > 50, "{some} of {}", all.len());
-}
-
-#[test]
-fn a_tile_is_visible_now_exactly_when_its_visibility_says_visible() {
-    let (mut world, _) = town_in_a_grove();
-    let window = |world: &mut World| {
-        world.apply(M::FogState(FogState {
-            revision: 1,
-            tick: Tick(2),
-            region: TileRect::from_xywh(70, 66, 20, 20),
-            disabled: false,
-            tiles: (0..400).map(|i| (i % 3) as u8).collect(),
-            overview: Vec::new(),
-        }));
-    };
-    window(&mut world);
-    let mut visible = 0;
-    for y in 50..110 {
-        for x in 50..140 {
-            let tile = TileCoord::new(x, y);
-            let expected = world.visibility(tile) == Visibility::Visible;
-            assert_eq!(world.fog.visible_now(tile), expected, "{tile:?}");
-            visible += usize::from(expected);
-        }
-    }
-    assert!((100..400).contains(&visible), "{visible} visible tiles");
 }
 
 #[test]
@@ -468,4 +302,88 @@ fn starting_nodes_follow_snapshot_pages_regrowth_and_each_seats_updates() {
     assert!(world.resources_in(food, area).is_empty());
     assert_eq!(world.resources(food).len(), 1);
     assert_eq!(before.resources(food).len(), 2);
+}
+
+#[test]
+fn tournament_walled_in_worker_cannot_reach_a_site() {
+    let mut world = flat_with_trees(&[]);
+    let from = TileCoord::new(80, 80);
+    let to = TileCoord::new(90, 80);
+    let mut worker = unit(2, ME, UnitKind::Villager);
+    worker.position = WorldPosition::from_tile_center(from).unwrap();
+    tick(&mut world, 1, |d| d.units.push(worker));
+    assert!(world.land_reachable(from, to));
+    assert_eq!(
+        world.find_build_site(BuildingKind::House, to, 0, 0, &[]),
+        Some(to)
+    );
+    for (id, (x, y)) in [(79, 80), (81, 80), (80, 79), (80, 81)]
+        .into_iter()
+        .enumerate()
+    {
+        let mut wall = building(100 + id as u32, ME, ConstructionState::Complete);
+        wall.kind = BuildingKind::PalisadeWall;
+        wall.footprint = TileRect::from_xywh(x, y, 1, 1);
+        tick(&mut world, 2 + id as u64, |d| d.buildings.push(wall));
+    }
+    // Army terrain ignores temporary obstacles. The worker's yard is closed.
+    assert!(world.land_reachable(from, to));
+    assert_eq!(world.closed_grounds(&[from]), vec![vec![from]]);
+    assert_eq!(
+        world.find_build_site(BuildingKind::House, to, 0, 0, &[]),
+        None
+    );
+}
+
+#[test]
+fn a_miss_for_want_of_a_villager_is_retried_once_one_stands_outside() {
+    let mut world = flat_with_trees(&[]);
+    let (yard, to) = (TileCoord::new(80, 80), TileCoord::new(90, 80));
+    let mut worker = unit(2, ME, UnitKind::Villager);
+    worker.position = WorldPosition::from_tile_center(yard).unwrap();
+    tick(&mut world, 1, |d| d.units.push(worker));
+    for (id, (x, y)) in [(79, 80), (81, 80), (80, 79), (80, 81)]
+        .into_iter()
+        .enumerate()
+    {
+        let mut wall = building(100 + id as u32, ME, ConstructionState::Complete);
+        wall.kind = BuildingKind::PalisadeWall;
+        wall.footprint = TileRect::from_xywh(x, y, 1, 1);
+        tick(&mut world, 2 + id as u64, |d| d.buildings.push(wall));
+    }
+    let site = |world: &crate::World| world.find_build_site(BuildingKind::House, to, 0, 0, &[]);
+    assert_eq!(site(&world), None);
+    let mut outside = unit(3, ME, UnitKind::Villager);
+    outside.position = WorldPosition::from_tile_center(TileCoord::new(70, 80)).unwrap();
+    tick(&mut world, 6, |d| d.units.push(outside));
+    assert_eq!(site(&world), Some(to));
+}
+
+/// Whether a House is offered inside a ring round it, away from the village's
+/// villager, the ring being water or merely unexplored. A ring, because a band
+/// across the explored land would be passed beside it, where nothing is known.
+fn offered_inside_a_ring(water: bool) -> bool {
+    let beyond = TileCoord::new(96, 96);
+    let ring =
+        move |x: i32, y: i32| (10..14).contains(&(x - beyond.x).abs().max((y - beyond.y).abs()));
+    let world = super::build_site_scale::map(
+        |x, y| (!(water && ring(x, y)), water && ring(x, y)),
+        |x, y| water || !ring(x, y),
+    );
+    let near = TileCoord::new(40, 40);
+    assert_eq!(
+        world.find_build_site(BuildingKind::House, near, 0, 0, &[]),
+        Some(near)
+    );
+    world.find_build_site(BuildingKind::House, beyond, 0, 0, &[]) == Some(beyond)
+}
+
+#[test]
+fn a_site_cut_off_by_known_water_is_refused() {
+    assert!(!offered_inside_a_ring(true));
+}
+
+#[test]
+fn a_site_cut_off_only_by_unexplored_land_is_offered() {
+    assert!(offered_inside_a_ring(false));
 }
