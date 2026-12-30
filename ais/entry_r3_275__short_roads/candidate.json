@@ -9,7 +9,7 @@
   "entry_r3_272_open_s2__harvest_envoy",
   "entry_r3_267_open_s2__granary_progress"
  ],
- "state": "dropped",
+ "state": "replaced",
  "decision_hz": 0.5,
  "author": {
   "model": "claude-opus-5-6",

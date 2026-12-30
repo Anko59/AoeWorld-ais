@@ -45,6 +45,8 @@ def inside(name):
         raise RuntimeError("Game did not finish cleanly")
     line = games.stored(name)
     if spec.get("observe"):
+        # Keep the actual score made by this engine. Never derive it from a place or a win.
+        store.write(serve.WORK / "score.json", dict(id=name, fitness=row["fitness"], finished_at=row["finished_at"], ended=row["ended"]))
         try:
             counts = store.read(played.dir / "game.metrics.json")
             sample = observation(spec, plan["revision"], line, counts)

@@ -3,37 +3,37 @@
   "id": "entry_r3_279__saw_and_bolt",
   "name": "Saw and Bolt",
   "written_on": "a30cca4cb367",
-  "rating": 1610
- },
- {
-  "id": "entry_r3_280__gold_standard",
-  "name": "Gold Standard",
-  "written_on": "a30cca4cb367",
-  "rating": 1594
- },
- {
-  "id": "entry_r3_274__close_harvest",
-  "name": "Close Harvest",
-  "written_on": "a30cca4cb367",
-  "rating": 1569
+  "rating": 1663
  },
  {
   "id": "entry_r3_178_open_s2__four_shires",
   "name": "Four Shires",
   "written_on": "ce54080755d1",
-  "rating": 1568
+  "rating": 1566
  },
  {
   "id": "entry_r3_170__yew_orchard",
   "name": "Yew Orchard",
   "written_on": "1206c0566985+746aa77f",
-  "rating": 1565
+  "rating": 1564
+ },
+ {
+  "id": "entry_r3_271_open_s4__royal_keep",
+  "name": "Royal Keep",
+  "written_on": "bfdaa12c5e07",
+  "rating": 1562
+ },
+ {
+  "id": "entry_r3_280_open_s2__gold_standard",
+  "name": "Gold Standard",
+  "written_on": "bfdaa12c5e07",
+  "rating": 1554
  },
  {
   "id": "r3_149_a_better_crown_guard",
   "name": "Crown Guard, priced right",
   "written_on": "1206c0566985+746aa77f",
-  "rating": 1549
+  "rating": 1548
  },
  {
   "id": "entry_r3_276_open_s2__levy_and_wardens",
@@ -42,16 +42,28 @@
   "rating": 1540
  },
  {
+  "id": "entry_r3_274_open_s2__iron_rain",
+  "name": "Iron Rain",
+  "written_on": "bfdaa12c5e07",
+  "rating": 1534
+ },
+ {
   "id": "entry_r3_270_open_s3__royal_progress",
   "name": "Royal Progress",
   "written_on": "a30cca4cb367",
-  "rating": 1533
+  "rating": 1532
  },
  {
   "id": "r3_162_land_grabber",
   "name": "Homesteads",
   "written_on": "1206c0566985+746aa77f",
   "rating": 1526
+ },
+ {
+  "id": "entry_r3_275_open_s2__short_roads",
+  "name": "Short Roads",
+  "written_on": "bfdaa12c5e07",
+  "rating": 1512
  },
  {
   "id": "reference",

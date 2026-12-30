@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_274_open_s2__iron_rain",
+ "name": "Iron Rain",
+ "idea": "Build an infantry screen for independently moving Scorpions. Track enemies at sub-tile resolution to fire through several ranks. Advance early, protect the sword upgrades and put idle workers on new supplies of timber and gold.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_280__gold_standard",
+  "entry_r3_274__close_harvest"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ },
+ "large_games": 0
+}

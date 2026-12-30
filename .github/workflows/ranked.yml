@@ -1,18 +1,11 @@
 name: Ranked games
 on:
   workflow_dispatch:
-    inputs:
-      batch:
-        required: true
-        type: string
-      lanes:
-        required: true
-        type: choice
-        options: ['1', '2', '3', '4', '6']
-      pilot:
-        required: true
-        type: boolean
-        default: true
+  schedule:
+    - cron: '12,42 * * * *'
+  push:
+    branches: [main]
+    paths: ['ais/**', automatic.json, engine.txt, arenas.json, '*.py', .github/workflows/ranked.yml]
 permissions:
   contents: read
   actions: read
@@ -20,38 +13,73 @@ concurrency:
   group: ranked
   cancel-in-progress: false
 jobs:
+  decide:
+    if: github.repository == 'Anko59/AoeWorld-ais' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      kit: ${{ steps.next.outputs.kit }}
+      lanes: ${{ steps.next.outputs.lanes }}
+      batch: ${{ steps.next.outputs.batch }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.py
+            /automatic.json
+            /arenas.json
+      - id: next
+        run: python3 archive.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: decision
+          path: decision.json
+          retention-days: 90
+          if-no-files-found: error
   games:
-    if: github.repository == 'Anko59/AoeWorld-ais' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    needs: decide
+    if: needs.decide.outputs.lanes != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 95
     strategy:
       fail-fast: false
       matrix:
-        lane: ${{ fromJSON(inputs.lanes == '6' && '[0,1,2,3,4,5]' || inputs.lanes == '4' && '[0,1,2,3]' || inputs.lanes == '3' && '[0,1,2]' || inputs.lanes == '2' && '[0,1]' || '[0]') }}
+        lane: ${{ fromJSON(needs.decide.outputs.lanes) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with: { persist-credentials: false }
-      - run: python3 ranked.py image
+        with:
+          persist-credentials: false
+          ref: ${{ needs.decide.outputs.kit }}
+      - run: |
+          gh run download "$GITHUB_RUN_ID" -n decision -D draw
+          mv draw/decision.json ranked.json
+          python3 ranked.py image
         env:
           GH_TOKEN: ${{ github.token }}
       - run: python3 ranked.py play
         env:
-          BATCH: ${{ inputs.batch }}
-          PILOT: ${{ inputs.pilot }}
-          LANES: ${{ inputs.lanes }}
+          BATCH: ${{ needs.decide.outputs.batch }}
           LANE: ${{ matrix.lane }}
-      - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: ranked-${{ matrix.lane }}
           path: returns/lend-*
           if-no-files-found: error
           compression-level: 0
-          retention-days: 2
-      - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: scores-${{ matrix.lane }}
+          path: scores.json
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: observations-${{ matrix.lane }}
           path: observations/
           if-no-files-found: ignore
-          retention-days: 2
+          retention-days: 90

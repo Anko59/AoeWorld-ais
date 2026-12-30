@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 
-def image(worker, engine):
+def available(worker, engine):
     name = "guest-kit-amd64-" + engine
     root = f"repos/{worker.REPO}/actions/"
     for entry in worker.api(root + "artifacts?name=" + name)["artifacts"]:
@@ -23,8 +23,14 @@ def image(worker, engine):
         source = worker.api(root + "runs/" + str(run["id"]))
         if source["path"] != ".github/workflows/kit.yml" or source["event"] not in ("push", "schedule", "workflow_dispatch"):
             continue
+        return run["id"]
+
+
+def image(worker, engine):
+    name = "guest-kit-amd64-" + engine
+    if run_id := available(worker, engine):
         with tempfile.TemporaryDirectory() as folder:
-            subprocess.run(["gh", "run", "download", str(run["id"]), "-R", worker.REPO, "-n", name, "-D", folder], check=True)
+            subprocess.run(["gh", "run", "download", str(run_id), "-R", worker.REPO, "-n", name, "-D", folder], check=True)
             subprocess.run(["docker", "load", "-i", folder + "/image.tar.gz"], check=True)
             subprocess.run(["docker", "tag", "aoeworld-ai-kit:amd64", "aoeworld-ai-kit:" + engine], check=True)
         return
@@ -64,8 +70,8 @@ def collect(folder, name, revision):
 
 def play(worker, engine):
     plan = json.loads(Path("ranked.json").read_text())
-    plan["lanes"] = int(os.environ["LANES"])
-    names = assigned(plan, engine, os.environ["BATCH"], os.environ["PILOT"] == "true", int(os.environ["LANE"]))
+    scores = []
+    names = assigned(plan, engine, os.environ["BATCH"], False, int(os.environ["LANE"]))
     Path("upcoming.json").write_text(json.dumps(plan))
     deadline = time.monotonic() + 85 * 60
     stop = threading.Event()
@@ -93,12 +99,17 @@ def play(worker, engine):
                         todo.append(name)
                     continue
                 if data and len(data) <= worker.LIMIT:
+                    score = json.loads((place[0] / ".work/score.json").read_text())
+                    if score["id"] != name or len(score["fitness"]) != 20:
+                        raise ValueError("Mismatched fitness")
                     (out / name).write_bytes(data)
+                    scores.append(score)
                     collect(place[0], name, plan["revision"])
                     print("Finished", name, flush=True)
 
     with concurrent.futures.ThreadPoolExecutor(width) as pool:
         list(pool.map(games, range(width)))
+    Path("scores.json").write_text(json.dumps(scores, allow_nan=False))
     if not any(out.iterdir()):
         raise RuntimeError("No complete games")
 

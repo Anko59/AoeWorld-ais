@@ -67,11 +67,12 @@ the group. A difference blocks the whole account and discards its pending result
 
 ## League runners
 
-The league dispatches Ranked games on the public main branch. Each new engine and round starts with two games on one
-runner. After a randomly chosen result matches the laptop, up to six runners split the next public list of 20-realm games.
-Queued work takes priority. Each dispatch checks both repositories and leaves at least ten runners free.
+GitHub checks the public main branch twice an hour, on publication, and by hand. Up to six runners play twenty-realm
+games to settle the top ten. Each pair needs 90% confidence or a gap under 30 points. Membership needs 90% even
+at the boundary. A new engine discounts earlier games and each AI needs a fresh start. The last working kit plays
+while the next image builds. A busy queue takes priority. The draw leaves at least ten runners free.
 Games stop after 85 minutes so reports can upload before the job ends.
-They use the same offline kit and Landlock check as a guest. Only the image download uses a read-only token.
+They use the same offline kit and Landlock check as a guest. Only the decision and downloads use a read-only token.
 Each runner returns its reports and recordings as an artifact. The laptop checks one randomly chosen game from each
 group before accepting it. A mismatch discards the group and reports a bug. It has no effect on a guest account.
 When runners are unavailable the laptop keeps playing ranked games.

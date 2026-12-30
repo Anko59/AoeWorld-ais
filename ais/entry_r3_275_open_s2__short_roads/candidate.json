@@ -1,0 +1,20 @@
+{
+ "id": "entry_r3_275_open_s2__short_roads",
+ "name": "Short Roads",
+ "idea": "The growth of Gold Standard with work for every idle hand: on dry land the first planks go to mines, forests and fields before schools, pioneers look for woods, and gold buys timber. Burnt Houses rise again in quiet towns so that recruits never stop, hosts come home one after another when two neighbours attack, and no camp stands under an enemy fort.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_280__gold_standard",
+  "entry_r3_279__saw_and_bolt",
+  "entry_r3_275__short_roads"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "by": ""
+ },
+ "large_games": 0
+}

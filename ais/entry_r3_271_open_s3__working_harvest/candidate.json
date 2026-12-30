@@ -8,7 +8,7 @@
   "entry_r3_274__close_harvest",
   "entry_r3_277__wolfbane_harvest"
  ],
- "state": "duplicate",
+ "state": "replaced",
  "decision_hz": 0.5,
  "author": {
   "model": "claude-opus-5-6",
