@@ -1,689 +1,50 @@
 {
- "batch": "17858a6d4ab0e652",
+ "batch": "ca38f785de3d5904",
  "engine": "067a24d5fbc26e81",
  "games": {
-  "lend-17858a6d4ab0e652-80-00": {
-   "id": "lend-17858a6d4ab0e652-80-00",
-   "series": "lend-17858a6d4ab0e652-80",
+  "lend-ca38f785de3d5904-92-00": {
+   "id": "lend-ca38f785de3d5904-92-00",
+   "series": "lend-ca38f785de3d5904-92",
    "turn": 0,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_273_open_s3__royal_granary",
-    "entry_r3_262__quiver_watch",
     "reference",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_170__yew_orchard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "r3_149_a_better_crown_guard",
-    "r3_162_land_grabber",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "r3_149_a_better_crown_guard"
-   ],
-   "seed": 869521,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Cyprus and Cilicia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     700,
-     1520,
-     480,
-     480
-    ],
-    "water": true
-   },
-   "minutes": 90,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_273_open_s3__royal_granary": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "r3_162_land_grabber": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-80-01": {
-   "id": "lend-17858a6d4ab0e652-80-01",
-   "series": "lend-17858a6d4ab0e652-80",
-   "turn": 1,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
     "r3_149_a_better_crown_guard",
     "entry_r3_274__close_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_170__yew_orchard",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_270_open_s2__royal_progress",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_273_open_s3__royal_granary",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_178_open_s2__four_shires",
-    "reference",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires"
-   ],
-   "seed": 869521,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Cyprus and Cilicia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     700,
-     1520,
-     480,
-     480
-    ],
-    "water": true
-   },
-   "minutes": 90,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_273_open_s3__royal_granary": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-80-02": {
-   "id": "lend-17858a6d4ab0e652-80-02",
-   "series": "lend-17858a6d4ab0e652-80",
-   "turn": 2,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_277__wolfbane_harvest",
-    "reference",
+    "entry_r3_269_open_s3__orchard_watch",
     "entry_r3_170__yew_orchard",
     "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_162_land_grabber",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "r3_162_land_grabber",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_275__short_roads",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_267_open_s2__granary_progress",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_229_open_s2__crown_harvest"
-   ],
-   "seed": 869521,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Cyprus and Cilicia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     700,
-     1520,
-     480,
-     480
-    ],
-    "water": true
-   },
-   "minutes": 90,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "r3_162_land_grabber": [
-     "r3_162_land_grabber"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_267_open_s2__granary_progress": [
-     "r3_162_land_grabber"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-80-03": {
-   "id": "lend-17858a6d4ab0e652-80-03",
-   "series": "lend-17858a6d4ab0e652-80",
-   "turn": 3,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_275__short_roads",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "reference"
-   ],
-   "seed": 869521,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Cyprus and Cilicia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     700,
-     1520,
-     480,
-     480
-    ],
-    "water": true
-   },
-   "minutes": 90,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "reference": [
-     "reference"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-80-04": {
-   "id": "lend-17858a6d4ab0e652-80-04",
-   "series": "lend-17858a6d4ab0e652-80",
-   "turn": 4,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_277__wolfbane_harvest",
-    "reference",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
     "entry_r3_274__close_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
     "entry_r3_178_open_s2__four_shires",
     "r3_149_a_better_crown_guard",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard"
-   ],
-   "seed": 869521,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Cyprus and Cilicia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     700,
-     1520,
-     480,
-     480
-    ],
-    "water": true
-   },
-   "minutes": 90,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-80-05": {
-   "id": "lend-17858a6d4ab0e652-80-05",
-   "series": "lend-17858a6d4ab0e652-80",
-   "turn": 5,
-   "stage": "ffa20",
-   "seats": [
-    "r3_149_a_better_crown_guard",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_274__close_harvest",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_275__short_roads",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
-    "reference",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "r3_147_crown_guard_and_foreseen_cas"
-   ],
-   "seed": 869521,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Cyprus and Cilicia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     700,
-     1520,
-     480,
-     480
-    ],
-    "water": true
-   },
-   "minutes": 90,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-80-06": {
-   "id": "lend-17858a6d4ab0e652-80-06",
-   "series": "lend-17858a6d4ab0e652-80",
-   "turn": 6,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_142_landing",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_162_land_grabber",
-    "r3_149_a_better_crown_guard",
-    "reference",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_275__short_roads",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_275__short_roads",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_274__close_harvest"
-   ],
-   "seed": 869521,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Cyprus and Cilicia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     700,
-     1520,
-     480,
-     480
-    ],
-    "water": true
-   },
-   "minutes": 90,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "r3_142_landing": [
-     "r3_142_landing"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "r3_162_land_grabber": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-80-07": {
-   "id": "lend-17858a6d4ab0e652-80-07",
-   "series": "lend-17858a6d4ab0e652-80",
-   "turn": 7,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_170__yew_orchard",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_267_open_s2__granary_progress",
-    "entry_r3_270_open_s2__royal_progress",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "reference",
     "entry_r3_170__yew_orchard",
     "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_272_open_s3__harvest_envoy"
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard"
    ],
-   "seed": 869521,
+   "seed": 907485,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Cyprus and Cilicia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Congo basin",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     700,
-     1520,
+     5336,
+     5112,
      480,
      480
     ],
-    "water": true
-   },
-   "minutes": 90,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "entry_r3_267_open_s2__granary_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "reference": [
-     "reference"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-81-00": {
-   "id": "lend-17858a6d4ab0e652-81-00",
-   "series": "lend-17858a6d4ab0e652-81",
-   "turn": 0,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_275__short_roads",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_277__wolfbane_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "reference",
-    "entry_r3_274__close_harvest",
-    "entry_r3_274__close_harvest",
-    "entry_r3_275__short_roads",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_262__quiver_watch",
-    "r3_142_landing",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires"
-   ],
-   "seed": 277537,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Anatolian plateau",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     672,
-     672,
-     480,
-     480
+    "region": "Congo basin",
+    "at": [
+     0.1,
+     20.7
     ]
    },
    "minutes": 60,
@@ -692,154 +53,72 @@
    "final": false,
    "pacts": true,
    "families": {
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
+    "reference": [
+     "reference"
     ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
+    "entry_r3_269_open_s3__orchard_watch": [
      "r3_162_land_grabber"
     ],
     "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
     ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
     ],
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "r3_142_landing": [
-     "r3_142_landing"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-81-01": {
-   "id": "lend-17858a6d4ab0e652-81-01",
-   "series": "lend-17858a6d4ab0e652-81",
+  "lend-ca38f785de3d5904-92-01": {
+   "id": "lend-ca38f785de3d5904-92-01",
+   "series": "lend-ca38f785de3d5904-92",
    "turn": 1,
    "stage": "ffa20",
    "seats": [
     "r3_149_a_better_crown_guard",
     "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_273_open_s3__royal_granary",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_170__yew_orchard",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_273_open_s3__royal_granary",
     "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_178_open_s2__four_shires",
-    "reference",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest"
-   ],
-   "seed": 277537,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Anatolian plateau",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     672,
-     672,
-     480,
-     480
-    ]
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_273_open_s3__royal_granary": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-81-02": {
-   "id": "lend-17858a6d4ab0e652-81-02",
-   "series": "lend-17858a6d4ab0e652-81",
-   "turn": 2,
-   "stage": "ffa20",
-   "seats": [
     "entry_r3_229_open_s2__crown_harvest",
-    "reference",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_273_open_s3__royal_granary",
-    "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_170__yew_orchard",
-    "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_162_land_grabber",
     "entry_r3_274__close_harvest",
-    "entry_r3_274__close_harvest"
+    "entry_r3_274__close_harvest",
+    "reference",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_274__close_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_271_open_s3__working_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_270_open_s3__royal_progress",
+    "r3_149_a_better_crown_guard"
    ],
-   "seed": 277537,
+   "seed": 907485,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Anatolian plateau",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Congo basin",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     672,
-     672,
+     5336,
+     5112,
      480,
      480
+    ],
+    "region": "Congo basin",
+    "at": [
+     0.1,
+     20.7
     ]
    },
    "minutes": 60,
@@ -848,79 +127,155 @@
    "final": false,
    "pacts": true,
    "families": {
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "reference": [
-     "reference"
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
     ],
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
     ],
-    "entry_r3_262__quiver_watch": [
+    "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_273_open_s3__royal_granary": [
-     "r3_162_land_grabber"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "r3_162_land_grabber": [
-     "r3_162_land_grabber"
     ],
     "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_271_open_s3__working_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_270_open_s3__royal_progress": [
+     "r3_162_land_grabber"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-81-03": {
-   "id": "lend-17858a6d4ab0e652-81-03",
-   "series": "lend-17858a6d4ab0e652-81",
+  "lend-ca38f785de3d5904-92-02": {
+   "id": "lend-ca38f785de3d5904-92-02",
+   "series": "lend-ca38f785de3d5904-92",
+   "turn": 2,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_170__yew_orchard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "reference",
+    "entry_r3_274__close_harvest",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch"
+   ],
+   "seed": 907485,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Congo basin",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     5336,
+     5112,
+     480,
+     480
+    ],
+    "region": "Congo basin",
+    "at": [
+     0.1,
+     20.7
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-92-03": {
+   "id": "lend-ca38f785de3d5904-92-03",
+   "series": "lend-ca38f785de3d5904-92",
    "turn": 3,
    "stage": "ffa20",
    "seats": [
     "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "reference",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_262__quiver_watch",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_170__yew_orchard",
-    "r3_147_crown_guard_and_foreseen_cas",
     "entry_r3_274__close_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "r3_142_landing",
-    "entry_r3_272_open_s3__harvest_envoy"
+    "entry_r3_170__yew_orchard",
+    "reference",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_277__wolfbane_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_271_open_s3__working_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_275__short_roads",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires"
    ],
-   "seed": 277537,
+   "seed": 907485,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Anatolian plateau",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Congo basin",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     672,
-     672,
+     5336,
+     5112,
      480,
      480
+    ],
+    "region": "Congo basin",
+    "at": [
+     0.1,
+     20.7
     ]
    },
    "minutes": 60,
@@ -932,79 +287,81 @@
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
     ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
+    "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
     ],
     "entry_r3_170__yew_orchard": [
      "r3_142_landing"
     ],
-    "entry_r3_274__close_harvest": [
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_269_open_s2__orchard_patrol": [
+    "entry_r3_276_open_s2__levy_and_wardens": [
      "r3_162_land_grabber"
     ],
-    "r3_142_landing": [
+    "entry_r3_277__wolfbane_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
+    ],
+    "entry_r3_271_open_s3__working_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_275__short_roads": [
+     "r3_162_land_grabber"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-81-04": {
-   "id": "lend-17858a6d4ab0e652-81-04",
-   "series": "lend-17858a6d4ab0e652-81",
+  "lend-ca38f785de3d5904-92-04": {
+   "id": "lend-ca38f785de3d5904-92-04",
+   "series": "lend-ca38f785de3d5904-92",
    "turn": 4,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_277__wolfbane_harvest",
     "entry_r3_229_open_s2__crown_harvest",
-    "r3_162_land_grabber",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
     "entry_r3_178_open_s2__four_shires",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_267_open_s3__marcher_harvest",
     "reference",
+    "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_178_open_s2__four_shires",
     "r3_149_a_better_crown_guard",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_272_open_s3__harvest_envoy",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_274__close_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_170__yew_orchard",
     "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard"
+    "entry_r3_274__close_harvest",
+    "entry_r3_274__close_harvest"
    ],
-   "seed": 277537,
+   "seed": 907485,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Anatolian plateau",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Congo basin",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     672,
-     672,
+     5336,
+     5112,
      480,
      480
+    ],
+    "region": "Congo basin",
+    "at": [
+     0.1,
+     20.7
     ]
    },
    "minutes": 60,
@@ -1013,379 +370,76 @@
    "final": false,
    "pacts": true,
    "families": {
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
-    ],
-    "r3_162_land_grabber": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "reference": [
-     "reference"
     ],
     "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
     ],
-    "entry_r3_269_open_s2__orchard_patrol": [
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_272_open_s3__harvest_envoy": [
+    "entry_r3_269_open_s3__orchard_watch": [
      "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-81-05": {
-   "id": "lend-17858a6d4ab0e652-81-05",
-   "series": "lend-17858a6d4ab0e652-81",
+  "lend-ca38f785de3d5904-92-05": {
+   "id": "lend-ca38f785de3d5904-92-05",
+   "series": "lend-ca38f785de3d5904-92",
    "turn": 5,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_147_crown_guard_and_foreseen_cas",
+    "entry_r3_269_open_s3__orchard_watch",
     "entry_r3_178_open_s2__four_shires",
-    "reference",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "r3_142_landing",
-    "r3_142_landing",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_178_open_s2__four_shires"
-   ],
-   "seed": 277537,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Anatolian plateau",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     672,
-     672,
-     480,
-     480
-    ]
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "r3_142_landing": [
-     "r3_142_landing"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-81-06": {
-   "id": "lend-17858a6d4ab0e652-81-06",
-   "series": "lend-17858a6d4ab0e652-81",
-   "turn": 6,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "reference",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_273_open_s3__royal_granary",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_262__quiver_watch"
-   ],
-   "seed": 277537,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Anatolian plateau",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     672,
-     672,
-     480,
-     480
-    ]
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_273_open_s3__royal_granary": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-81-07": {
-   "id": "lend-17858a6d4ab0e652-81-07",
-   "series": "lend-17858a6d4ab0e652-81",
-   "turn": 7,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_178_open_s2__four_shires",
-    "reference",
-    "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_274__close_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_162_land_grabber",
-    "entry_r3_274__close_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
     "entry_r3_170__yew_orchard",
     "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
     "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "r3_162_land_grabber",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard"
-   ],
-   "seed": 277537,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Anatolian plateau",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     672,
-     672,
-     480,
-     480
-    ]
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "r3_162_land_grabber": [
-     "r3_162_land_grabber"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-82-00": {
-   "id": "lend-17858a6d4ab0e652-82-00",
-   "series": "lend-17858a6d4ab0e652-82",
-   "turn": 0,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_274__close_harvest",
-    "entry_r3_270_open_s2__royal_progress",
-    "reference",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_162_land_grabber",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_274__close_harvest",
-    "r3_142_landing"
-   ],
-   "seed": 954007,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Marmara and the Straits",
-    "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
-    "cut": [
-     880,
-     900,
-     480,
-     480
-    ],
-    "water": true
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "r3_162_land_grabber": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "r3_142_landing": [
-     "r3_142_landing"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-82-01": {
-   "id": "lend-17858a6d4ab0e652-82-01",
-   "series": "lend-17858a6d4ab0e652-82",
-   "turn": 1,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_272_open_s3__harvest_envoy",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_262__quiver_watch",
     "entry_r3_170__yew_orchard",
     "entry_r3_178_open_s2__four_shires",
     "reference",
-    "entry_r3_274__close_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_267_open_s2__granary_progress",
+    "entry_r3_269_open_s3__orchard_watch",
     "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_275__short_roads",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
     "entry_r3_277__wolfbane_harvest"
    ],
-   "seed": 954007,
+   "seed": 907485,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Marmara and the Straits",
-    "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+    "name": "Congo basin",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     880,
-     900,
+     5336,
+     5112,
      480,
      480
     ],
-    "water": true
+    "region": "Congo basin",
+    "at": [
+     0.1,
+     20.7
+    ]
    },
    "minutes": 60,
    "record": true,
@@ -1393,37 +447,31 @@
    "final": false,
    "pacts": true,
    "families": {
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
+    "entry_r3_269_open_s3__orchard_watch": [
      "r3_162_land_grabber"
     ],
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
     ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
     ],
     "entry_r3_170__yew_orchard": [
      "r3_142_landing"
     ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
     "reference": [
      "reference"
     ],
-    "entry_r3_274__close_harvest": [
+    "entry_r3_267_open_s3__marcher_harvest": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_267_open_s2__granary_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_275__short_roads": [
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
      "r3_162_land_grabber"
     ],
     "entry_r3_277__wolfbane_harvest": [
@@ -1431,46 +479,133 @@
     ]
    }
   },
-  "lend-17858a6d4ab0e652-82-02": {
-   "id": "lend-17858a6d4ab0e652-82-02",
-   "series": "lend-17858a6d4ab0e652-82",
-   "turn": 2,
+  "lend-ca38f785de3d5904-92-06": {
+   "id": "lend-ca38f785de3d5904-92-06",
+   "series": "lend-ca38f785de3d5904-92",
+   "turn": 6,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_262__quiver_watch",
     "entry_r3_274__close_harvest",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_271_open_s2__open_country",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_269_open_s2__orchard_patrol",
     "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_274__close_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
     "reference",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
     "entry_r3_170__yew_orchard",
-    "entry_r3_262__quiver_watch"
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "r3_162_land_grabber",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard"
    ],
-   "seed": 954007,
+   "seed": 907485,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Marmara and the Straits",
-    "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+    "name": "Congo basin",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     880,
-     900,
+     5336,
+     5112,
      480,
      480
     ],
-    "water": true
+    "region": "Congo basin",
+    "at": [
+     0.1,
+     20.7
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ],
+    "r3_162_land_grabber": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-92-07": {
+   "id": "lend-ca38f785de3d5904-92-07",
+   "series": "lend-ca38f785de3d5904-92",
+   "turn": 7,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_271_open_s3__working_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "reference",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_270_open_s3__royal_progress",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_229_open_s2__crown_harvest"
+   ],
+   "seed": 907485,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Congo basin",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     5336,
+     5112,
+     480,
+     480
+    ],
+    "region": "Congo basin",
+    "at": [
+     0.1,
+     20.7
+    ]
    },
    "minutes": 60,
    "record": true,
@@ -1481,22 +616,13 @@
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
     ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
     "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_272_open_s3__harvest_envoy": [
+    "entry_r3_271_open_s3__working_harvest": [
      "r3_162_land_grabber"
     ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_271_open_s2__open_country": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
+    "entry_r3_269_open_s3__orchard_watch": [
      "r3_162_land_grabber"
     ],
     "r3_149_a_better_crown_guard": [
@@ -1508,51 +634,387 @@
     "reference": [
      "reference"
     ],
+    "entry_r3_270_open_s3__royal_progress": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ],
     "entry_r3_170__yew_orchard": [
      "r3_142_landing"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-82-03": {
-   "id": "lend-17858a6d4ab0e652-82-03",
-   "series": "lend-17858a6d4ab0e652-82",
-   "turn": 3,
+  "lend-ca38f785de3d5904-93-00": {
+   "id": "lend-ca38f785de3d5904-93-00",
+   "series": "lend-ca38f785de3d5904-93",
+   "turn": 0,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_170__yew_orchard",
+    "entry_r3_277__wolfbane_harvest",
+    "reference",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "r3_149_a_better_crown_guard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch"
+   ],
+   "seed": 723872,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Poland",
+    "package": "334e7f0385958c7593b5ca47374e9e592395527653727fcf9cacf329bdacc75f",
+    "cut": [
+     760,
+     760,
+     480,
+     480
+    ],
+    "region": "Poland",
+    "at": [
+     52.0,
+     20.0
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_277__wolfbane_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-93-01": {
+   "id": "lend-ca38f785de3d5904-93-01",
+   "series": "lend-ca38f785de3d5904-93",
+   "turn": 1,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_274__close_harvest",
+    "reference",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_277__wolfbane_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_170__yew_orchard"
+   ],
+   "seed": 723872,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Poland",
+    "package": "334e7f0385958c7593b5ca47374e9e592395527653727fcf9cacf329bdacc75f",
+    "cut": [
+     760,
+     760,
+     480,
+     480
+    ],
+    "region": "Poland",
+    "at": [
+     52.0,
+     20.0
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_277__wolfbane_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-93-02": {
+   "id": "lend-ca38f785de3d5904-93-02",
+   "series": "lend-ca38f785de3d5904-93",
+   "turn": 2,
    "stage": "ffa20",
    "seats": [
     "r3_149_a_better_crown_guard",
-    "entry_r3_275__short_roads",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
     "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_269_open_s2__orchard_patrol",
     "entry_r3_178_open_s2__four_shires",
     "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_274__close_harvest",
     "entry_r3_277__wolfbane_harvest",
     "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_274__close_harvest",
+    "entry_r3_274__close_harvest",
     "reference",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires"
+   ],
+   "seed": 723872,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Poland",
+    "package": "334e7f0385958c7593b5ca47374e9e592395527653727fcf9cacf329bdacc75f",
+    "cut": [
+     760,
+     760,
+     480,
+     480
+    ],
+    "region": "Poland",
+    "at": [
+     52.0,
+     20.0
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_277__wolfbane_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-93-03": {
+   "id": "lend-ca38f785de3d5904-93-03",
+   "series": "lend-ca38f785de3d5904-93",
+   "turn": 3,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_274__close_harvest",
+    "entry_r3_271_open_s3__working_harvest",
+    "entry_r3_274__close_harvest",
+    "r3_149_a_better_crown_guard",
     "entry_r3_170__yew_orchard",
     "entry_r3_178_open_s2__four_shires",
     "entry_r3_170__yew_orchard",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "reference",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest"
+   ],
+   "seed": 723872,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Poland",
+    "package": "334e7f0385958c7593b5ca47374e9e592395527653727fcf9cacf329bdacc75f",
+    "cut": [
+     760,
+     760,
+     480,
+     480
+    ],
+    "region": "Poland",
+    "at": [
+     52.0,
+     20.0
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_271_open_s3__working_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-93-04": {
+   "id": "lend-ca38f785de3d5904-93-04",
+   "series": "lend-ca38f785de3d5904-93",
+   "turn": 4,
+   "stage": "ffa20",
+   "seats": [
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_274__close_harvest",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_170__yew_orchard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "reference",
+    "r3_149_a_better_crown_guard",
+    "r3_149_a_better_crown_guard",
     "entry_r3_274__close_harvest",
     "entry_r3_178_open_s2__four_shires",
     "r3_149_a_better_crown_guard"
    ],
-   "seed": 954007,
+   "seed": 723872,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Marmara and the Straits",
-    "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+    "name": "Poland",
+    "package": "334e7f0385958c7593b5ca47374e9e592395527653727fcf9cacf329bdacc75f",
     "cut": [
-     880,
-     900,
+     760,
+     760,
      480,
      480
     ],
-    "water": true
+    "region": "Poland",
+    "at": [
+     52.0,
+     20.0
+    ]
    },
    "minutes": 60,
    "record": true,
@@ -1563,160 +1025,307 @@
     "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
     ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
     ],
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
     "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-82-04": {
-   "id": "lend-17858a6d4ab0e652-82-04",
-   "series": "lend-17858a6d4ab0e652-82",
-   "turn": 4,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_274__close_harvest",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_270_open_s2__royal_progress",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_277__wolfbane_harvest",
-    "reference",
-    "entry_r3_270_open_s2__royal_progress",
-    "r3_149_a_better_crown_guard",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_275__short_roads",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_269_open_s2__orchard_patrol"
-   ],
-   "seed": 954007,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Marmara and the Straits",
-    "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
-    "cut": [
-     880,
-     900,
-     480,
-     480
     ],
-    "water": true
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_274__close_harvest": [
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
      "r3_162_land_grabber"
     ],
     "entry_r3_170__yew_orchard": [
      "r3_142_landing"
     ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
     "reference": [
      "reference"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-82-05": {
-   "id": "lend-17858a6d4ab0e652-82-05",
-   "series": "lend-17858a6d4ab0e652-82",
+  "lend-ca38f785de3d5904-93-05": {
+   "id": "lend-ca38f785de3d5904-93-05",
+   "series": "lend-ca38f785de3d5904-93",
    "turn": 5,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_275__short_roads",
-    "entry_r3_267_open_s2__granary_progress",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_170__yew_orchard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "reference",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_267_open_s3__marcher_harvest",
     "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_229_open_s2__crown_harvest",
     "r3_149_a_better_crown_guard",
+    "entry_r3_271_open_s3__working_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard"
+   ],
+   "seed": 723872,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Poland",
+    "package": "334e7f0385958c7593b5ca47374e9e592395527653727fcf9cacf329bdacc75f",
+    "cut": [
+     760,
+     760,
+     480,
+     480
+    ],
+    "region": "Poland",
+    "at": [
+     52.0,
+     20.0
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_271_open_s3__working_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-93-06": {
+   "id": "lend-ca38f785de3d5904-93-06",
+   "series": "lend-ca38f785de3d5904-93",
+   "turn": 6,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_277__wolfbane_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_274__close_harvest",
     "entry_r3_178_open_s2__four_shires",
     "reference",
     "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
     "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_178_open_s2__four_shires",
     "entry_r3_178_open_s2__four_shires",
     "entry_r3_170__yew_orchard",
-    "entry_r3_262__quiver_watch",
+    "entry_r3_229_open_s2__crown_harvest"
+   ],
+   "seed": 723872,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Poland",
+    "package": "334e7f0385958c7593b5ca47374e9e592395527653727fcf9cacf329bdacc75f",
+    "cut": [
+     760,
+     760,
+     480,
+     480
+    ],
+    "region": "Poland",
+    "at": [
+     52.0,
+     20.0
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_277__wolfbane_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-93-07": {
+   "id": "lend-ca38f785de3d5904-93-07",
+   "series": "lend-ca38f785de3d5904-93",
+   "turn": 7,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_269_open_s3__orchard_watch",
     "r3_149_a_better_crown_guard",
-    "entry_r3_272_open_s3__harvest_envoy",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_277__wolfbane_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "reference",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires"
+   ],
+   "seed": 723872,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Poland",
+    "package": "334e7f0385958c7593b5ca47374e9e592395527653727fcf9cacf329bdacc75f",
+    "cut": [
+     760,
+     760,
+     480,
+     480
+    ],
+    "region": "Poland",
+    "at": [
+     52.0,
+     20.0
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_277__wolfbane_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "reference": [
+     "reference"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-94-00": {
+   "id": "lend-ca38f785de3d5904-94-00",
+   "series": "lend-ca38f785de3d5904-94",
+   "turn": 0,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "reference",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_274__close_harvest",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_271_open_s3__working_harvest",
     "r3_149_a_better_crown_guard",
     "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_178_open_s2__four_shires"
    ],
-   "seed": 954007,
+   "seed": 70695,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Marmara and the Straits",
-    "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+    "name": "Great Lakes",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     880,
-     900,
+     2424,
+     1464,
      480,
      480
     ],
-    "water": true
+    "region": "Great Lakes",
+    "at": [
+     43.0,
+     -84.1
+    ]
    },
    "minutes": 60,
    "record": true,
@@ -1724,17 +1333,8 @@
    "final": false,
    "pacts": true,
    "families": {
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_267_open_s2__granary_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
     ],
     "entry_r3_170__yew_orchard": [
      "r3_142_landing"
@@ -1745,63 +1345,70 @@
     "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
     ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
     ],
     "reference": [
      "reference"
     ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_271_open_s3__working_harvest": [
+     "r3_162_land_grabber"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-82-06": {
-   "id": "lend-17858a6d4ab0e652-82-06",
-   "series": "lend-17858a6d4ab0e652-82",
-   "turn": 6,
+  "lend-ca38f785de3d5904-94-01": {
+   "id": "lend-ca38f785de3d5904-94-01",
+   "series": "lend-ca38f785de3d5904-94",
+   "turn": 1,
    "stage": "ffa20",
    "seats": [
     "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
     "entry_r3_170__yew_orchard",
+    "entry_r3_269_open_s3__orchard_watch",
     "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "r3_142_landing",
-    "entry_r3_229_open_s2__crown_harvest",
     "reference",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_162_land_grabber",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_274__close_harvest",
     "r3_149_a_better_crown_guard",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_272_open_s3__harvest_envoy"
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_274__close_harvest",
+    "entry_r3_274__close_harvest"
    ],
-   "seed": 954007,
+   "seed": 70695,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Marmara and the Straits",
-    "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+    "name": "Great Lakes",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     880,
-     900,
+     2424,
+     1464,
      480,
      480
     ],
-    "water": true
+    "region": "Great Lakes",
+    "at": [
+     43.0,
+     -84.1
+    ]
    },
    "minutes": 60,
    "record": true,
@@ -1812,8 +1419,257 @@
     "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
     ],
-    "r3_147_crown_guard_and_foreseen_cas": [
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-94-02": {
+   "id": "lend-ca38f785de3d5904-94-02",
+   "series": "lend-ca38f785de3d5904-94",
+   "turn": 2,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_170__yew_orchard",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "reference",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful"
+   ],
+   "seed": 70695,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Great Lakes",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     2424,
+     1464,
+     480,
+     480
+    ],
+    "region": "Great Lakes",
+    "at": [
+     43.0,
+     -84.1
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-94-03": {
+   "id": "lend-ca38f785de3d5904-94-03",
+   "series": "lend-ca38f785de3d5904-94",
+   "turn": 3,
+   "stage": "ffa20",
+   "seats": [
+    "reference",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_271_open_s3__working_harvest"
+   ],
+   "seed": 70695,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Great Lakes",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     2424,
+     1464,
+     480,
+     480
+    ],
+    "region": "Great Lakes",
+    "at": [
+     43.0,
+     -84.1
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_271_open_s3__working_harvest": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-94-04": {
+   "id": "lend-ca38f785de3d5904-94-04",
+   "series": "lend-ca38f785de3d5904-94",
+   "turn": 4,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_271_open_s3__working_harvest",
+    "reference",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_277__wolfbane_harvest",
+    "entry_r3_170__yew_orchard"
+   ],
+   "seed": 70695,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Great Lakes",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     2424,
+     1464,
+     480,
+     480
+    ],
+    "region": "Great Lakes",
+    "at": [
+     43.0,
+     -84.1
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_271_open_s3__working_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
     ],
     "entry_r3_170__yew_orchard": [
      "r3_142_landing"
@@ -1824,224 +1680,382 @@
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ],
-    "entry_r3_269_open_s2__orchard_patrol": [
+    "entry_r3_277__wolfbane_harvest": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-94-05": {
+   "id": "lend-ca38f785de3d5904-94-05",
+   "series": "lend-ca38f785de3d5904-94",
+   "turn": 5,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_274__close_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "reference",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_271_open_s3__working_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_276_open_s2__levy_and_wardens"
+   ],
+   "seed": 70695,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Great Lakes",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     2424,
+     1464,
+     480,
+     480
+    ],
+    "region": "Great Lakes",
+    "at": [
+     43.0,
+     -84.1
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
     ],
-    "r3_142_landing": [
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_170__yew_orchard": [
      "r3_142_landing"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_271_open_s3__working_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-94-06": {
+   "id": "lend-ca38f785de3d5904-94-06",
+   "series": "lend-ca38f785de3d5904-94",
+   "turn": 6,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
+    "reference"
+   ],
+   "seed": 70695,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Great Lakes",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     2424,
+     1464,
+     480,
+     480
+    ],
+    "region": "Great Lakes",
+    "at": [
+     43.0,
+     -84.1
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-94-07": {
+   "id": "lend-ca38f785de3d5904-94-07",
+   "series": "lend-ca38f785de3d5904-94",
+   "turn": 7,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard",
+    "reference",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
+    "r3_149_a_better_crown_guard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_269_open_s3__orchard_watch"
+   ],
+   "seed": 70695,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Great Lakes",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     2424,
+     1464,
+     480,
+     480
+    ],
+    "region": "Great Lakes",
+    "at": [
+     43.0,
+     -84.1
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-95-00": {
+   "id": "lend-ca38f785de3d5904-95-00",
+   "series": "lend-ca38f785de3d5904-95",
+   "turn": 0,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "reference",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "r3_162_land_grabber"
+   ],
+   "seed": 791594,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Tuscan coast and Elba",
+    "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+    "cut": [
+     600,
+     1160,
+     480,
+     480
+    ],
+    "water": true,
+    "region": "Central Italy",
+    "at": [
+     43.3,
+     9.5
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
     ],
     "reference": [
      "reference"
     ],
     "r3_162_land_grabber": [
      "r3_162_land_grabber"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-82-07": {
-   "id": "lend-17858a6d4ab0e652-82-07",
-   "series": "lend-17858a6d4ab0e652-82",
-   "turn": 7,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "reference",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_274__close_harvest"
-   ],
-   "seed": 954007,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Marmara and the Straits",
-    "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
-    "cut": [
-     880,
-     900,
-     480,
-     480
-    ],
-    "water": true
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-83-00": {
-   "id": "lend-17858a6d4ab0e652-83-00",
-   "series": "lend-17858a6d4ab0e652-83",
-   "turn": 0,
-   "stage": "ffa20",
-   "seats": [
-    "r3_149_a_better_crown_guard",
-    "entry_r3_275__short_roads",
-    "entry_r3_273_open_s3__royal_granary",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_274__close_harvest",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_229_open_s2__crown_harvest",
-    "reference",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_270_open_s2__royal_progress",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_178_open_s2__four_shires"
-   ],
-   "seed": 307560,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Western Anatolia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     288,
-     672,
-     480,
-     480
-    ]
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_273_open_s3__royal_granary": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-83-01": {
-   "id": "lend-17858a6d4ab0e652-83-01",
-   "series": "lend-17858a6d4ab0e652-83",
+  "lend-ca38f785de3d5904-95-01": {
+   "id": "lend-ca38f785de3d5904-95-01",
+   "series": "lend-ca38f785de3d5904-95",
    "turn": 1,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_178_open_s2__four_shires",
     "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_273_open_s3__royal_granary",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_273_open_s3__royal_granary",
-    "entry_r3_170__yew_orchard",
-    "r3_142_landing",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_142_landing",
     "reference",
     "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_277__wolfbane_harvest",
-    "r3_149_a_better_crown_guard"
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_229_open_s2__crown_harvest"
    ],
-   "seed": 307560,
+   "seed": 791594,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Western Anatolia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Tuscan coast and Elba",
+    "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
     "cut": [
-     288,
-     672,
+     600,
+     1160,
      480,
      480
+    ],
+    "water": true,
+    "region": "Central Italy",
+    "at": [
+     43.3,
+     9.5
     ]
    },
    "minutes": 60,
@@ -2050,76 +2064,76 @@
    "final": false,
    "pacts": true,
    "families": {
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
     "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_273_open_s3__royal_granary": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "r3_142_landing": [
-     "r3_142_landing"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
     ],
     "reference": [
      "reference"
     ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-83-02": {
-   "id": "lend-17858a6d4ab0e652-83-02",
-   "series": "lend-17858a6d4ab0e652-83",
+  "lend-ca38f785de3d5904-95-02": {
+   "id": "lend-ca38f785de3d5904-95-02",
+   "series": "lend-ca38f785de3d5904-95",
    "turn": 2,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_273_open_s3__royal_granary",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "reference",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
     "entry_r3_170__yew_orchard",
     "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_270_open_s2__royal_progress",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_267_open_s2__granary_progress",
-    "entry_r3_178_open_s2__four_shires",
-    "reference",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_142_landing",
     "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_269_open_s2__orchard_patrol"
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires"
    ],
-   "seed": 307560,
+   "seed": 791594,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Western Anatolia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Tuscan coast and Elba",
+    "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
     "cut": [
-     288,
-     672,
+     600,
+     1160,
      480,
      480
+    ],
+    "water": true,
+    "region": "Central Italy",
+    "at": [
+     43.3,
+     9.5
     ]
    },
    "minutes": 60,
@@ -2128,82 +2142,76 @@
    "final": false,
    "pacts": true,
    "families": {
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_273_open_s3__royal_granary": [
-     "r3_162_land_grabber"
-    ],
     "entry_r3_170__yew_orchard": [
      "r3_142_landing"
     ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
     ],
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
     ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
     ],
-    "entry_r3_267_open_s2__granary_progress": [
+    "entry_r3_267_open_s3__marcher_harvest": [
      "r3_162_land_grabber"
     ],
     "reference": [
      "reference"
     ],
-    "entry_r3_277__wolfbane_harvest": [
+    "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
     ],
-    "r3_142_landing": [
+    "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-83-03": {
-   "id": "lend-17858a6d4ab0e652-83-03",
-   "series": "lend-17858a6d4ab0e652-83",
+  "lend-ca38f785de3d5904-95-03": {
+   "id": "lend-ca38f785de3d5904-95-03",
+   "series": "lend-ca38f785de3d5904-95",
    "turn": 3,
    "stage": "ffa20",
    "seats": [
-    "r3_147_crown_guard_and_foreseen_cas",
     "entry_r3_178_open_s2__four_shires",
-    "reference",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_170__yew_orchard",
     "entry_r3_178_open_s2__four_shires",
-    "entry_r3_277__wolfbane_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
     "entry_r3_274__close_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_269_open_s2__orchard_patrol",
+    "entry_r3_270_open_s3__royal_progress",
+    "entry_r3_274__close_harvest",
+    "entry_r3_170__yew_orchard",
     "r3_149_a_better_crown_guard",
-    "entry_r3_275__short_roads",
-    "entry_r3_272_open_s3__harvest_envoy",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "reference",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "r3_149_a_better_crown_guard",
     "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_178_open_s2__four_shires",
     "entry_r3_170__yew_orchard"
    ],
-   "seed": 307560,
+   "seed": 791594,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Western Anatolia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Tuscan coast and Elba",
+    "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
     "cut": [
-     288,
-     672,
+     600,
+     1160,
      480,
      480
+    ],
+    "water": true,
+    "region": "Central Italy",
+    "at": [
+     43.3,
+     9.5
     ]
    },
    "minutes": 60,
@@ -2212,724 +2220,83 @@
    "final": false,
    "pacts": true,
    "families": {
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
-    ],
-    "reference": [
-     "reference"
     ],
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
     "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
     ],
     "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_269_open_s2__orchard_patrol": [
+    "entry_r3_270_open_s3__royal_progress": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
     ],
-    "entry_r3_272_open_s3__harvest_envoy": [
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
      "r3_162_land_grabber"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-83-04": {
-   "id": "lend-17858a6d4ab0e652-83-04",
-   "series": "lend-17858a6d4ab0e652-83",
+  "lend-ca38f785de3d5904-95-04": {
+   "id": "lend-ca38f785de3d5904-95-04",
+   "series": "lend-ca38f785de3d5904-95",
    "turn": 4,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_273_open_s3__royal_granary",
-    "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_269_open_s2__orchard_patrol",
     "entry_r3_274__close_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
     "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_270_open_s3__royal_progress",
+    "entry_r3_178_open_s2__four_shires",
     "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_170__yew_orchard",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_274__close_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_270_open_s2__royal_progress",
     "entry_r3_178_open_s2__four_shires",
     "r3_149_a_better_crown_guard",
     "reference",
-    "entry_r3_229_open_s2__crown_harvest"
-   ],
-   "seed": 307560,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Western Anatolia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     288,
-     672,
-     480,
-     480
-    ]
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_273_open_s3__royal_granary": [
-     "r3_162_land_grabber"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-83-05": {
-   "id": "lend-17858a6d4ab0e652-83-05",
-   "series": "lend-17858a6d4ab0e652-83",
-   "turn": 5,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_229_open_s2__crown_harvest",
-    "reference",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_273_open_s3__royal_granary",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "r3_149_a_better_crown_guard",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_162_land_grabber",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "r3_147_crown_guard_and_foreseen_cas"
-   ],
-   "seed": 307560,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Western Anatolia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     288,
-     672,
-     480,
-     480
-    ]
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_273_open_s3__royal_granary": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "r3_162_land_grabber": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-83-06": {
-   "id": "lend-17858a6d4ab0e652-83-06",
-   "series": "lend-17858a6d4ab0e652-83",
-   "turn": 6,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_271_open_s2__open_country",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_274__close_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_170__yew_orchard",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_275__short_roads",
-    "entry_r3_229_open_s2__crown_harvest",
-    "reference",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_275__short_roads",
-    "r3_149_a_better_crown_guard",
     "entry_r3_274__close_harvest"
    ],
-   "seed": 307560,
+   "seed": 791594,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Western Anatolia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Tuscan coast and Elba",
+    "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
     "cut": [
-     288,
-     672,
-     480,
-     480
-    ]
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_271_open_s2__open_country": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-83-07": {
-   "id": "lend-17858a6d4ab0e652-83-07",
-   "series": "lend-17858a6d4ab0e652-83",
-   "turn": 7,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_270_open_s2__royal_progress",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "reference",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires"
-   ],
-   "seed": 307560,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Western Anatolia",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     288,
-     672,
-     480,
-     480
-    ]
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-84-00": {
-   "id": "lend-17858a6d4ab0e652-84-00",
-   "series": "lend-17858a6d4ab0e652-84",
-   "turn": 0,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_275__short_roads",
-    "entry_r3_274__close_harvest",
-    "entry_r3_170__yew_orchard",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "reference",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_270_open_s2__royal_progress",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_147_crown_guard_and_foreseen_cas"
-   ],
-   "seed": 412513,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Irish Sea",
-    "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
-    "cut": [
-     250,
-     500,
+     600,
+     1160,
      480,
      480
     ],
-    "water": true
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
+    "water": true,
+    "region": "Central Italy",
+    "at": [
+     43.3,
+     9.5
     ]
-   }
-  },
-  "lend-17858a6d4ab0e652-84-01": {
-   "id": "lend-17858a6d4ab0e652-84-01",
-   "series": "lend-17858a6d4ab0e652-84",
-   "turn": 1,
-   "stage": "ffa20",
-   "seats": [
-    "r3_149_a_better_crown_guard",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_170__yew_orchard",
-    "reference",
-    "entry_r3_275__short_roads",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_274__close_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_229_open_s2__crown_harvest"
-   ],
-   "seed": 412513,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Irish Sea",
-    "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
-    "cut": [
-     250,
-     500,
-     480,
-     480
-    ],
-    "water": true
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-84-02": {
-   "id": "lend-17858a6d4ab0e652-84-02",
-   "series": "lend-17858a6d4ab0e652-84",
-   "turn": 2,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_277__wolfbane_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_274__close_harvest",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_262__quiver_watch",
-    "r3_149_a_better_crown_guard",
-    "reference"
-   ],
-   "seed": 412513,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Irish Sea",
-    "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
-    "cut": [
-     250,
-     500,
-     480,
-     480
-    ],
-    "water": true
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "reference": [
-     "reference"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-84-03": {
-   "id": "lend-17858a6d4ab0e652-84-03",
-   "series": "lend-17858a6d4ab0e652-84",
-   "turn": 3,
-   "stage": "ffa20",
-   "seats": [
-    "r3_147_crown_guard_and_foreseen_cas",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_262__quiver_watch",
-    "r3_162_land_grabber",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_142_landing",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_275__short_roads",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "reference",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_270_open_s2__royal_progress"
-   ],
-   "seed": 412513,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Irish Sea",
-    "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
-    "cut": [
-     250,
-     500,
-     480,
-     480
-    ],
-    "water": true
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "r3_162_land_grabber": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "r3_142_landing": [
-     "r3_142_landing"
-    ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-84-04": {
-   "id": "lend-17858a6d4ab0e652-84-04",
-   "series": "lend-17858a6d4ab0e652-84",
-   "turn": 4,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_274__close_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_274__close_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_273_open_s3__royal_granary",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_162_land_grabber",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_170__yew_orchard",
-    "r3_149_a_better_crown_guard",
-    "reference",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_275__short_roads",
-    "r3_162_land_grabber",
-    "entry_r3_178_open_s2__four_shires"
-   ],
-   "seed": 412513,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Irish Sea",
-    "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
-    "cut": [
-     250,
-     500,
-     480,
-     480
-    ],
-    "water": true
    },
    "minutes": 60,
    "record": true,
@@ -2940,78 +2307,80 @@
     "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
     ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
     ],
-    "entry_r3_273_open_s3__royal_granary": [
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
      "r3_162_land_grabber"
     ],
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ],
-    "r3_162_land_grabber": [
+    "entry_r3_269_open_s3__orchard_watch": [
      "r3_162_land_grabber"
     ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
+    "entry_r3_270_open_s3__royal_progress": [
+     "r3_162_land_grabber"
     ],
     "reference": [
      "reference"
-    ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-84-05": {
-   "id": "lend-17858a6d4ab0e652-84-05",
-   "series": "lend-17858a6d4ab0e652-84",
+  "lend-ca38f785de3d5904-95-05": {
+   "id": "lend-ca38f785de3d5904-95-05",
+   "series": "lend-ca38f785de3d5904-95",
    "turn": 5,
    "stage": "ffa20",
    "seats": [
+    "entry_r3_170__yew_orchard",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
     "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_274__close_harvest",
     "reference",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "r3_149_a_better_crown_guard",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_270_open_s2__royal_progress",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
     "entry_r3_178_open_s2__four_shires",
     "entry_r3_274__close_harvest",
     "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_274__close_harvest",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
     "r3_149_a_better_crown_guard",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_178_open_s2__four_shires"
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard"
    ],
-   "seed": 412513,
+   "seed": 791594,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Irish Sea",
-    "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+    "name": "Tuscan coast and Elba",
+    "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
     "cut": [
-     250,
-     500,
+     600,
+     1160,
      480,
      480
     ],
-    "water": true
+    "water": true,
+    "region": "Central Italy",
+    "at": [
+     43.3,
+     9.5
+    ]
    },
    "minutes": 60,
    "record": true,
@@ -3019,19 +2388,10 @@
    "final": false,
    "pacts": true,
    "families": {
-    "entry_r3_229_open_s2__crown_harvest": [
+    "entry_r3_170__yew_orchard": [
      "r3_142_landing"
     ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
+    "entry_r3_276_open_s2__levy_and_wardens": [
      "r3_162_land_grabber"
     ],
     "entry_r3_178_open_s2__four_shires": [
@@ -3040,57 +2400,65 @@
     "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
     ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
     ],
-    "entry_r3_170__yew_orchard": [
+    "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
+    "reference": [
+     "reference"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-84-06": {
-   "id": "lend-17858a6d4ab0e652-84-06",
-   "series": "lend-17858a6d4ab0e652-84",
+  "lend-ca38f785de3d5904-95-06": {
+   "id": "lend-ca38f785de3d5904-95-06",
+   "series": "lend-ca38f785de3d5904-95",
    "turn": 6,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_262__quiver_watch",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_274__close_harvest",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_273_open_s3__royal_granary",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_262__quiver_watch",
     "reference",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_275__short_roads"
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_170__yew_orchard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_270_open_s3__royal_progress",
+    "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch"
    ],
-   "seed": 412513,
+   "seed": 791594,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Irish Sea",
-    "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+    "name": "Tuscan coast and Elba",
+    "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
     "cut": [
-     250,
-     500,
+     600,
+     1160,
      480,
      480
     ],
-    "water": true
+    "water": true,
+    "region": "Central Italy",
+    "at": [
+     43.3,
+     9.5
+    ]
    },
    "minutes": 60,
    "record": true,
@@ -3098,87 +2466,83 @@
    "final": false,
    "pacts": true,
    "families": {
-    "entry_r3_262__quiver_watch": [
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_170__yew_orchard": [
      "r3_142_landing"
     ],
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
     ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
     "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
+    "entry_r3_276_open_s2__levy_and_wardens": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
+    "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
     ],
-    "entry_r3_273_open_s3__royal_granary": [
+    "entry_r3_270_open_s3__royal_progress": [
      "r3_162_land_grabber"
     ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
+    "entry_r3_267_open_s3__marcher_harvest": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_275__short_roads": [
+    "entry_r3_269_open_s3__orchard_watch": [
      "r3_162_land_grabber"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-84-07": {
-   "id": "lend-17858a6d4ab0e652-84-07",
-   "series": "lend-17858a6d4ab0e652-84",
+  "lend-ca38f785de3d5904-95-07": {
+   "id": "lend-ca38f785de3d5904-95-07",
+   "series": "lend-ca38f785de3d5904-95",
    "turn": 7,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
     "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_273_open_s3__royal_granary",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_270_open_s2__royal_progress",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_142_landing",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
     "reference",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_267_open_s2__granary_progress"
+    "r3_149_a_better_crown_guard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "r3_149_a_better_crown_guard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires"
    ],
-   "seed": 412513,
+   "seed": 791594,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Irish Sea",
-    "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+    "name": "Tuscan coast and Elba",
+    "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
     "cut": [
-     250,
-     500,
+     600,
+     1160,
      480,
      480
     ],
-    "water": true
+    "water": true,
+    "region": "Central Italy",
+    "at": [
+     43.3,
+     9.5
+    ]
    },
    "minutes": 60,
    "record": true,
@@ -3186,79 +2550,75 @@
    "final": false,
    "pacts": true,
    "families": {
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ],
-    "entry_r3_273_open_s3__royal_granary": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "r3_142_landing": [
+    "entry_r3_170__yew_orchard": [
      "r3_142_landing"
     ],
     "reference": [
      "reference"
     ],
-    "entry_r3_269_open_s2__orchard_patrol": [
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_267_open_s2__granary_progress": [
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
      "r3_162_land_grabber"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-85-00": {
-   "id": "lend-17858a6d4ab0e652-85-00",
-   "series": "lend-17858a6d4ab0e652-85",
+  "lend-ca38f785de3d5904-96-00": {
+   "id": "lend-ca38f785de3d5904-96-00",
+   "series": "lend-ca38f785de3d5904-96",
    "turn": 0,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_274__close_harvest",
-    "entry_r3_272_open_s3__harvest_envoy",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_277__wolfbane_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_277__wolfbane_harvest",
+    "entry_r3_277__wolfbane_harvest",
+    "entry_r3_267_open_s3__marcher_harvest",
     "reference",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_275__short_roads",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_275__short_roads",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_178_open_s2__four_shires"
+    "r3_149_a_better_crown_guard"
    ],
-   "seed": 330821,
+   "seed": 210880,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Kizilirmak hills",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Great Plains",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     1088,
-     672,
+     2008,
+     1744,
      480,
      480
+    ],
+    "region": "Great Plains",
+    "at": [
+     39.0,
+     -99.1
     ]
    },
    "minutes": 60,
@@ -3267,166 +2627,75 @@
    "final": false,
    "pacts": true,
    "families": {
-    "entry_r3_269_open_s2__orchard_patrol": [
+    "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
     ],
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-85-01": {
-   "id": "lend-17858a6d4ab0e652-85-01",
-   "series": "lend-17858a6d4ab0e652-85",
-   "turn": 1,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_274__close_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_267_open_s2__granary_progress",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_170__yew_orchard",
-    "reference",
-    "entry_r3_274__close_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_262__quiver_watch",
-    "r3_162_land_grabber",
-    "entry_r3_277__wolfbane_harvest",
-    "r3_142_landing",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_273_open_s3__royal_granary",
-    "entry_r3_229_open_s2__crown_harvest"
-   ],
-   "seed": 330821,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Kizilirmak hills",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     1088,
-     672,
-     480,
-     480
-    ]
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_267_open_s2__granary_progress": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "r3_162_land_grabber": [
+    "entry_r3_269_open_s3__orchard_watch": [
      "r3_162_land_grabber"
     ],
     "entry_r3_277__wolfbane_harvest": [
      "r3_162_land_grabber"
     ],
-    "r3_142_landing": [
-     "r3_142_landing"
-    ],
-    "entry_r3_273_open_s3__royal_granary": [
+    "entry_r3_267_open_s3__marcher_harvest": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
+    "reference": [
+     "reference"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-85-02": {
-   "id": "lend-17858a6d4ab0e652-85-02",
-   "series": "lend-17858a6d4ab0e652-85",
-   "turn": 2,
+  "lend-ca38f785de3d5904-96-01": {
+   "id": "lend-ca38f785de3d5904-96-01",
+   "series": "lend-ca38f785de3d5904-96",
+   "turn": 1,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_267_open_s2__granary_progress",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "r3_162_land_grabber",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "reference",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_274__close_harvest",
     "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_274__close_harvest",
     "r3_149_a_better_crown_guard",
     "entry_r3_178_open_s2__four_shires",
     "r3_149_a_better_crown_guard",
-    "entry_r3_275__short_roads",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_267_open_s2__granary_progress",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "reference",
+    "entry_r3_269_open_s3__orchard_watch",
     "entry_r3_170__yew_orchard",
-    "r3_142_landing",
-    "r3_149_a_better_crown_guard"
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest"
    ],
-   "seed": 330821,
+   "seed": 210880,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Kizilirmak hills",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Great Plains",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     1088,
-     672,
+     2008,
+     1744,
      480,
      480
+    ],
+    "region": "Great Plains",
+    "at": [
+     39.0,
+     -99.1
     ]
    },
    "minutes": 60,
@@ -3435,82 +2704,155 @@
    "final": false,
    "pacts": true,
    "families": {
-    "entry_r3_267_open_s2__granary_progress": [
+    "entry_r3_269_open_s3__orchard_watch": [
      "r3_162_land_grabber"
     ],
-    "r3_147_crown_guard_and_foreseen_cas": [
+    "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
     ],
-    "r3_162_land_grabber": [
-     "r3_162_land_grabber"
+    "reference": [
+     "reference"
     ],
-    "entry_r3_274__close_harvest": [
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
      "r3_162_land_grabber"
     ],
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
     ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_275__short_roads": [
-     "r3_162_land_grabber"
-    ],
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ],
-    "entry_r3_269_open_s2__orchard_patrol": [
+    "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-96-02": {
+   "id": "lend-ca38f785de3d5904-96-02",
+   "series": "lend-ca38f785de3d5904-96",
+   "turn": 2,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_274__close_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
+    "reference",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires"
+   ],
+   "seed": 210880,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Great Plains",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     2008,
+     1744,
+     480,
+     480
+    ],
+    "region": "Great Plains",
+    "at": [
+     39.0,
+     -99.1
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
     ],
     "reference": [
      "reference"
     ],
     "entry_r3_170__yew_orchard": [
      "r3_142_landing"
-    ],
-    "r3_142_landing": [
-     "r3_142_landing"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-85-03": {
-   "id": "lend-17858a6d4ab0e652-85-03",
-   "series": "lend-17858a6d4ab0e652-85",
+  "lend-ca38f785de3d5904-96-03": {
+   "id": "lend-ca38f785de3d5904-96-03",
+   "series": "lend-ca38f785de3d5904-96",
    "turn": 3,
    "stage": "ffa20",
    "seats": [
     "r3_149_a_better_crown_guard",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_229_open_s2__crown_harvest",
-    "r3_162_land_grabber",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_269_open_s3__orchard_watch",
     "entry_r3_178_open_s2__four_shires",
     "reference",
-    "entry_r3_270_open_s2__royal_progress",
-    "r3_147_crown_guard_and_foreseen_cas",
     "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_274__close_harvest",
     "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_274__close_harvest",
-    "entry_r3_170__yew_orchard"
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_274__close_harvest"
    ],
-   "seed": 330821,
+   "seed": 210880,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Kizilirmak hills",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Great Plains",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     1088,
-     672,
+     2008,
+     1744,
      480,
      480
+    ],
+    "region": "Great Plains",
+    "at": [
+     39.0,
+     -99.1
     ]
    },
    "minutes": 60,
@@ -3522,20 +2864,11 @@
     "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
     ],
-    "entry_r3_270_open_s2__royal_progress": [
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_269_open_s2__orchard_patrol": [
+    "entry_r3_269_open_s3__orchard_watch": [
      "r3_162_land_grabber"
-    ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "r3_162_land_grabber": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
     ],
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
@@ -3543,7 +2876,407 @@
     "reference": [
      "reference"
     ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
     "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-96-04": {
+   "id": "lend-ca38f785de3d5904-96-04",
+   "series": "lend-ca38f785de3d5904-96",
+   "turn": 4,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires",
+    "reference",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "r3_149_a_better_crown_guard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires"
+   ],
+   "seed": 210880,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Great Plains",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     2008,
+     1744,
+     480,
+     480
+    ],
+    "region": "Great Plains",
+    "at": [
+     39.0,
+     -99.1
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-96-05": {
+   "id": "lend-ca38f785de3d5904-96-05",
+   "series": "lend-ca38f785de3d5904-96",
+   "turn": 5,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_277__wolfbane_harvest",
+    "r3_149_a_better_crown_guard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_274__close_harvest",
+    "reference",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch"
+   ],
+   "seed": 210880,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Great Plains",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     2008,
+     1744,
+     480,
+     480
+    ],
+    "region": "Great Plains",
+    "at": [
+     39.0,
+     -99.1
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_277__wolfbane_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-96-06": {
+   "id": "lend-ca38f785de3d5904-96-06",
+   "series": "lend-ca38f785de3d5904-96",
+   "turn": 6,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_170__yew_orchard",
+    "r3_149_a_better_crown_guard",
+    "reference",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_277__wolfbane_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard"
+   ],
+   "seed": 210880,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Great Plains",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     2008,
+     1744,
+     480,
+     480
+    ],
+    "region": "Great Plains",
+    "at": [
+     39.0,
+     -99.1
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_277__wolfbane_harvest": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-96-07": {
+   "id": "lend-ca38f785de3d5904-96-07",
+   "series": "lend-ca38f785de3d5904-96",
+   "turn": 7,
+   "stage": "ffa20",
+   "seats": [
+    "reference",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "r3_149_a_better_crown_guard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_277__wolfbane_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch"
+   ],
+   "seed": 210880,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Great Plains",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     2008,
+     1744,
+     480,
+     480
+    ],
+    "region": "Great Plains",
+    "at": [
+     39.0,
+     -99.1
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "reference": [
+     "reference"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_277__wolfbane_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-97-00": {
+   "id": "lend-ca38f785de3d5904-97-00",
+   "series": "lend-ca38f785de3d5904-97",
+   "turn": 0,
+   "stage": "ffa20",
+   "seats": [
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "reference",
+    "entry_r3_271_open_s3__working_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_162_land_grabber",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard"
+   ],
+   "seed": 901447,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Persia",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     6200,
+     2232,
+     480,
+     480
+    ],
+    "region": "Persia",
+    "at": [
+     32.6,
+     51.8
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_271_open_s3__working_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "r3_162_land_grabber": [
      "r3_162_land_grabber"
     ],
     "entry_r3_170__yew_orchard": [
@@ -3551,44 +3284,277 @@
     ]
    }
   },
-  "lend-17858a6d4ab0e652-85-04": {
-   "id": "lend-17858a6d4ab0e652-85-04",
-   "series": "lend-17858a6d4ab0e652-85",
+  "lend-ca38f785de3d5904-97-01": {
+   "id": "lend-ca38f785de3d5904-97-01",
+   "series": "lend-ca38f785de3d5904-97",
+   "turn": 1,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_274__close_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "reference",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires"
+   ],
+   "seed": 901447,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Persia",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     6200,
+     2232,
+     480,
+     480
+    ],
+    "region": "Persia",
+    "at": [
+     32.6,
+     51.8
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-97-02": {
+   "id": "lend-ca38f785de3d5904-97-02",
+   "series": "lend-ca38f785de3d5904-97",
+   "turn": 2,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "reference",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest",
+    "entry_r3_269_open_s3__orchard_watch"
+   ],
+   "seed": 901447,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Persia",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     6200,
+     2232,
+     480,
+     480
+    ],
+    "region": "Persia",
+    "at": [
+     32.6,
+     51.8
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-97-03": {
+   "id": "lend-ca38f785de3d5904-97-03",
+   "series": "lend-ca38f785de3d5904-97",
+   "turn": 3,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "reference",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_274__close_harvest"
+   ],
+   "seed": 901447,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Persia",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     6200,
+     2232,
+     480,
+     480
+    ],
+    "region": "Persia",
+    "at": [
+     32.6,
+     51.8
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-97-04": {
+   "id": "lend-ca38f785de3d5904-97-04",
+   "series": "lend-ca38f785de3d5904-97",
    "turn": 4,
    "stage": "ffa20",
    "seats": [
     "entry_r3_170__yew_orchard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_274__close_harvest",
-    "entry_r3_267_open_s2__granary_progress",
-    "entry_r3_229_open_s2__crown_harvest",
     "reference",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_262__quiver_watch",
-    "r3_147_crown_guard_and_foreseen_cas",
+    "entry_r3_274__close_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
     "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_170__yew_orchard",
-    "entry_r3_277__wolfbane_harvest",
     "entry_r3_178_open_s2__four_shires",
-    "entry_r3_269_open_s2__orchard_patrol",
+    "entry_r3_274__close_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
     "entry_r3_178_open_s2__four_shires",
-    "entry_r3_277__wolfbane_harvest"
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires"
    ],
-   "seed": 330821,
+   "seed": 901447,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Kizilirmak hills",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Persia",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     1088,
-     672,
+     6200,
+     2232,
      480,
      480
+    ],
+    "region": "Persia",
+    "at": [
+     32.6,
+     51.8
     ]
    },
    "minutes": 60,
@@ -3600,76 +3566,158 @@
     "entry_r3_170__yew_orchard": [
      "r3_142_landing"
     ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
     ],
     "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
     ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_267_open_s2__granary_progress": [
+    "entry_r3_276_open_s2__levy_and_wardens": [
      "r3_162_land_grabber"
     ],
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
      "r3_162_land_grabber"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-85-05": {
-   "id": "lend-17858a6d4ab0e652-85-05",
-   "series": "lend-17858a6d4ab0e652-85",
+  "lend-ca38f785de3d5904-97-05": {
+   "id": "lend-ca38f785de3d5904-97-05",
+   "series": "lend-ca38f785de3d5904-97",
    "turn": 5,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_229_open_s2__crown_harvest",
     "r3_149_a_better_crown_guard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_273_open_s3__royal_granary",
-    "entry_r3_270_open_s2__royal_progress",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_272_open_s3__harvest_envoy",
+    "entry_r3_269_open_s3__orchard_watch",
+    "reference",
     "entry_r3_274__close_harvest",
     "entry_r3_178_open_s2__four_shires",
-    "entry_r3_170__yew_orchard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "reference",
     "r3_149_a_better_crown_guard",
-    "entry_r3_272_open_s3__harvest_envoy"
+    "entry_r3_270_open_s3__royal_progress",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_274__close_harvest",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_229_open_s2__crown_harvest"
    ],
-   "seed": 330821,
+   "seed": 901447,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Kizilirmak hills",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Persia",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     1088,
-     672,
+     6200,
+     2232,
      480,
      480
+    ],
+    "region": "Persia",
+    "at": [
+     32.6,
+     51.8
+    ]
+   },
+   "minutes": 60,
+   "record": true,
+   "public": true,
+   "final": false,
+   "pacts": true,
+   "families": {
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_178_open_s2__four_shires": [
+     "r3_138_knight_wave"
+    ],
+    "entry_r3_270_open_s3__royal_progress": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_170__yew_orchard": [
+     "r3_142_landing"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ]
+   }
+  },
+  "lend-ca38f785de3d5904-97-06": {
+   "id": "lend-ca38f785de3d5904-97-06",
+   "series": "lend-ca38f785de3d5904-97",
+   "turn": 6,
+   "stage": "ffa20",
+   "seats": [
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_170__yew_orchard",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_274__close_harvest",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "reference",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_271_open_s3__working_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard"
+   ],
+   "seed": 901447,
+   "round": 3,
+   "purpose": "league",
+   "arena": {
+    "name": "Persia",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+    "cut": [
+     6200,
+     2232,
+     480,
+     480
+    ],
+    "region": "Persia",
+    "at": [
+     32.6,
+     51.8
     ]
    },
    "minutes": 60,
@@ -3681,154 +3729,78 @@
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
     ],
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_273_open_s3__royal_granary": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_270_open_s2__royal_progress": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_170__yew_orchard": [
-     "r3_142_landing"
-    ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
-    "reference": [
-     "reference"
-    ]
-   }
-  },
-  "lend-17858a6d4ab0e652-85-06": {
-   "id": "lend-17858a6d4ab0e652-85-06",
-   "series": "lend-17858a6d4ab0e652-85",
-   "turn": 6,
-   "stage": "ffa20",
-   "seats": [
-    "entry_r3_274__close_harvest",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_277__wolfbane_harvest",
-    "reference",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "r3_149_a_better_crown_guard",
-    "entry_r3_277__wolfbane_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_262__quiver_watch",
-    "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_178_open_s2__four_shires"
-   ],
-   "seed": 330821,
-   "round": 3,
-   "purpose": "league",
-   "arena": {
-    "name": "Kizilirmak hills",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
-    "cut": [
-     1088,
-     672,
-     480,
-     480
-    ]
-   },
-   "minutes": 60,
-   "record": true,
-   "public": true,
-   "final": false,
-   "pacts": true,
-   "families": {
-    "entry_r3_274__close_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "entry_r3_277__wolfbane_harvest": [
-     "r3_162_land_grabber"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "entry_r3_178_open_s2__four_shires": [
-     "r3_138_knight_wave"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
     ],
     "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
     ],
     "entry_r3_170__yew_orchard": [
      "r3_142_landing"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
+     "r3_162_land_grabber"
+    ],
+    "reference": [
+     "reference"
+    ],
+    "entry_r3_271_open_s3__working_harvest": [
+     "r3_162_land_grabber"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-85-07": {
-   "id": "lend-17858a6d4ab0e652-85-07",
-   "series": "lend-17858a6d4ab0e652-85",
+  "lend-ca38f785de3d5904-97-07": {
+   "id": "lend-ca38f785de3d5904-97-07",
+   "series": "lend-ca38f785de3d5904-97",
    "turn": 7,
    "stage": "ffa20",
    "seats": [
     "entry_r3_178_open_s2__four_shires",
-    "entry_r3_272_open_s3__harvest_envoy",
-    "entry_r3_170__yew_orchard",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_262__quiver_watch",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_269_open_s2__orchard_patrol",
     "r3_149_a_better_crown_guard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_272_open_s3__harvest_envoy",
+    "entry_r3_170__yew_orchard",
     "entry_r3_274__close_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "entry_r3_178_open_s2__four_shires",
     "r3_149_a_better_crown_guard",
     "entry_r3_170__yew_orchard",
-    "r3_149_a_better_crown_guard",
     "entry_r3_229_open_s2__crown_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_274__close_harvest",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
     "reference"
    ],
-   "seed": 330821,
+   "seed": 901447,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Kizilirmak hills",
-    "package": "084f3d5cbfd43924463a7bf523e64ccfde7a6837a410d0f8027dcc939b0fb713",
+    "name": "Persia",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     1088,
-     672,
+     6200,
+     2232,
      480,
      480
+    ],
+    "region": "Persia",
+    "at": [
+     32.6,
+     51.8
     ]
    },
    "minutes": 60,
@@ -3840,28 +3812,22 @@
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
     ],
-    "entry_r3_272_open_s3__harvest_envoy": [
-     "r3_162_land_grabber"
+    "r3_149_a_better_crown_guard": [
+     "r3_066_infantry_tide"
     ],
     "entry_r3_170__yew_orchard": [
      "r3_142_landing"
     ],
-    "entry_r3_262__quiver_watch": [
-     "r3_142_landing"
-    ],
-    "entry_r3_269_open_s2__orchard_patrol": [
+    "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
     ],
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ],
-    "entry_r3_274__close_harvest": [
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
      "r3_162_land_grabber"
     ],
     "reference": [
@@ -3869,46 +3835,50 @@
     ]
    }
   },
-  "lend-17858a6d4ab0e652-86-00": {
-   "id": "lend-17858a6d4ab0e652-86-00",
-   "series": "lend-17858a6d4ab0e652-86",
+  "lend-ca38f785de3d5904-98-00": {
+   "id": "lend-ca38f785de3d5904-98-00",
+   "series": "lend-ca38f785de3d5904-98",
    "turn": 0,
    "stage": "ffa20",
    "seats": [
-    "entry_r3_267_open_s2__granary_progress",
-    "reference",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_275__short_roads",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
     "r3_149_a_better_crown_guard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_276_open_s2__levy_and_wardens",
+    "r3_162_land_grabber",
+    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_269_open_s3__orchard_watch",
     "entry_r3_274__close_harvest",
     "entry_r3_170__yew_orchard",
-    "entry_r3_178_open_s2__four_shires",
+    "entry_r3_170__yew_orchard",
+    "r3_149_a_better_crown_guard",
+    "entry_r3_274__close_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_229_open_s2__crown_harvest",
     "r3_149_a_better_crown_guard",
     "entry_r3_178_open_s2__four_shires",
-    "entry_r3_274__close_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_178_open_s2__four_shires",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_269_open_s2__orchard_patrol",
-    "r3_149_a_better_crown_guard"
+    "entry_r3_170__yew_orchard",
+    "reference",
+    "entry_r3_178_open_s2__four_shires"
    ],
-   "seed": 626549,
+   "seed": 585431,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Chalcidice and Thessaly",
-    "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+    "name": "Northern China",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     160,
-     1044,
+     7864,
+     1968,
      480,
      480
     ],
-    "water": true
+    "region": "Northern China",
+    "at": [
+     36.0,
+     111.7
+    ]
    },
    "minutes": 60,
    "record": true,
@@ -3916,78 +3886,79 @@
    "final": false,
    "pacts": true,
    "families": {
-    "entry_r3_267_open_s2__granary_progress": [
-     "r3_162_land_grabber"
-    ],
-    "reference": [
-     "reference"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
+    "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
     ],
     "entry_r3_178_open_s2__four_shires": [
      "r3_138_knight_wave"
     ],
-    "entry_r3_275__short_roads": [
+    "entry_r3_276_open_s2__levy_and_wardens": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_269_open_s2__orchard_patrol": [
+    "r3_162_land_grabber": [
      "r3_162_land_grabber"
     ],
-    "entry_r3_229_open_s2__crown_harvest": [
-     "r3_142_landing"
-    ],
-    "r3_149_a_better_crown_guard": [
-     "r3_066_infantry_tide"
+    "entry_r3_269_open_s3__orchard_watch": [
+     "r3_162_land_grabber"
     ],
     "entry_r3_274__close_harvest": [
      "r3_162_land_grabber"
     ],
     "entry_r3_170__yew_orchard": [
      "r3_142_landing"
+    ],
+    "entry_r3_229_open_s2__crown_harvest": [
+     "r3_142_landing"
+    ],
+    "reference": [
+     "reference"
     ]
    }
   },
-  "lend-17858a6d4ab0e652-86-01": {
-   "id": "lend-17858a6d4ab0e652-86-01",
-   "series": "lend-17858a6d4ab0e652-86",
+  "lend-ca38f785de3d5904-98-01": {
+   "id": "lend-ca38f785de3d5904-98-01",
+   "series": "lend-ca38f785de3d5904-98",
    "turn": 1,
    "stage": "ffa20",
    "seats": [
-    "r3_162_land_grabber",
-    "r3_147_crown_guard_and_foreseen_cas",
     "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_272_open_s3__harvest_envoy",
+    "entry_r3_274__close_harvest",
+    "entry_r3_269_open_s3__orchard_watch",
     "r3_149_a_better_crown_guard",
+    "entry_r3_278__harvest_envoy_roofs_kept_ful",
+    "entry_r3_267_open_s3__marcher_harvest",
+    "entry_r3_276_open_s2__levy_and_wardens",
     "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_277__wolfbane_harvest",
+    "r3_149_a_better_crown_guard",
     "entry_r3_178_open_s2__four_shires",
+    "entry_r3_178_open_s2__four_shires",
+    "r3_149_a_better_crown_guard",
     "entry_r3_170__yew_orchard",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_229_open_s2__crown_harvest",
-    "entry_r3_229_open_s2__crown_harvest",
     "entry_r3_178_open_s2__four_shires",
-    "r3_147_crown_guard_and_foreseen_cas",
-    "entry_r3_178_open_s2__four_shires",
-    "r3_149_a_better_crown_guard",
+    "entry_r3_269_open_s3__orchard_watch",
+    "entry_r3_170__yew_orchard",
     "reference",
-    "entry_r3_272_open_s3__harvest_envoy",
+    "entry_r3_274__close_harvest",
     "entry_r3_178_open_s2__four_shires",
-    "entry_r3_277__wolfbane_harvest"
+    "entry_r3_269_open_s3__orchard_watch"
    ],
-   "seed": 626549,
+   "seed": 585431,
    "round": 3,
    "purpose": "league",
    "arena": {
-    "name": "Chalcidice and Thessaly",
-    "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+    "name": "Northern China",
+    "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
     "cut": [
-     160,
-     1044,
+     7864,
+     1968,
      480,
      480
     ],
-    "water": true
+    "region": "Northern China",
+    "at": [
+     36.0,
+     111.7
+    ]
    },
    "minutes": 60,
    "record": true,
@@ -3995,22 +3966,25 @@
    "final": false,
    "pacts": true,
    "families": {
-    "r3_162_land_grabber": [
-     "r3_162_land_grabber"
-    ],
-    "r3_147_crown_guard_and_foreseen_cas": [
-     "r3_066_infantry_tide"
-    ],
     "entry_r3_229_open_s2__crown_harvest": [
      "r3_142_landing"
     ],
-    "entry_r3_272_open_s3__harvest_envoy": [
+    "entry_r3_274__close_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_269_open_s3__orchard_watch": [
      "r3_162_land_grabber"
     ],
     "r3_149_a_better_crown_guard": [
      "r3_066_infantry_tide"
     ],
-    "entry_r3_277__wolfbane_harvest": [
+    "entry_r3_278__harvest_envoy_roofs_kept_ful": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_267_open_s3__marcher_harvest": [
+     "r3_162_land_grabber"
+    ],
+    "entry_r3_276_open_s2__levy_and_wardens": [
      "r3_162_land_grabber"
     ],
     "entry_r3_178_open_s2__four_shires": [

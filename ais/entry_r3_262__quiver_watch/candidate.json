@@ -7,12 +7,12 @@
  "parents": [
   "entry_r3_170__yew_orchard"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 1.4,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "low",
   "by": ""
  },
- "large_games": 11
+ "large_games": 41
 }

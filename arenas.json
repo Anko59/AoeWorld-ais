@@ -8,6 +8,11 @@
     672,
     160,
     160
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    40.1,
+    32.6
    ]
   },
   {
@@ -18,6 +23,11 @@
     672,
     160,
     160
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    40.1,
+    34.9
    ]
   },
   {
@@ -28,6 +38,11 @@
     1088,
     160,
     160
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    38.3,
+    34.9
    ]
   },
   {
@@ -38,6 +53,11 @@
     1088,
     160,
     160
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    38.3,
+    37.1
    ]
   },
   {
@@ -48,6 +68,11 @@
     672,
     160,
     160
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    42.6,
+    23.4
    ]
   },
   {
@@ -58,6 +83,11 @@
     1472,
     160,
     160
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.1,
+    28.0
    ]
   },
   {
@@ -68,6 +98,11 @@
     1472,
     160,
     160
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.1,
+    30.2
    ]
   },
   {
@@ -78,6 +113,11 @@
     288,
     160,
     160
+   ],
+   "region": "The Alps",
+   "at": [
+    47.7,
+    6.6
    ]
   },
   {
@@ -88,6 +128,11 @@
     288,
     160,
     160
+   ],
+   "region": "Northern Italy",
+   "at": [
+    47.7,
+    9.0
    ]
   },
   {
@@ -98,6 +143,11 @@
     672,
     160,
     160
+   ],
+   "region": "Central Italy",
+   "at": [
+    46.1,
+    9.0
    ]
   },
   {
@@ -108,6 +158,569 @@
     672,
     160,
     160
+   ],
+   "region": "Northern Italy",
+   "at": [
+    46.1,
+    11.5
+   ]
+  },
+  {
+   "name": "British Isles",
+   "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+   "cut": [
+    800,
+    688,
+    160,
+    160
+   ],
+   "region": "British Isles",
+   "at": [
+    52.5,
+    -1.8
+   ]
+  },
+  {
+   "name": "Northern France",
+   "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+   "cut": [
+    1208,
+    1496,
+    160,
+    160
+   ],
+   "region": "Northern France",
+   "at": [
+    49.0,
+    1.0
+   ]
+  },
+  {
+   "name": "The Alps",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    832,
+    568,
+    160,
+    160
+   ],
+   "region": "The Alps",
+   "at": [
+    46.5,
+    10.0
+   ]
+  },
+  {
+   "name": "Northern Italy",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    920,
+    960,
+    160,
+    160
+   ],
+   "region": "Northern Italy",
+   "at": [
+    44.8,
+    10.5
+   ]
+  },
+  {
+   "name": "Central Italy",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    1160,
+    1376,
+    160,
+    160
+   ],
+   "region": "Central Italy",
+   "at": [
+    43.0,
+    12.0
+   ]
+  },
+  {
+   "name": "Dalmatia and Bosnia",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    1816,
+    1144,
+    160,
+    160
+   ],
+   "region": "Dalmatia and Bosnia",
+   "at": [
+    44.0,
+    16.0
+   ]
+  },
+  {
+   "name": "Danube and Carpathians",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    568,
+    152,
+    160,
+    160
+   ],
+   "region": "Danube and Carpathians",
+   "at": [
+    44.8,
+    25.0
+   ]
+  },
+  {
+   "name": "Greece",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    48,
+    1424,
+    160,
+    160
+   ],
+   "region": "Greece",
+   "water": true,
+   "at": [
+    39.3,
+    22.0
+   ]
+  },
+  {
+   "name": "Poland",
+   "package": "334e7f0385958c7593b5ca47374e9e592395527653727fcf9cacf329bdacc75f",
+   "cut": [
+    920,
+    920,
+    160,
+    160
+   ],
+   "region": "Poland",
+   "at": [
+    52.0,
+    20.0
+   ]
+  },
+  {
+   "name": "Iberia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    4808,
+    1832,
+    160,
+    160
+   ],
+   "region": "Iberia",
+   "at": [
+    40.0,
+    -4.0
+   ]
+  },
+  {
+   "name": "Scandinavia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5304,
+    632,
+    160,
+    160
+   ],
+   "region": "Scandinavia",
+   "at": [
+    60.1,
+    13.8
+   ]
+  },
+  {
+   "name": "Rus",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5968,
+    856,
+    160,
+    160
+   ],
+   "region": "Rus",
+   "at": [
+    55.6,
+    37.7
+   ]
+  },
+  {
+   "name": "Caucasus",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    6168,
+    1688,
+    160,
+    160
+   ],
+   "region": "Caucasus",
+   "at": [
+    42.1,
+    44.9
+   ]
+  },
+  {
+   "name": "Persia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    6360,
+    2392,
+    160,
+    160
+   ],
+   "region": "Persia",
+   "at": [
+    32.6,
+    51.8
+   ]
+  },
+  {
+   "name": "The Nile",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5776,
+    2840,
+    160,
+    160
+   ],
+   "region": "The Nile",
+   "at": [
+    27.1,
+    30.8
+   ]
+  },
+  {
+   "name": "Maghreb",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    4944,
+    2280,
+    160,
+    160
+   ],
+   "region": "Maghreb",
+   "at": [
+    34.0,
+    0.9
+   ]
+  },
+  {
+   "name": "Ethiopia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    6000,
+    4344,
+    160,
+    160
+   ],
+   "region": "Ethiopia",
+   "at": [
+    10.0,
+    38.9
+   ]
+  },
+  {
+   "name": "The Niger",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    4832,
+    4024,
+    160,
+    160
+   ],
+   "region": "The Niger",
+   "at": [
+    13.5,
+    -3.2
+   ]
+  },
+  {
+   "name": "Congo basin",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5496,
+    5272,
+    160,
+    160
+   ],
+   "region": "Congo basin",
+   "at": [
+    0.1,
+    20.7
+   ]
+  },
+  {
+   "name": "East African lakes",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5864,
+    5464,
+    160,
+    160
+   ],
+   "region": "East African lakes",
+   "at": [
+    -2.0,
+    34.0
+   ]
+  },
+  {
+   "name": "Southern Africa",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5664,
+    7792,
+    160,
+    160
+   ],
+   "region": "Southern Africa",
+   "at": [
+    -28.0,
+    26.8
+   ]
+  },
+  {
+   "name": "Central Asian steppe",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    6808,
+    1624,
+    160,
+    160
+   ],
+   "region": "Central Asian steppe",
+   "at": [
+    43.0,
+    68.0
+   ]
+  },
+  {
+   "name": "Mongolia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7776,
+    1352,
+    160,
+    160
+   ],
+   "region": "Mongolia",
+   "at": [
+    47.1,
+    102.8
+   ]
+  },
+  {
+   "name": "Northern China",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    8024,
+    2128,
+    160,
+    160
+   ],
+   "region": "Northern China",
+   "at": [
+    36.0,
+    111.7
+   ]
+  },
+  {
+   "name": "The Yangtze",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    8024,
+    2592,
+    160,
+    160
+   ],
+   "region": "The Yangtze",
+   "at": [
+    30.1,
+    111.7
+   ]
+  },
+  {
+   "name": "Korea and Japan",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    8552,
+    2144,
+    160,
+    160
+   ],
+   "region": "Korea and Japan",
+   "water": true,
+   "at": [
+    35.8,
+    130.8
+   ]
+  },
+  {
+   "name": "The Ganges",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7192,
+    2928,
+    160,
+    160
+   ],
+   "region": "The Ganges",
+   "at": [
+    26.0,
+    81.8
+   ]
+  },
+  {
+   "name": "The Deccan",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7056,
+    3712,
+    160,
+    160
+   ],
+   "region": "The Deccan",
+   "at": [
+    17.0,
+    76.9
+   ]
+  },
+  {
+   "name": "Indochina",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7808,
+    3840,
+    160,
+    160
+   ],
+   "region": "Indochina",
+   "at": [
+    15.6,
+    104.0
+   ]
+  },
+  {
+   "name": "Java",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7968,
+    5952,
+    160,
+    160
+   ],
+   "region": "Java",
+   "water": true,
+   "at": [
+    -7.2,
+    109.7
+   ]
+  },
+  {
+   "name": "Southeastern Australia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    8984,
+    8232,
+    160,
+    160
+   ],
+   "region": "Southeastern Australia",
+   "at": [
+    -33.4,
+    146.3
+   ]
+  },
+  {
+   "name": "Mexico",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2112,
+    3352,
+    160,
+    160
+   ],
+   "region": "Mexico",
+   "at": [
+    21.1,
+    -101.1
+   ]
+  },
+  {
+   "name": "The Andes",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2888,
+    6480,
+    160,
+    160
+   ],
+   "region": "The Andes",
+   "at": [
+    -13.0,
+    -73.2
+   ]
+  },
+  {
+   "name": "Amazon basin",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    3192,
+    5832,
+    160,
+    160
+   ],
+   "region": "Amazon basin",
+   "at": [
+    -5.9,
+    -62.2
+   ]
+  },
+  {
+   "name": "The Pampas",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    3192,
+    8272,
+    160,
+    160
+   ],
+   "region": "The Pampas",
+   "at": [
+    -34.0,
+    -62.2
+   ]
+  },
+  {
+   "name": "Great Plains",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2168,
+    1904,
+    160,
+    160
+   ],
+   "region": "Great Plains",
+   "at": [
+    39.0,
+    -99.1
+   ]
+  },
+  {
+   "name": "Great Lakes",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2584,
+    1624,
+    160,
+    160
+   ],
+   "region": "Great Lakes",
+   "at": [
+    43.0,
+    -84.1
    ]
   }
  ],
@@ -120,6 +733,11 @@
     672,
     224,
     224
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.9,
+    32.8
    ]
   },
   {
@@ -130,6 +748,11 @@
     672,
     224,
     224
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.9,
+    30.7
    ]
   },
   {
@@ -140,6 +763,11 @@
     672,
     224,
     224
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.9,
+    35.1
    ]
   },
   {
@@ -150,6 +778,11 @@
     672,
     224,
     224
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    42.4,
+    23.5
    ]
   },
   {
@@ -160,6 +793,11 @@
     1472,
     224,
     224
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.0,
+    28.2
    ]
   },
   {
@@ -170,6 +808,11 @@
     1472,
     224,
     224
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.0,
+    30.4
    ]
   },
   {
@@ -180,6 +823,11 @@
     1088,
     224,
     224
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    38.1,
+    37.2
    ]
   },
   {
@@ -190,6 +838,267 @@
     672,
     224,
     224
+   ],
+   "region": "Central Italy",
+   "at": [
+    45.9,
+    9.2
+   ]
+  },
+  {
+   "name": "British Isles",
+   "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+   "cut": [
+    768,
+    656,
+    224,
+    224
+   ],
+   "region": "British Isles",
+   "at": [
+    52.5,
+    -1.8
+   ]
+  },
+  {
+   "name": "Northern France",
+   "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+   "cut": [
+    1176,
+    1464,
+    224,
+    224
+   ],
+   "region": "Northern France",
+   "at": [
+    49.0,
+    1.0
+   ]
+  },
+  {
+   "name": "The Alps",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    800,
+    536,
+    224,
+    224
+   ],
+   "region": "The Alps",
+   "at": [
+    46.5,
+    10.0
+   ]
+  },
+  {
+   "name": "Northern Italy",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    888,
+    928,
+    224,
+    224
+   ],
+   "region": "Northern Italy",
+   "at": [
+    44.8,
+    10.5
+   ]
+  },
+  {
+   "name": "Central Italy",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    1128,
+    1344,
+    224,
+    224
+   ],
+   "region": "Central Italy",
+   "at": [
+    43.0,
+    12.0
+   ]
+  },
+  {
+   "name": "Dalmatia and Bosnia",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    1776,
+    1112,
+    224,
+    224
+   ],
+   "region": "Dalmatia and Bosnia",
+   "at": [
+    44.0,
+    15.9
+   ]
+  },
+  {
+   "name": "Danube and Carpathians",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    536,
+    120,
+    224,
+    224
+   ],
+   "region": "Danube and Carpathians",
+   "at": [
+    44.8,
+    25.0
+   ]
+  },
+  {
+   "name": "Iberia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    4776,
+    1800,
+    224,
+    224
+   ],
+   "region": "Iberia",
+   "at": [
+    40.0,
+    -4.0
+   ]
+  },
+  {
+   "name": "The Nile",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5744,
+    2808,
+    224,
+    224
+   ],
+   "region": "The Nile",
+   "at": [
+    27.1,
+    30.8
+   ]
+  },
+  {
+   "name": "Korea and Japan",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    8520,
+    2112,
+    224,
+    224
+   ],
+   "region": "Korea and Japan",
+   "water": true,
+   "at": [
+    35.8,
+    130.8
+   ]
+  },
+  {
+   "name": "Mexico",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2080,
+    3320,
+    224,
+    224
+   ],
+   "region": "Mexico",
+   "at": [
+    21.1,
+    -101.1
+   ]
+  },
+  {
+   "name": "The Ganges",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7160,
+    2896,
+    224,
+    224
+   ],
+   "region": "The Ganges",
+   "at": [
+    26.0,
+    81.8
+   ]
+  },
+  {
+   "name": "Ethiopia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5968,
+    4312,
+    224,
+    224
+   ],
+   "region": "Ethiopia",
+   "at": [
+    10.0,
+    38.9
+   ]
+  },
+  {
+   "name": "Great Plains",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2136,
+    1872,
+    224,
+    224
+   ],
+   "region": "Great Plains",
+   "at": [
+    39.0,
+    -99.1
+   ]
+  },
+  {
+   "name": "Persia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    6328,
+    2360,
+    224,
+    224
+   ],
+   "region": "Persia",
+   "at": [
+    32.6,
+    51.8
+   ]
+  },
+  {
+   "name": "The Andes",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2856,
+    6448,
+    224,
+    224
+   ],
+   "region": "The Andes",
+   "at": [
+    -13.0,
+    -73.2
+   ]
+  },
+  {
+   "name": "Northern China",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7992,
+    2096,
+    224,
+    224
+   ],
+   "region": "Northern China",
+   "at": [
+    36.0,
+    111.7
    ]
   }
  ],
@@ -202,6 +1111,11 @@
     672,
     320,
     320
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.7,
+    33.1
    ]
   },
   {
@@ -212,6 +1126,11 @@
     1088,
     320,
     320
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    37.9,
+    33.1
    ]
   },
   {
@@ -222,6 +1141,11 @@
     672,
     320,
     320
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.7,
+    35.4
    ]
   },
   {
@@ -232,6 +1156,11 @@
     672,
     320,
     320
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.7,
+    37.5
    ]
   },
   {
@@ -242,6 +1171,11 @@
     672,
     320,
     320
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.7,
+    30.9
    ]
   },
   {
@@ -252,6 +1186,11 @@
     672,
     320,
     320
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    42.2,
+    23.8
    ]
   },
   {
@@ -262,6 +1201,192 @@
     1472,
     320,
     320
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    38.8,
+    28.4
+   ]
+  },
+  {
+   "name": "Iberia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    4728,
+    1752,
+    320,
+    320
+   ],
+   "region": "Iberia",
+   "at": [
+    40.0,
+    -4.0
+   ]
+  },
+  {
+   "name": "The Nile",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5696,
+    2760,
+    320,
+    320
+   ],
+   "region": "The Nile",
+   "at": [
+    27.1,
+    30.8
+   ]
+  },
+  {
+   "name": "Korea and Japan",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    8472,
+    2064,
+    320,
+    320
+   ],
+   "region": "Korea and Japan",
+   "water": true,
+   "at": [
+    35.8,
+    130.8
+   ]
+  },
+  {
+   "name": "Mexico",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2032,
+    3272,
+    320,
+    320
+   ],
+   "region": "Mexico",
+   "at": [
+    21.1,
+    -101.1
+   ]
+  },
+  {
+   "name": "The Ganges",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7112,
+    2848,
+    320,
+    320
+   ],
+   "region": "The Ganges",
+   "at": [
+    26.0,
+    81.8
+   ]
+  },
+  {
+   "name": "The Alps",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    752,
+    488,
+    320,
+    320
+   ],
+   "region": "The Alps",
+   "at": [
+    46.5,
+    10.0
+   ]
+  },
+  {
+   "name": "Ethiopia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5920,
+    4264,
+    320,
+    320
+   ],
+   "region": "Ethiopia",
+   "at": [
+    10.0,
+    38.9
+   ]
+  },
+  {
+   "name": "Great Plains",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2088,
+    1824,
+    320,
+    320
+   ],
+   "region": "Great Plains",
+   "at": [
+    39.0,
+    -99.1
+   ]
+  },
+  {
+   "name": "British Isles",
+   "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+   "cut": [
+    720,
+    608,
+    320,
+    320
+   ],
+   "region": "British Isles",
+   "at": [
+    52.5,
+    -1.8
+   ]
+  },
+  {
+   "name": "Persia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    6280,
+    2312,
+    320,
+    320
+   ],
+   "region": "Persia",
+   "at": [
+    32.6,
+    51.8
+   ]
+  },
+  {
+   "name": "The Andes",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2808,
+    6400,
+    320,
+    320
+   ],
+   "region": "The Andes",
+   "at": [
+    -13.0,
+    -73.2
+   ]
+  },
+  {
+   "name": "Northern China",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7944,
+    2048,
+    320,
+    320
+   ],
+   "region": "Northern China",
+   "at": [
+    36.0,
+    111.7
    ]
   }
  ],
@@ -274,6 +1399,11 @@
     672,
     480,
     480
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.4,
+    33.5
    ]
   },
   {
@@ -284,6 +1414,11 @@
     672,
     480,
     480
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.4,
+    31.4
    ]
   },
   {
@@ -294,6 +1429,11 @@
     672,
     480,
     480
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.4,
+    35.8
    ]
   },
   {
@@ -304,6 +1444,11 @@
     672,
     480,
     480
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.4,
+    38.0
    ]
   },
   {
@@ -314,6 +1459,11 @@
     672,
     480,
     480
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    41.9,
+    24.3
    ]
   },
   {
@@ -324,6 +1474,11 @@
     1472,
     480,
     480
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    38.4,
+    28.9
    ]
   },
   {
@@ -334,6 +1489,11 @@
     1472,
     480,
     480
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    35.9,
+    38.0
    ]
   },
   {
@@ -344,6 +1504,11 @@
     1088,
     480,
     480
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    37.6,
+    38.0
    ]
   },
   {
@@ -355,7 +1520,12 @@
     480,
     480
    ],
-   "water": true
+   "water": true,
+   "region": "Anatolia and Thrace",
+   "at": [
+    35.7,
+    33.7
+   ]
   },
   {
    "name": "Marmara and the Straits",
@@ -366,7 +1536,12 @@
     480,
     480
    ],
-   "water": true
+   "water": true,
+   "region": "Anatolia and Thrace",
+   "at": [
+    40.9,
+    27.7
+   ]
   },
   {
    "name": "Irish Sea",
@@ -377,7 +1552,12 @@
     480,
     480
    ],
-   "water": true
+   "water": true,
+   "region": "British Isles",
+   "at": [
+    52.6,
+    -4.5
+   ]
   },
   {
    "name": "Chalcidice and Thessaly",
@@ -388,7 +1568,12 @@
     480,
     480
    ],
-   "water": true
+   "water": true,
+   "region": "Greece",
+   "at": [
+    40.3,
+    23.5
+   ]
   },
   {
    "name": "Lesbos and the coast of Izmir",
@@ -399,7 +1584,12 @@
     480,
     480
    ],
-   "water": true
+   "water": true,
+   "region": "Anatolia and Thrace",
+   "at": [
+    38.8,
+    26.8
+   ]
   },
   {
    "name": "Euboea and Attica",
@@ -410,7 +1600,12 @@
     480,
     480
    ],
-   "water": true
+   "water": true,
+   "region": "Greece",
+   "at": [
+    38.3,
+    23.8
+   ]
   },
   {
    "name": "Dalmatian coast and islands",
@@ -421,7 +1616,12 @@
     480,
     480
    ],
-   "water": true
+   "water": true,
+   "region": "Dalmatia and Bosnia",
+   "at": [
+    43.3,
+    14.9
+   ]
   },
   {
    "name": "Tuscan coast and Elba",
@@ -432,7 +1632,570 @@
     480,
     480
    ],
-   "water": true
+   "water": true,
+   "region": "Central Italy",
+   "at": [
+    43.3,
+    9.5
+   ]
+  },
+  {
+   "name": "British Isles",
+   "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+   "cut": [
+    640,
+    528,
+    480,
+    480
+   ],
+   "region": "British Isles",
+   "at": [
+    52.5,
+    -1.8
+   ]
+  },
+  {
+   "name": "Northern France",
+   "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+   "cut": [
+    1048,
+    1336,
+    480,
+    480
+   ],
+   "region": "Northern France",
+   "at": [
+    49.0,
+    1.0
+   ]
+  },
+  {
+   "name": "The Alps",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    672,
+    408,
+    480,
+    480
+   ],
+   "region": "The Alps",
+   "at": [
+    46.5,
+    10.0
+   ]
+  },
+  {
+   "name": "Northern Italy",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    760,
+    800,
+    480,
+    480
+   ],
+   "region": "Northern Italy",
+   "at": [
+    44.8,
+    10.5
+   ]
+  },
+  {
+   "name": "Central Italy",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    1000,
+    1216,
+    480,
+    480
+   ],
+   "region": "Central Italy",
+   "at": [
+    43.0,
+    12.0
+   ]
+  },
+  {
+   "name": "Dalmatia and Bosnia",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    1520,
+    984,
+    480,
+    480
+   ],
+   "region": "Dalmatia and Bosnia",
+   "at": [
+    44.0,
+    15.1
+   ]
+  },
+  {
+   "name": "Danube and Carpathians",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    408,
+    0,
+    480,
+    480
+   ],
+   "region": "Danube and Carpathians",
+   "at": [
+    44.8,
+    25.0
+   ]
+  },
+  {
+   "name": "Greece",
+   "package": "8a809bbfec3f1c0bac3d336a504d1d206ad192bebdb4135eb3594e0c04775d23",
+   "cut": [
+    0,
+    1264,
+    480,
+    480
+   ],
+   "region": "Greece",
+   "water": true,
+   "at": [
+    39.3,
+    22.6
+   ]
+  },
+  {
+   "name": "Poland",
+   "package": "334e7f0385958c7593b5ca47374e9e592395527653727fcf9cacf329bdacc75f",
+   "cut": [
+    760,
+    760,
+    480,
+    480
+   ],
+   "region": "Poland",
+   "at": [
+    52.0,
+    20.0
+   ]
+  },
+  {
+   "name": "Iberia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    4648,
+    1672,
+    480,
+    480
+   ],
+   "region": "Iberia",
+   "at": [
+    40.0,
+    -4.0
+   ]
+  },
+  {
+   "name": "Scandinavia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5144,
+    472,
+    480,
+    480
+   ],
+   "region": "Scandinavia",
+   "at": [
+    60.1,
+    13.8
+   ]
+  },
+  {
+   "name": "Rus",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5808,
+    696,
+    480,
+    480
+   ],
+   "region": "Rus",
+   "at": [
+    55.6,
+    37.7
+   ]
+  },
+  {
+   "name": "Caucasus",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    6008,
+    1528,
+    480,
+    480
+   ],
+   "region": "Caucasus",
+   "at": [
+    42.1,
+    44.9
+   ]
+  },
+  {
+   "name": "Persia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    6200,
+    2232,
+    480,
+    480
+   ],
+   "region": "Persia",
+   "at": [
+    32.6,
+    51.8
+   ]
+  },
+  {
+   "name": "The Nile",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5616,
+    2680,
+    480,
+    480
+   ],
+   "region": "The Nile",
+   "at": [
+    27.1,
+    30.8
+   ]
+  },
+  {
+   "name": "Maghreb",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    4784,
+    2120,
+    480,
+    480
+   ],
+   "region": "Maghreb",
+   "at": [
+    34.0,
+    0.9
+   ]
+  },
+  {
+   "name": "Ethiopia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5840,
+    4184,
+    480,
+    480
+   ],
+   "region": "Ethiopia",
+   "at": [
+    10.0,
+    38.9
+   ]
+  },
+  {
+   "name": "The Niger",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    4672,
+    3864,
+    480,
+    480
+   ],
+   "region": "The Niger",
+   "at": [
+    13.5,
+    -3.2
+   ]
+  },
+  {
+   "name": "Congo basin",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5336,
+    5112,
+    480,
+    480
+   ],
+   "region": "Congo basin",
+   "at": [
+    0.1,
+    20.7
+   ]
+  },
+  {
+   "name": "East African lakes",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5704,
+    5304,
+    480,
+    480
+   ],
+   "region": "East African lakes",
+   "at": [
+    -2.0,
+    34.0
+   ]
+  },
+  {
+   "name": "Southern Africa",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5504,
+    7632,
+    480,
+    480
+   ],
+   "region": "Southern Africa",
+   "at": [
+    -28.0,
+    26.8
+   ]
+  },
+  {
+   "name": "Central Asian steppe",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    6648,
+    1464,
+    480,
+    480
+   ],
+   "region": "Central Asian steppe",
+   "at": [
+    43.0,
+    68.0
+   ]
+  },
+  {
+   "name": "Mongolia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7616,
+    1192,
+    480,
+    480
+   ],
+   "region": "Mongolia",
+   "at": [
+    47.1,
+    102.8
+   ]
+  },
+  {
+   "name": "Northern China",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7864,
+    1968,
+    480,
+    480
+   ],
+   "region": "Northern China",
+   "at": [
+    36.0,
+    111.7
+   ]
+  },
+  {
+   "name": "The Yangtze",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7864,
+    2432,
+    480,
+    480
+   ],
+   "region": "The Yangtze",
+   "at": [
+    30.1,
+    111.7
+   ]
+  },
+  {
+   "name": "Korea and Japan",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    8392,
+    1984,
+    480,
+    480
+   ],
+   "region": "Korea and Japan",
+   "water": true,
+   "at": [
+    35.8,
+    130.8
+   ]
+  },
+  {
+   "name": "The Ganges",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7032,
+    2768,
+    480,
+    480
+   ],
+   "region": "The Ganges",
+   "at": [
+    26.0,
+    81.8
+   ]
+  },
+  {
+   "name": "The Deccan",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    6896,
+    3552,
+    480,
+    480
+   ],
+   "region": "The Deccan",
+   "at": [
+    17.0,
+    76.9
+   ]
+  },
+  {
+   "name": "Indochina",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7648,
+    3680,
+    480,
+    480
+   ],
+   "region": "Indochina",
+   "at": [
+    15.6,
+    104.0
+   ]
+  },
+  {
+   "name": "Java",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7808,
+    5792,
+    480,
+    480
+   ],
+   "region": "Java",
+   "water": true,
+   "at": [
+    -7.2,
+    109.7
+   ]
+  },
+  {
+   "name": "Southeastern Australia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    8824,
+    8072,
+    480,
+    480
+   ],
+   "region": "Southeastern Australia",
+   "at": [
+    -33.4,
+    146.3
+   ]
+  },
+  {
+   "name": "Mexico",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    1952,
+    3192,
+    480,
+    480
+   ],
+   "region": "Mexico",
+   "at": [
+    21.1,
+    -101.1
+   ]
+  },
+  {
+   "name": "The Andes",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2728,
+    6320,
+    480,
+    480
+   ],
+   "region": "The Andes",
+   "at": [
+    -13.0,
+    -73.2
+   ]
+  },
+  {
+   "name": "Amazon basin",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    3032,
+    5672,
+    480,
+    480
+   ],
+   "region": "Amazon basin",
+   "at": [
+    -5.9,
+    -62.2
+   ]
+  },
+  {
+   "name": "The Pampas",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    3032,
+    8112,
+    480,
+    480
+   ],
+   "region": "The Pampas",
+   "at": [
+    -34.0,
+    -62.2
+   ]
+  },
+  {
+   "name": "Great Plains",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2008,
+    1744,
+    480,
+    480
+   ],
+   "region": "Great Plains",
+   "at": [
+    39.0,
+    -99.1
+   ]
+  },
+  {
+   "name": "Great Lakes",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2424,
+    1464,
+    480,
+    480
+   ],
+   "region": "Great Lakes",
+   "at": [
+    43.0,
+    -84.1
+   ]
   }
  ],
  "ffa50": [
@@ -445,7 +2208,12 @@
     768,
     768
    ],
-   "water": true
+   "water": true,
+   "region": "Northern Italy",
+   "at": [
+    42.9,
+    8.6
+   ]
   },
   {
    "name": "Aegean and Marmara",
@@ -456,7 +2224,12 @@
     768,
     768
    ],
-   "water": true
+   "water": true,
+   "region": "Anatolia and Thrace",
+   "at": [
+    40.3,
+    25.9
+   ]
   },
   {
    "name": "British Isles",
@@ -467,7 +2240,12 @@
     768,
     768
    ],
-   "water": true
+   "water": true,
+   "region": "British Isles",
+   "at": [
+    52.3,
+    -3.9
+   ]
   },
   {
    "name": "Central Anatolia",
@@ -477,6 +2255,192 @@
     600,
     768,
     768
+   ],
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.1,
+    33.9
+   ]
+  },
+  {
+   "name": "Iberia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    4504,
+    1528,
+    768,
+    768
+   ],
+   "region": "Iberia",
+   "at": [
+    40.0,
+    -4.0
+   ]
+  },
+  {
+   "name": "The Nile",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5472,
+    2536,
+    768,
+    768
+   ],
+   "region": "The Nile",
+   "at": [
+    27.1,
+    30.8
+   ]
+  },
+  {
+   "name": "Korea and Japan",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    8248,
+    1840,
+    768,
+    768
+   ],
+   "region": "Korea and Japan",
+   "water": true,
+   "at": [
+    35.8,
+    130.8
+   ]
+  },
+  {
+   "name": "Mexico",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    1808,
+    3048,
+    768,
+    768
+   ],
+   "region": "Mexico",
+   "at": [
+    21.1,
+    -101.1
+   ]
+  },
+  {
+   "name": "The Ganges",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    6888,
+    2624,
+    768,
+    768
+   ],
+   "region": "The Ganges",
+   "at": [
+    26.0,
+    81.8
+   ]
+  },
+  {
+   "name": "The Alps",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    528,
+    264,
+    768,
+    768
+   ],
+   "region": "The Alps",
+   "at": [
+    46.5,
+    10.0
+   ]
+  },
+  {
+   "name": "Ethiopia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5696,
+    4040,
+    768,
+    768
+   ],
+   "region": "Ethiopia",
+   "at": [
+    10.0,
+    38.9
+   ]
+  },
+  {
+   "name": "Great Plains",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    1864,
+    1600,
+    768,
+    768
+   ],
+   "region": "Great Plains",
+   "at": [
+    39.0,
+    -99.1
+   ]
+  },
+  {
+   "name": "British Isles",
+   "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+   "cut": [
+    496,
+    384,
+    768,
+    768
+   ],
+   "region": "British Isles",
+   "at": [
+    52.5,
+    -1.8
+   ]
+  },
+  {
+   "name": "Persia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    6056,
+    2088,
+    768,
+    768
+   ],
+   "region": "Persia",
+   "at": [
+    32.6,
+    51.8
+   ]
+  },
+  {
+   "name": "The Andes",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2584,
+    6176,
+    768,
+    768
+   ],
+   "region": "The Andes",
+   "at": [
+    -13.0,
+    -73.2
+   ]
+  },
+  {
+   "name": "Northern China",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7720,
+    1824,
+    768,
+    768
+   ],
+   "region": "Northern China",
+   "at": [
+    36.0,
+    111.7
    ]
   }
  ],
@@ -490,7 +2454,12 @@
     960,
     960
    ],
-   "wide": true
+   "wide": true,
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.4,
+    35.8
+   ]
   },
   {
    "name": "Taurus, Cyprus and Cilicia",
@@ -502,7 +2471,12 @@
     960
    ],
    "wide": true,
-   "water": true
+   "water": true,
+   "region": "Anatolia and Thrace",
+   "at": [
+    36.9,
+    35.0
+   ]
   },
   {
    "name": "Bithynia and the plateau's edge",
@@ -513,7 +2487,205 @@
     960,
     960
    ],
-   "wide": true
+   "wide": true,
+   "region": "Anatolia and Thrace",
+   "at": [
+    39.5,
+    29.6
+   ]
+  },
+  {
+   "name": "Iberia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    4408,
+    1432,
+    960,
+    960
+   ],
+   "region": "Iberia",
+   "wide": true,
+   "at": [
+    40.0,
+    -4.0
+   ]
+  },
+  {
+   "name": "The Nile",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5376,
+    2440,
+    960,
+    960
+   ],
+   "region": "The Nile",
+   "wide": true,
+   "at": [
+    27.1,
+    30.8
+   ]
+  },
+  {
+   "name": "Korea and Japan",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    8152,
+    1744,
+    960,
+    960
+   ],
+   "region": "Korea and Japan",
+   "water": true,
+   "wide": true,
+   "at": [
+    35.8,
+    130.8
+   ]
+  },
+  {
+   "name": "Mexico",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    1712,
+    2952,
+    960,
+    960
+   ],
+   "region": "Mexico",
+   "wide": true,
+   "at": [
+    21.1,
+    -101.1
+   ]
+  },
+  {
+   "name": "The Ganges",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    6792,
+    2528,
+    960,
+    960
+   ],
+   "region": "The Ganges",
+   "wide": true,
+   "at": [
+    26.0,
+    81.8
+   ]
+  },
+  {
+   "name": "The Alps",
+   "package": "9cfd5722c058015c4e615d6152b85a49bb072106afd5b78fb07ee9fc1c97a941",
+   "cut": [
+    432,
+    168,
+    960,
+    960
+   ],
+   "region": "The Alps",
+   "wide": true,
+   "at": [
+    46.5,
+    10.0
+   ]
+  },
+  {
+   "name": "Ethiopia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5600,
+    3944,
+    960,
+    960
+   ],
+   "region": "Ethiopia",
+   "wide": true,
+   "at": [
+    10.0,
+    38.9
+   ]
+  },
+  {
+   "name": "Great Plains",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    1768,
+    1504,
+    960,
+    960
+   ],
+   "region": "Great Plains",
+   "wide": true,
+   "at": [
+    39.0,
+    -99.1
+   ]
+  },
+  {
+   "name": "British Isles",
+   "package": "12d6a125be461ce72a75cd599ef8a39b9984f92e5c06d7247a574c2364528925",
+   "cut": [
+    400,
+    288,
+    960,
+    960
+   ],
+   "region": "British Isles",
+   "wide": true,
+   "at": [
+    52.5,
+    -1.8
+   ]
+  },
+  {
+   "name": "Persia",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    5960,
+    1992,
+    960,
+    960
+   ],
+   "region": "Persia",
+   "wide": true,
+   "at": [
+    32.6,
+    51.8
+   ]
+  },
+  {
+   "name": "The Andes",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    2488,
+    6080,
+    960,
+    960
+   ],
+   "region": "The Andes",
+   "wide": true,
+   "at": [
+    -13.0,
+    -73.2
+   ]
+  },
+  {
+   "name": "Northern China",
+   "package": "e083ab0c77cfad96dd01c6ecd28e08277ca513913ae256c3f9d5e31dc01e3b84",
+   "cut": [
+    7624,
+    1728,
+    960,
+    960
+   ],
+   "region": "Northern China",
+   "wide": true,
+   "at": [
+    36.0,
+    111.7
+   ]
   }
  ]
 }

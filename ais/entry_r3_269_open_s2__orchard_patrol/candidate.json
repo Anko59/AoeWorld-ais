@@ -7,12 +7,12 @@
  "parents": [
   "entry_r3_269__mill_patrol"
  ],
- "state": "active",
+ "state": "replaced",
  "decision_hz": 0.5,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "xhigh",
   "by": ""
  },
- "large_games": 11
+ "large_games": 55
 }

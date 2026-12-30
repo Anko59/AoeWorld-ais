@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_267_open_s3__marcher_harvest",
+ "name": "Marcher Harvest",
+ "idea": "Close Harvest that fortifies towns near an enemy with more towers, raises its army before the blow when a neighbour is close, and counts the tail of a raid it has lost sight of.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_274__close_harvest"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ },
+ "large_games": 10
+}

@@ -19,6 +19,10 @@ from pathlib import Path
 
 REPO = "Anko59/AoeWorld-ais"
 LIMIT = 24 << 20
+MAX_FAILURES = 3
+GAME_ERRORS = (RuntimeError, OSError, subprocess.SubprocessError)
+# A missing or malformed response from the fork can also lack a required field.
+UPLOAD_ERRORS = GAME_ERRORS + (json.JSONDecodeError, KeyError, TypeError, AttributeError)
 SAVE = re.compile(r"[0-9]{1,24}-start\.(json|save)")
 
 
@@ -69,26 +73,41 @@ class Branch:
         self.root = f"repos/{login}/AoeWorld-ais/git/"
         self.who = dict(name=login, email=f"{user['id']}+{login}@users.noreply.github.com")
         self.branch = "heads/lend-" + batch
+        self.refresh()
+
+    def refresh(self):
         previous = api(self.root + "ref/" + self.branch)
         self.head = previous["object"]["sha"] if previous else None
         previous_tree = api(self.root + "trees/" + self.head) if self.head else {}
         self.tree = previous_tree.get("sha")
         self.done = {e["path"] for e in previous_tree.get("tree", [])}
+        self.uncertain = False
 
     def send(self, name, data):
+        if not data:
+            raise ValueError("Empty recording")
         if len(data) > LIMIT:
             raise ValueError("Recording too large")
+        # A lost reply can hide a successful ref update. Reconcile before
+        # retrying or sending the next game, never force the branch.
+        if self.uncertain:
+            self.refresh()
+        if name in self.done:
+            return
         blob = api(self.root + "blobs", dict(encoding="base64", content=base64.b64encode(data).decode()))
         entry = dict(path=name, mode="100644", type="blob", sha=blob["sha"])
         tree = api(self.root + "trees", dict(tree=[entry], **({"base_tree": self.tree} if self.tree else {})))
         parent = self.head or api(f"repos/{REPO}/commits/main")["sha"]
         commit = api(self.root + "commits", dict(message=name, parents=[parent], tree=tree["sha"], author=self.who, committer=self.who))
+        self.uncertain = True
         if self.head:
             changed = api(self.root + "refs/" + self.branch, dict(sha=commit["sha"], force=False), "PATCH")
         else:
             changed = api(self.root + "refs", dict(ref="refs/" + self.branch, sha=commit["sha"]))
         self.head = changed["object"]["sha"]
         self.tree = tree["sha"]
+        self.done.add(name)
+        self.uncertain = False
         print("Sent", name, flush=True)
 
 
@@ -112,6 +131,21 @@ def play(slot, name, engine, stop, deadline):
         if process.returncode:
             raise RuntimeError(f"Unable to play {name}")
     return (folder / ".work/return.gz").read_bytes()
+
+
+def upload(branch, name, data, stop, deadline):
+    for attempt in range(3):
+        if stop.is_set() or time.monotonic() >= deadline:
+            return False
+        try:
+            branch.send(name, data)
+            return True
+        except UPLOAD_ERRORS as error:
+            delay = attempt + 1
+            if attempt == 2 or time.monotonic() + delay >= deadline:
+                raise RuntimeError(f"upload failed ({type(error).__name__})") from error
+            if stop.wait(delay):
+                return False
 
 
 def main():
@@ -138,7 +172,11 @@ def main():
     if not re.fullmatch("[0-9a-f]{16}", batch) or any(not re.fullmatch(f"lend-{batch}-[0-9]+-[0-9]+", name)
                                                       or spec["id"] != name for name, spec in plan["games"].items()):
         raise SystemExit("Invalid game list")
-    branch = Branch(batch)
+    try:
+        branch = Branch(batch)
+    except UPLOAD_ERRORS as error:
+        raise SystemExit("Cannot read the lending branch. Check GitHub access and the network.") from error
+    failures = 0
     # No exclusive claim. Another machine can finish any interrupted game, even during a pause.
     todo = list(set(plan["games"]) - branch.done)
     random.shuffle(todo)
@@ -156,11 +194,17 @@ def main():
                     slots.append(slot)
                     try:
                         data = future.result()
-                    except (RuntimeError, OSError, subprocess.SubprocessError) as error:
-                        print(f"Skipping {name}: {error}", file=sys.stderr, flush=True)
-                        continue
-                    if data and not stop.is_set():
-                        branch.send(name, data)
+                        if data is None or not upload(branch, name, data, stop, deadline):
+                            return
+                    except GAME_ERRORS + (ValueError,) as error:
+                        reason = " ".join(str(error).splitlines())[:300]
+                        print(f"Skipping {name}: {reason}", file=sys.stderr, flush=True)
+                        failures += 1
+                        if failures >= MAX_FAILURES:
+                            raise SystemExit(f"Stopping after {failures} consecutive failures. "
+                                             "Check Docker, Landlock and GitHub access.")
+                    else:
+                        failures = 0
         finally:
             stop.set()
 

@@ -7,12 +7,12 @@
  "parents": [
   "entry_r3_270__royal_progress"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 0.5,
  "author": {
   "model": "claude-haiku-5-5",
   "effort": "high",
   "by": ""
  },
- "large_games": 5
+ "large_games": 24
 }

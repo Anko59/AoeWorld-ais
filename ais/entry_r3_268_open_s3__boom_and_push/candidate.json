@@ -5,12 +5,12 @@
  "family": "entry_r3_268_open_s3__boom_and_push",
  "kind": "open",
  "parents": [],
- "state": "dropped",
+ "state": "replaced",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-haiku-5-5",
   "effort": "high",
   "by": ""
  },
- "large_games": 3
+ "large_games": 5
 }

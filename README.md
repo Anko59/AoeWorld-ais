@@ -56,6 +56,8 @@ On macOS start Colima first. Allow about 4 GB of memory per core while the progr
 
 This runs up to two games at once for up to four hours. Press Ctrl-C to stop sooner. No game is locked
 to your computer. Workers take the list in random order and the league counts each game once.
+A failed game is skipped. The worker retries a failed upload twice unless the recording is too large
+or time is up. Other workers can still play a skipped game. After three failures in a row the worker stops.
 Update before another session. One list contains up to 50 games and works while the owner is playing.
 
 The host uses gh to publish each result and recording on a public lend- branch of your fork.
