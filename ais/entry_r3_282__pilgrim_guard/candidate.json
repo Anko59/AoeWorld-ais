@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_282__pilgrim_guard",
+ "name": "Pilgrim Guard",
+ "idea": "Use a Monastery to reach Imperial. Send a pair of Monks to exposed enemy work sites and a collector for relics. In battle, give each Monk a different target and let him heal the line between conversions. Choose infantry by future rank and available gold. Defend the court with local reserves.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_279__saw_and_bolt"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ },
+ "large_games": 2
+}
