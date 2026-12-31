@@ -268,3 +268,15 @@ fn resource_snapshot_pages_accumulate_and_a_new_snapshot_clears_old_amounts() {
     }));
     assert!(world.amounts.is_empty());
 }
+
+#[test]
+fn a_price_is_within_reach_when_the_stock_and_a_minute_of_harvest_bring_it() {
+    let mut state = player(0, aoe_protocol::Age::Castle);
+    state.recent_deliveries = [0, 0, 10, 0];
+    let mut cost = state.stockpile;
+    let economy = crate::Economy { state };
+    cost.gold += 10;
+    assert!(economy.within_reach(cost) && !economy.can_afford(cost));
+    cost.gold += 1;
+    assert!(!economy.within_reach(cost));
+}

@@ -123,9 +123,8 @@ impl Civilisation {
 
     pub fn tech_cost(&self, tech: Tech, researched: &[Tech]) -> Stockpile {
         let native = native_tech(tech);
-        let base = self
-            .rules
-            .tech(native)
+        let base = Catalogue(Some(&self.rules))
+            .technology(native)
             .map_or_else(|| native_stock(tech_cost(tech)), |row| row.cost);
         stock(
             self.rules

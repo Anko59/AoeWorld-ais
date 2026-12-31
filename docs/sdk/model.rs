@@ -186,6 +186,20 @@ impl Economy {
         let s = self.state.stockpile;
         s.food >= cost.food && s.wood >= cost.wood && s.gold >= cost.gold && s.stone >= cost.stone
     }
+    /// Whether the stockpile and a minute of harvest like the last bring
+    /// `cost`: only then is it worth keeping from everything else.
+    pub fn within_reach(&self, cost: Stockpile) -> bool {
+        let (s, flow) = (self.state.stockpile, self.state.recent_deliveries);
+        [
+            (cost.food, s.food),
+            (cost.wood, s.wood),
+            (cost.gold, s.gold),
+            (cost.stone, s.stone),
+        ]
+        .into_iter()
+        .zip(flow)
+        .all(|((cost, have), flow)| u64::from(cost) <= u64::from(have) + flow)
+    }
 }
 
 /// A gatherable node on the map, known to the slot because its tile has been

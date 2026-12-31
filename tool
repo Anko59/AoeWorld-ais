@@ -82,7 +82,7 @@ doctor() {
     else say "to come: \`./tool start\` fetches the tournament's image, about 1 GB"; fi
   fi
   if [ -s $WORK/civilisations.json ]; then say "ok: the civilisations of the game"
-  else say "note: without the private file of civilisations every realm plays the same general one. The tool works all the same."; fi
+  else say "note: without the private file of civilisations your practice gives every realm the same general one, and you cannot play counted games (worker)."; fi
   if [ $WRONG = 0 ]; then say "ALL GOOD."; else say "Repair the first PROBLEM, then run ./tool doctor again."; fi
   return $WRONG
 }
@@ -186,12 +186,13 @@ watch() {
   [ -n "$tag" ] || {
     [ "${ENGINE#"$made"}" != "$ENGINE" ] || { say "PROBLEM: this game was played on an older version, whose image is gone. Play a new one: only its own version can show it."; return 1; }
     say "PROBLEM: the tournament's image is not here. Repair it with: ./tool start"; return 1; }
-  set --  # the art, as docker's words
+  set --  # the civilisations and the art, as docker's words
+  [ ! -s "$WORK/civilisations.json" ] || [ -L "$WORK/civilisations.json" ] || set -- -v "$HERE/$WORK/civilisations.json:/civilisations.json:ro"
   case "$ART" in "" | /*) ;; *) ART=$FROM/$ART ;; esac
   if [ -n "$ART" ]; then
     [ ! -d "$ART/local-assets" ] || ART=$ART/local-assets
     [ -d "$ART/packs" ] || { say "PROBLEM: $ART has no folder packs: that is not the game's art."; return 1; }
-    set -- -v "$(cd "$ART" && pwd -P):/league/watch/local-assets:ro"
+    set -- "$@" -v "$(cd "$ART" && pwd -P):/league/watch/local-assets:ro"
   fi
   docker rm -f $NAME-watch >/dev/null 2>&1
   trap 'docker rm -f $NAME-watch >/dev/null 2>&1; say "Stopped."; exit 0' INT TERM HUP

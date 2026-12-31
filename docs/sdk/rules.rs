@@ -135,9 +135,8 @@ pub fn unit_train_seconds(kind: UnitKind) -> u32 {
 /// What researching a technology costs.
 pub fn tech_cost(tech: Tech) -> Stockpile {
     let native = native_tech(tech);
-    sim::TECH_RULES
-        .iter()
-        .find(|rules| rules.tech == native)
+    sim::civilisation::Catalogue(None)
+        .technology(native)
         .map(|rules| stock(rules.cost))
         .unwrap_or_default()
 }

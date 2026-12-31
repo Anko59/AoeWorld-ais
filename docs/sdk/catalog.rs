@@ -86,6 +86,10 @@ impl Ground {
         i16::from_le_bytes(self.height)
     }
 
+    pub(crate) fn land_edge(self, next: Self) -> bool {
+        self.passable() && next.passable() && self.height().abs_diff(next.height()) <= 1
+    }
+
     pub(crate) fn water(self) -> bool {
         self.flags & Self::WATER != 0
     }
@@ -291,9 +295,7 @@ impl ResourceCatalog {
     /// The public physical step rule, including cliff ledges between tiles.
     pub(crate) fn land_edge(&self, from: TileCoord, to: TileCoord) -> bool {
         match (self.ground_at(from), self.ground_at(to)) {
-            (Some(a), Some(b)) if a.passable() && b.passable() => {
-                a.height().abs_diff(b.height()) <= 1
-            }
+            (Some(a), Some(b)) => a.land_edge(b),
             _ => false,
         }
     }

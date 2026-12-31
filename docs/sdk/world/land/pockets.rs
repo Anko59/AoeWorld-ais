@@ -3,10 +3,9 @@
 //! `land_reachable` leaves buildings and trees out, because an army's road
 //! goes round them. Here they count: a yard between houses, or between a house
 //! and a wood, keeps whoever stands in it.
-use super::{KnownLand, TileHasher};
+use super::{TileHasher, ground::WalkGround};
 use crate::{BuildingKind, UnitKind, World};
 use aoe_core::{EntityId, TileCoord, TileRect};
-use aoe_map::RegionGround;
 use aoe_protocol::ConstructionState;
 use std::{
     cmp::Reverse,
@@ -35,6 +34,7 @@ enum Step {
 
 struct Footing<'a> {
     world: &'a World,
+    ground: WalkGround<'a>,
     /// How far a walk leads away from its start before the ground counts as
     /// open. Kept walks use size alone, which no start changes.
     reach: i32,
@@ -68,6 +68,7 @@ impl<'a> Footing<'a> {
         }
         Self {
             world,
+            ground: WalkGround::default(),
             reach: OPEN_REACH,
             memo: Walked {
                 taken,
@@ -92,16 +93,10 @@ impl<'a> Footing<'a> {
     }
 
     fn step(&mut self, from: TileCoord, to: TileCoord) -> Step {
-        let world = self.world;
-        if !world.in_bounds(to) {
-            return Step::Shut;
-        }
-        if !world.land_known(to) {
-            let shut = world.fog.explored_exactly(to) && world.passable(to) == Some(false);
-            return if shut { Step::Shut } else { Step::Unknown };
-        }
-        if world.map_hash.is_some() && !KnownLand(world).edge_clear(from, to) {
-            return Step::Shut;
+        match self.ground.step(self.world, from, to) {
+            None => return Step::Unknown,
+            Some(false) => return Step::Shut,
+            Some(true) => {}
         }
         match self.standing(to) {
             None => Step::Clear,
@@ -382,6 +377,7 @@ impl World {
                 return Some(Builders {
                     footing: Footing {
                         world: self,
+                        ground: WalkGround::default(),
                         reach: i32::MAX,
                         memo: turn.walked,
                     },
@@ -391,6 +387,7 @@ impl World {
             }
             Some(turn) => Footing {
                 world: self,
+                ground: WalkGround::default(),
                 reach: i32::MAX,
                 memo: turn.walked,
             },

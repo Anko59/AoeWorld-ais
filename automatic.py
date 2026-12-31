@@ -1,6 +1,8 @@
 """The same fitness, starts and posterior as the league. Only the choice of games changes."""
 import collections
+import hashlib
 import random
+from pathlib import Path
 
 if __package__:
     from ... import pick
@@ -9,8 +11,13 @@ else:
 
 TOP, CONFIDENCE, CLOSE = 10, 0.90, 30
 POINTS = 1000
-OLD_WEIGHT = 0.25
 BATCH, LANES = 50, 6
+
+
+def code():
+    """What draws the games, this file and the picker. The laptop rebuilds every draw with its own, so a kit is
+    played only by the same."""
+    return hashlib.sha256(Path(__file__).read_bytes() + Path(pick.__file__).read_bytes()).hexdigest()
 
 
 def combine(*groups):
@@ -47,7 +54,7 @@ def questions(estimate, draws, active, fresh):
 
 def assess(data, rows):
     active = sorted(data["families"])
-    current = [g for g in rows if g.get("engine") == data["revision"]]
+    current = [g for g in rows if g.get("engine") == data["revision"] and pick.civilised(g)]
     # Scale the old likelihood, including the shared start correction, before the
     # usual setting error and the prior are applied. Never alter a fitness score.
     names = sorted(set(active).union(*(g["seats"] for g in rows)) - {pick.STRANGER})
@@ -59,7 +66,7 @@ def assess(data, rows):
     settings = {k: (*v[:3], 0) if k.startswith("ffa20-") and not pick.saved(k) else v
                 for k, v in data["settings"].items()}
     model = pick.Estimate(rows, names, settings=settings,
-                          weight=lambda g: 1 if g.get("engine") == data["revision"] else OLD_WEIGHT)
+                          weight=lambda g: pick.weight(g) if g.get("engine") == data["revision"] else pick.OLD_WEIGHT)
     draws = model.draws()
     fresh = {n for g in current for n in g["seats"]}
     pairs, rivals = questions(model, draws, active, fresh)

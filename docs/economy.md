@@ -32,6 +32,16 @@ without builders start stone bridges. Changing builders and repairing a
 bridge preserve the material. Both cost 25 wood and 5 stone per water tile
 and have 1,200 HP. Use the F6 Roads & bridges layer to inspect crossings.
 
+## Technology prices
+
+A technology costs the source's price in the Dark and Feudal Ages, four times
+it in the Castle Age and twelve times it in the Imperial Age, whatever the size
+of the realm. Age advances, Spies and research times are unchanged. The one
+rule is `TechRules::priced`, which every row of the `Catalogue` passes. A
+civilisation's discounts and the neighbour discount then apply to that price.
+The score still counts the source's price. A civilisation's technology whose
+effects the game does not apply is not offered.
+
 ## Production queue
 
 Clear a blocked training queue by adding housing or freeing an exit tile.
@@ -44,3 +54,9 @@ with the building ID and the entry ID from its production queue. Set `batch` to
 Garrison a Vassal in an owned Castle to build defences and roads. Leave
 some soldiers idle if you want the Vassal to recruit them. A Captain's
 soldiers and manually commanded units keep their orders.
+
+## Wildlife
+
+[Regional wildlife](assets/wildlife.md) varies with the habitat of each herd.
+Lead owned livestock with a move order. Villagers use bows to hunt game.
+The arrow deals damage on impact. Defensive quarry fights back.

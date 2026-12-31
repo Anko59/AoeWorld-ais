@@ -48,6 +48,9 @@ Earth (public domain) and a potential-biome map (CC BY-SA 4.0). The sources of e
 ## Lend your machine
 
 If the owner has added your GitHub login to the list, you can run ranked games without writing an AI.
+Counted games play the civilisations of the game. They need the private file of civilisations, from the owner,
+at `.work/civilisations.json`. Without it you cannot play counted games; practice still works, and says that it
+has no civilisations.
 Use a clean kit under your home folder with Python 3.9 or newer, Docker and a working GitHub fork.
 On macOS start Colima first. Allow about 4 GB of memory per core while the programs build.
 
@@ -61,18 +64,21 @@ or time is up. Other workers can still play a skipped game. After three failures
 Update before another session. One list contains up to 50 games and works while the owner is playing.
 
 The host uses gh to publish each result and recording on a public lend- branch of your fork.
-There is no pull request. The isolated games have no network, GitHub credentials or private civilisation file.
+There is no pull request. The isolated games have no network and no GitHub credentials. The AIs are compiled in a
+container without the file of civilisations, and no AI program can read it where it plays.
 The league checks one random game per group of ten and every game with your own AI before counting
 the group. A difference blocks the whole account and discards its pending results.
 
 ## League runners
 
-GitHub checks the public main branch twice an hour, on publication, and by hand. Up to six runners play twenty-realm
-games to settle the top ten. Each pair needs 90% confidence or a gap under 30 points. Membership needs 90% even
-at the boundary. A new engine discounts earlier games and each AI needs a fresh start. The last working kit plays
-while the next image builds. A busy queue takes priority. The draw leaves at least ten runners free.
-Games stop after 85 minutes so reports can upload before the job ends.
-They use the same offline kit and Landlock check as a guest. Only the decision and downloads use a read-only token.
+A workflow of the game's own repository, `Anko59/AoeWorld`, plays them on `dev`, by schedule and by hand. It takes this repository's kit at one commit, its image and
+its AIs. Up to six runners play twenty-realm games to settle the top ten. Each pair needs 90% confidence or a gap
+under 30 points. Membership needs 90% even at the boundary. A new engine, and a game without civilisations,
+counts a quarter; each AI needs a fresh start. The last working kit plays while the next image builds. A busy
+queue takes priority. The draw leaves at least ten runners free. Games stop after 85 minutes so reports can upload
+before the job ends.
+They use the same offline kit and Landlock check as a guest. One step downloads the private file of civilisations;
+it alone has the key, and no AI is compiled or run there. The file never enters a cache or an artifact.
 Each runner returns its reports and recordings as an artifact. The laptop checks one randomly chosen game from each
 group before accepting it. A mismatch discards the group and reports a bug. It has no effect on a guest account.
 When runners are unavailable the laptop keeps playing ranked games.

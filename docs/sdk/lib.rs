@@ -87,8 +87,8 @@ pub use orders::Order;
 pub use world::World;
 
 pub use aoe_core::{
-    ConquestEvent, ConquestKind, CrownState, EntityId, Formation, PlayerId, TileCoord, TileRect,
-    WorldPosition,
+    AnimalRole, ConquestEvent, ConquestKind, CrownState, EntityId, Formation, PlayerId, TileCoord,
+    TileRect, WorldPosition,
 };
 #[doc(hidden)]
 pub use aoe_core::{define_building_kinds, define_technology_kinds, define_unit_kinds};

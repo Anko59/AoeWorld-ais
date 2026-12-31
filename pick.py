@@ -48,6 +48,18 @@ KIN = 2  # seats of one family in a game, where there are enough families
 MOST_SEATS = 5  # of one AI in one game: more would mostly outlast each other
 UNLIKELY = 0.01  # an AI with a smaller chance to be among the best five gets no more games
 DRAWS = 400
+# Of one game under today's engine with civilisations, what one of an older engine or without them says.
+OLD_WEIGHT = 0.25
+
+
+def civilised(game):
+    """Whether every realm of it had a civilisation."""
+    civilisations = game.get("civilisations")
+    return bool(civilisations) and all(civilisations)
+
+
+def weight(game):
+    return 1 if civilised(game) else OLD_WEIGHT
 
 
 def worth(kind):

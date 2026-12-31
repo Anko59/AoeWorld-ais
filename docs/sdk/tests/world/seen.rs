@@ -117,6 +117,7 @@ async fn whole_game_views_match_a_full_scan_before_and_after_a_load() {
         late_game_percent: None,
         record_orders: false,
         human: false,
+        civilisations: None,
     };
     let mut game = HeadlessMatch::start(&plan).await.unwrap();
     for restored in [false, true] {

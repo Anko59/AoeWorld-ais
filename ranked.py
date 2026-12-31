@@ -68,8 +68,17 @@ def collect(folder, name, revision):
         (out / (name + ".json")).write_text(json.dumps(sample))
 
 
+def pinned():
+    """The one file of civilisations that counts, by its BLAKE3; the download refuses any other."""
+    return (Path(__file__).resolve().parents[4] / "gates/benchmark/civilisations.blake3").read_text().split()[0]
+
+
 def play(worker, engine):
     plan = json.loads(Path("ranked.json").read_text())
+    plan["catalogue"] = plan.get("data", {}).get("catalogue")
+    if plan["catalogue"] != pinned():
+        raise SystemExit("The kit's civilisations are not the ones pinned here")
+    private = worker.catalogue()
     scores = []
     names = assigned(plan, engine, os.environ["BATCH"], False, int(os.environ["LANE"]))
     Path("upcoming.json").write_text(json.dumps(plan))
@@ -91,16 +100,17 @@ def play(worker, engine):
             with tempfile.TemporaryDirectory() as folder:
                 place = (Path(folder), "aoe-ranked-" + secrets.token_hex(8))
                 try:
-                    data = worker.play(place, name, engine, stop, deadline)
+                    data = worker.play(place, name, engine, stop, deadline, private)
                 except (RuntimeError, OSError, subprocess.SubprocessError) as error:
-                    print(error, file=sys.stderr, flush=True)
+                    # A public log: the class and the step, never the words of an error.
+                    print(f"{name} failed: {getattr(error, 'where', type(error).__name__ + ' on the host')}", file=sys.stderr, flush=True)
                     if name not in retried:
                         retried.add(name)
                         todo.append(name)
                     continue
                 if data and len(data) <= worker.LIMIT:
                     score = json.loads((place[0] / ".work/score.json").read_text())
-                    if score["id"] != name or len(score["fitness"]) != 20:
+                    if score["id"] != name or len(score["fitness"]) != 20 or not all(score["civilisations"]):
                         raise ValueError("Mismatched fitness")
                     (out / name).write_bytes(data)
                     scores.append(score)

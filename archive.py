@@ -16,15 +16,19 @@ else:
     import ranked
     import worker
 
-API = f"repos/{worker.REPO}/actions"
-WORKFLOW = API + "/workflows/ranked.yml"
-EVENTS = ("push", "workflow_dispatch", "schedule")
+# The games are played by the workflow of the game's own repository on `dev`: only it has the private file.
+# The kit and its image come from the public repository of the AIs.
+HOME, BRANCH, PATH = "Anko59/AoeWorld", "dev", ".github/workflows/ranked-games.yml"
+API = f"repos/{HOME}/actions"
+WORKFLOW = API + "/workflows/ranked-games.yml"
+EVENTS = ("workflow_dispatch", "schedule")
+EMPTY = 1024  # bytes: an artifact smaller than this holds no draw
 LIMIT = 256 << 20  # 90 days of hourly 50-game draws including twenty public seat IDs per game
 
 
 def source(run):
-    return (run["head_repository"]["full_name"] == worker.REPO and run["head_branch"] == "main"
-            and run["path"] == ".github/workflows/ranked.yml" and run["event"] in EVENTS)
+    return (run["head_repository"]["full_name"] == HOME and run["head_branch"] == BRANCH
+            and run["path"] == PATH and run["event"] in EVENTS)
 
 
 def trusted(run):
@@ -34,7 +38,8 @@ def trusted(run):
 def recent():
     page = 1
     while True:
-        runs = worker.api(f"{WORKFLOW}/runs?branch=main&status=completed&per_page=100&page={page}")["workflow_runs"]
+        found = worker.api(f"{WORKFLOW}/runs?branch={BRANCH}&status=completed&per_page=100&page={page}")
+        runs = found["workflow_runs"] if found else []  # before the workflow is on `dev`
         yield from (r for r in runs if trusted(r))
         if len(runs) < 100:
             break
@@ -66,34 +71,61 @@ def score_rows(decision, files):
         scores = read(files[f"scores-{lane}"], "scores.json")
         for score in scores:
             name = score["id"]
-            if name not in assigned or len(score["fitness"]) != 20:
+            if name not in assigned or len(score["fitness"]) != 20 or len(score["civilisations"]) != 20 or not all(score["civilisations"]):
                 raise ValueError("Score from a different game")
             game = decision["games"][name]
             yield dict(id=name, seats=game["seats"], series=game["series"], stage=game["stage"],
                        planned=game["minutes"], wide=bool(game["arena"].get("wide")), arena=game["arena"]["name"],
                        engine=decision["revision"], ended=score["ended"], fitness=score["fitness"],
-                       finished_at=score["finished_at"], no_pacts=not game["pacts"])
+                       finished_at=score["finished_at"], no_pacts=not game["pacts"], civilisations=score["civilisations"])
 
 
 def previous():
-    for run in recent():
-        files = artifacts(run)
-        if "decision" not in files:
-            continue
-        decision = read(files["decision"], "decision.json")
-        return decision, list(score_rows(decision, files))
-    return {}, []
+    page = 1
+    while True:
+        rows = worker.api(f"{API}/artifacts?name=decision&per_page=100&page={page}")["artifacts"]  # newest first
+        for row in rows:
+            # An idle run's decision is empty, a few bytes: told from a draw without another request.
+            if row["expired"] or row["size_in_bytes"] < EMPTY or row["workflow_run"]["head_branch"] != BRANCH:
+                continue
+            run = worker.api(f"{API}/runs/{int(row['workflow_run']['id'])}")
+            if not trusted(run):
+                continue
+            files = artifacts(run)
+            decision = read(files["decision"], "decision.json") if "decision" in files else {}
+            if "lanes" in decision:
+                return decision, list(score_rows(decision, files))
+        if len(rows) < 100:
+            return {}, []
+        page += 1
+
+
+def idle(why):
+    Path("decision.json").write_text("{}")
+    with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+        print("kit=", "lanes=[]", "batch=", sep="\n", file=out)
+    print(why)
 
 
 def choose():
-    last, results = previous()
     data = json.loads(Path("automatic.json").read_text()) if Path("automatic.json").exists() else None
+    repository = os.environ.get("GITHUB_REPOSITORY", HOME)
+    if repository != HOME:
+        return idle(f"These games play the civilisations: {HOME} plays them.")
+    if not (data and data.get("catalogue")):
+        return idle("The kit does not yet play the civilisations.")
+    last, results = previous()
     arenas = json.loads(Path("arenas.json").read_text())
-    sha = os.environ["GITHUB_SHA"]
+    # The kit's commit: in the public repository its own, else the one that was checked out.
+    sha = os.environ.get("KIT_SHA") or os.environ["GITHUB_SHA"]
     if not data or not ranked.available(worker, data["engine"]):
         if not last or not ranked.available(worker, last["engine"]):
             raise RuntimeError("No matching image yet")
         data, arenas, sha = last["data"], last["arenas"], last["kit"]
+    if data.get("draw") != automatic.code():
+        return idle("The kit's draw is made by other code than this one: the league has to install dev and publish.")
+    if data.get("catalogue") != ranked.pinned():
+        return idle("The kit's civilisations are not the ones pinned here: the league has to publish.")
     if not re.fullmatch("[0-9a-f]{40}", sha):
         raise ValueError("Invalid kit commit")
     excluded = set(data.get("rejected", []))
