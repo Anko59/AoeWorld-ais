@@ -7,12 +7,12 @@
  "parents": [
   "entry_r3_232__ashwood_levy"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 1.25,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "low",
   "by": ""
  },
- "large_games": 0
+ "large_games": 6
 }

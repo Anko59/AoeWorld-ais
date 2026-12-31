@@ -7,12 +7,12 @@
  "parents": [
   "entry_r3_280_open_s3__gold_standard"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 0.5,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "xhigh",
   "by": ""
  },
- "large_games": 1
+ "large_games": 11
 }

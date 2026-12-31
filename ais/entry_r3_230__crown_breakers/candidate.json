@@ -7,12 +7,12 @@
  "parents": [
   "entry_r3_171__border_bowmen"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 0.5,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "low",
   "by": ""
  },
- "large_games": 0
+ "large_games": 1
 }

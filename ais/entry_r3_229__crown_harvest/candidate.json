@@ -7,12 +7,12 @@
  "parents": [
   "r3_163_a_better_beachhead_tide_more"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "low",
   "by": ""
  },
- "large_games": 1
+ "large_games": 4
 }

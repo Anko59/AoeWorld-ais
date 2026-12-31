@@ -1,0 +1,38 @@
+use super::{near, middle};
+use aoe_sdk::{TileCoord, TileRect};
+
+#[derive(Default)]
+pub struct Districts {
+    buildings: Vec<(TileCoord, TileRect, bool)>,
+    padding: i32,
+}
+impl Districts {
+    pub fn record(&mut self, area: TileRect, ours: bool) {
+        let span = area.width().max(area.height());
+        self.padding = self.padding.max((span + 1) / 2);
+        self.buildings.push((middle(area), area, ours));
+    }
+
+    pub fn finish(&mut self) {
+        self.buildings.sort_unstable_by_key(|b| b.0.x);
+    }
+
+    fn columns(&self, x: i32, r: i32) -> &[(TileCoord, TileRect, bool)] {
+        let lo = self.buildings.partition_point(|b| b.0.x < x - r);
+        let hi = self.buildings.partition_point(|b| b.0.x <= x + r);
+        &self.buildings[lo..hi]
+    }
+
+    pub fn close_to_home(&self, t: TileCoord, radius: i32) -> bool {
+        self.columns(t.x, radius).iter().any(|b| b.2 && near(b.0, t, radius))
+    }
+
+    pub fn obstacles(&self, tile: TileCoord, radius: i32) -> Vec<TileRect> {
+        let d = radius + self.padding;
+        self.columns(tile.x, d)
+            .iter()
+            .filter(|b| (b.0.y - tile.y).abs() <= d)
+            .map(|b| b.1)
+            .collect()
+    }
+}

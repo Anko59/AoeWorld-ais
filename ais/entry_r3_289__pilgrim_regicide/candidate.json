@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_289__pilgrim_regicide",
+ "name": "Pilgrim Regicide",
+ "idea": "A King killed outdoors hands over his whole kingdom: the scout looks into the neighbours' yards first and a small company runs for an exposed King. Economy, Monks and campaigns are Pilgrim Guard's.",
+ "family": "entry_r3_279__saw_and_bolt",
+ "kind": "open",
+ "parents": [
+  "entry_r3_282__pilgrim_guard",
+  "entry_r3_286__regicide"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ },
+ "large_games": 1
+}

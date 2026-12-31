@@ -3,181 +3,169 @@
   "id": "entry_r3_282__pilgrim_guard",
   "name": "Pilgrim Guard",
   "written_on": "bfdaa12c5e07",
-  "rating": 1667
- },
- {
-  "id": "entry_r3_274_open_s2__iron_rain",
-  "name": "Iron Rain",
-  "written_on": "bfdaa12c5e07",
-  "rating": 1649
- },
- {
-  "id": "entry_r3_283__border_lancers",
-  "name": "Border Lancers",
-  "written_on": "bfdaa12c5e07",
-  "rating": 1616
- },
- {
-  "id": "entry_r3_282_open_s2__north_gate_pilgrims",
-  "name": "North Gate Pilgrims",
-  "written_on": "bfdaa12c5e07",
-  "rating": 1604
- },
- {
-  "id": "entry_r3_270__royal_progress",
-  "name": "Royal Progress",
-  "written_on": "ce54080755d1",
-  "rating": 1585
- },
- {
-  "id": "entry_r3_275_open_s3__roofs_first",
-  "name": "Roofs First",
-  "written_on": "bfdaa12c5e07",
-  "rating": 1581
- },
- {
-  "id": "entry_r3_286__regicide",
-  "name": "Regicide",
-  "written_on": "bfdaa12c5e07",
-  "rating": 1575
- },
- {
-  "id": "entry_r3_267_open_s3__marcher_harvest",
-  "name": "Marcher Harvest",
-  "written_on": "a30cca4cb367",
-  "rating": 1572
- },
- {
-  "id": "entry_r3_269__mill_patrol",
-  "name": "Mill Patrol",
-  "written_on": "ce54080755d1",
-  "rating": 1571
- },
- {
-  "id": "entry_r3_253__crown_breakers",
-  "name": "Crown Breakers",
-  "written_on": "ce54080755d1",
-  "rating": 1570
+  "rating": 1656
  },
  {
   "id": "entry_r3_280_open_s3__gold_standard",
   "name": "Gold Standard",
   "written_on": "bfdaa12c5e07",
-  "rating": 1570
+  "rating": 1643
  },
  {
-  "id": "entry_r3_251__crown_breakers",
-  "name": "Crown Breakers",
-  "written_on": "ce54080755d1",
-  "rating": 1568
- },
- {
-  "id": "entry_r3_284__powder_road",
-  "name": "Powder Road",
+  "id": "entry_r3_274_open_s2__iron_rain",
+  "name": "Iron Rain",
   "written_on": "bfdaa12c5e07",
-  "rating": 1559
+  "rating": 1636
  },
  {
-  "id": "entry_r3_285__crossroads",
-  "name": "Crossroads",
+  "id": "entry_r3_282_open_s2__north_gate_pilgrims",
+  "name": "North Gate Pilgrims",
   "written_on": "bfdaa12c5e07",
-  "rating": 1555
+  "rating": 1627
  },
  {
-  "id": "entry_r3_278_open_s2__harvest_envoy_roofs_kept_ful",
-  "name": "Harvest Envoy, roofs kept full",
+  "id": "entry_r3_283__border_lancers",
+  "name": "Border Lancers",
   "written_on": "bfdaa12c5e07",
-  "rating": 1550
+  "rating": 1620
  },
  {
-  "id": "entry_r3_276_open_s3__third_yard",
-  "name": "Third Yard",
+  "id": "entry_r3_275_open_s3__roofs_first",
+  "name": "Roofs First",
   "written_on": "bfdaa12c5e07",
-  "rating": 1548
- },
- {
-  "id": "entry_r3_226__crown_breakers",
-  "name": "Crown Breakers",
-  "written_on": "ce54080755d1",
-  "rating": 1540
- },
- {
-  "id": "entry_r3_215__march_wardens",
-  "name": "March Wardens",
-  "written_on": "1206c0566985+746aa77f",
-  "rating": 1539
- },
- {
-  "id": "entry_r3_272_open_s2__harvest_envoy",
-  "name": "Harvest Envoy",
-  "written_on": "ce54080755d1",
-  "rating": 1538
- },
- {
-  "id": "entry_r3_232__ashwood_levy",
-  "name": "Ashwood Levy",
-  "written_on": "ce54080755d1",
-  "rating": 1535
- },
- {
-  "id": "entry_r3_273_open_s2__royal_granary",
-  "name": "Royal Granary",
-  "written_on": "a30cca4cb367",
-  "rating": 1535
+  "rating": 1616
  },
  {
   "id": "entry_r3_274_open_s3__iron_abbey",
   "name": "Iron Abbey",
   "written_on": "bfdaa12c5e07",
-  "rating": 1534
+  "rating": 1613
  },
  {
-  "id": "entry_r3_191__hedge_volley",
-  "name": "Hedge Volley",
-  "written_on": "1206c0566985+746aa77f",
-  "rating": 1530
- },
- {
-  "id": "entry_r3_267__gatekeeper_tide",
-  "name": "Gatekeeper Tide",
-  "written_on": "ce54080755d1",
-  "rating": 1529
- },
- {
-  "id": "entry_r3_278_open_s3__harvest_envoy_roofs_kept_ful",
-  "name": "Harvest Envoy, roofs kept full",
+  "id": "entry_r3_286__regicide",
+  "name": "Regicide",
   "written_on": "bfdaa12c5e07",
-  "rating": 1529
+  "rating": 1610
  },
  {
-  "id": "entry_r3_230__crown_breakers",
-  "name": "Crown Breakers",
-  "written_on": "ce54080755d1",
-  "rating": 1521
+  "id": "entry_r3_284__powder_road",
+  "name": "Powder Road",
+  "written_on": "bfdaa12c5e07",
+  "rating": 1596
  },
  {
-  "id": "entry_r3_228__crown_breakers",
+  "id": "entry_r3_270__royal_progress",
+  "name": "Royal Progress",
+  "written_on": "ce54080755d1",
+  "rating": 1591
+ },
+ {
+  "id": "entry_r3_251__crown_breakers",
   "name": "Crown Breakers",
   "written_on": "ce54080755d1",
-  "rating": 1520
+  "rating": 1589
+ },
+ {
+  "id": "entry_r3_267_open_s3__marcher_harvest",
+  "name": "Marcher Harvest",
+  "written_on": "a30cca4cb367",
+  "rating": 1580
+ },
+ {
+  "id": "entry_r3_269__mill_patrol",
+  "name": "Mill Patrol",
+  "written_on": "ce54080755d1",
+  "rating": 1578
+ },
+ {
+  "id": "entry_r3_289__pilgrim_regicide",
+  "name": "Pilgrim Regicide",
+  "written_on": "14490329199d",
+  "rating": 1574
+ },
+ {
+  "id": "entry_r3_253__crown_breakers",
+  "name": "Crown Breakers",
+  "written_on": "ce54080755d1",
+  "rating": 1574
+ },
+ {
+  "id": "entry_r3_272_open_s2__harvest_envoy",
+  "name": "Harvest Envoy",
+  "written_on": "ce54080755d1",
+  "rating": 1571
+ },
+ {
+  "id": "entry_r3_276_open_s3__third_yard",
+  "name": "Third Yard",
+  "written_on": "bfdaa12c5e07",
+  "rating": 1570
+ },
+ {
+  "id": "entry_r3_282_open_s3__harvest_guard",
+  "name": "Harvest Guard",
+  "written_on": "14490329199d",
+  "rating": 1568
  },
  {
   "id": "entry_r3_227__crown_breakers",
   "name": "Crown Breakers",
   "written_on": "ce54080755d1",
-  "rating": 1520
+  "rating": 1564
  },
  {
-  "id": "entry_r3_229__crown_harvest",
-  "name": "Crown Harvest",
+  "id": "entry_r3_191__hedge_volley",
+  "name": "Hedge Volley",
+  "written_on": "1206c0566985+746aa77f",
+  "rating": 1560
+ },
+ {
+  "id": "entry_r3_278_open_s2__harvest_envoy_roofs_kept_ful",
+  "name": "Harvest Envoy, roofs kept full",
+  "written_on": "bfdaa12c5e07",
+  "rating": 1556
+ },
+ {
+  "id": "entry_r3_215__march_wardens",
+  "name": "March Wardens",
+  "written_on": "1206c0566985+746aa77f",
+  "rating": 1546
+ },
+ {
+  "id": "entry_r3_250__first_keep",
+  "name": "First Keep",
   "written_on": "ce54080755d1",
-  "rating": 1517
+  "rating": 1545
+ },
+ {
+  "id": "entry_r3_233__crown_breakers",
+  "name": "Crown Breakers",
+  "written_on": "ce54080755d1",
+  "rating": 1545
+ },
+ {
+  "id": "entry_r3_278_open_s3__harvest_envoy_roofs_kept_ful",
+  "name": "Harvest Envoy, roofs kept full",
+  "written_on": "bfdaa12c5e07",
+  "rating": 1544
  },
  {
   "id": "entry_r3_252__gatebreakers",
   "name": "Gatebreakers",
   "written_on": "ce54080755d1",
-  "rating": 1505
+  "rating": 1542
+ },
+ {
+  "id": "entry_r3_287__beds_and_crowns",
+  "name": "Beds and Crowns",
+  "written_on": "bfdaa12c5e07",
+  "rating": 1538
+ },
+ {
+  "id": "entry_r3_228__crown_breakers",
+  "name": "Crown Breakers",
+  "written_on": "ce54080755d1",
+  "rating": 1530
  },
  {
   "id": "reference",

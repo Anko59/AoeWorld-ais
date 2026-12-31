@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_287__beds_and_crowns",
+ "name": "Beds and Crowns",
+ "idea": "Take kingdoms by killing Kings who stand outdoors, then outgrow the rest: Houses are paid before new land so no yard waits for a bed, the fourth to eighth town come sooner, idle Town Centers get the next food once two dozen men stand guard, and the late kingdom keeps growing past 800 Villagers.",
+ "family": "entry_r3_286__regicide",
+ "kind": "open",
+ "parents": [
+  "entry_r3_286__regicide"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ },
+ "large_games": 0
+}

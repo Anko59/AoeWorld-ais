@@ -1,0 +1,20 @@
+{
+ "id": "entry_r3_282_open_s3__harvest_guard",
+ "name": "Harvest Guard",
+ "idea": "Keep worker queues live through long upgrades, build groups of farms around new mills on cleared land, and price the next rank against the troops it will improve. Put a soldier inside exposed seats. Hold the occupation ring with one party while other teams clear it. Scout for exposed Kings and bring Monks on campaign.",
+ "family": "entry_r3_282_open_s2__north_gate_pilgrims",
+ "kind": "open",
+ "parents": [
+  "entry_r3_282_open_s2__north_gate_pilgrims",
+  "entry_r3_282__pilgrim_guard",
+  "entry_r3_279__saw_and_bolt"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ },
+ "large_games": 0
+}
