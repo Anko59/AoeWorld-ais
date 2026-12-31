@@ -7,7 +7,7 @@
  "parents": [
   "entry_r3_232__ashwood_levy"
  ],
- "state": "replaced",
+ "state": "active",
  "decision_hz": 1.25,
  "author": {
   "model": "gpt-6.3-astra",

@@ -2,13 +2,13 @@
  "id": "entry_r3_276__many_stewards",
  "name": "Many Stewards",
  "idea": "Orchard Patrol's village and campaigns, with one Steward for each hundred Villagers, fewer Mills, wood kept for the fields, and far work for idle hands so that the late economy does not collapse.",
- "family": "land grabber",
+ "family": "entry_r3_269_open_s2__orchard_patrol",
  "kind": "open",
  "parents": [
   "entry_r3_269_open_s2__orchard_patrol",
   "entry_r3_270_open_s2__royal_progress"
  ],
- "state": "replaced",
+ "state": "active",
  "decision_hz": 0.5,
  "author": {
   "model": "claude-opus-5-6",

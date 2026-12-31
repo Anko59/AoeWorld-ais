@@ -5,12 +5,12 @@
  "family": "land grabber",
  "kind": "scratch",
  "parents": [],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 0.5,
  "author": {
   "model": "claude-opus-5-6",
   "effort": "medium",
   "by": ""
  },
- "large_games": 31
+ "large_games": 42
 }

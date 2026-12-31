@@ -2,7 +2,7 @@
  "id": "entry_r3_272_open_s4__harvest_envoy",
  "name": "Harvest Envoy",
  "idea": "Royal Progress's land grab and travelling King, plus an arsenal that turns the late wood glut into food, gold, bows, skirmishers, knights and siege.",
- "family": "land grabber",
+ "family": "entry_r3_274__close_harvest",
  "kind": "open",
  "parents": [
   "entry_r3_270__royal_progress",

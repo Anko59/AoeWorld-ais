@@ -1,0 +1,20 @@
+{
+ "id": "entry_r3_267_open_s4__march_and_keep",
+ "name": "March and Keep",
+ "idea": "Saw and Bolt that marches early on a weakly held neighbour town, leaves spent land, and raises a first Castle beside the King's seat with manned walls.",
+ "family": "entry_r3_279__saw_and_bolt",
+ "kind": "open",
+ "parents": [
+  "entry_r3_279__saw_and_bolt",
+  "entry_r3_270_open_s4__royal_progress",
+  "entry_r3_271_open_s4__royal_keep"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "by": ""
+ },
+ "large_games": 0
+}

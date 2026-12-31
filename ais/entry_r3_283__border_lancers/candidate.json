@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_283__border_lancers",
+ "name": "Border Lancers",
+ "idea": "Raid exposed workers with the starting scout and a small mobile force. Found two nearby towns, then use Monks to turn defenders and siege units against their own capital. Protect the gains with filled Castles and funded repairs.",
+ "family": "entry_r3_283__border_lancers",
+ "kind": "open",
+ "parents": [
+  "entry_r3_279__saw_and_bolt",
+  "entry_r3_282__pilgrim_guard"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ },
+ "large_games": 0
+}

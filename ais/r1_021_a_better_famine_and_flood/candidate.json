@@ -2,7 +2,7 @@
  "id": "r1_021_a_better_famine_and_flood",
  "name": "Woodline recovery",
  "idea": "An archer host raids and follows with siege while the town expands. When wood income fails, it buys timber and shifts surplus gold miners to reachable trees, keeping farms and military production alive; expansion waits for stone instead of blocking other building.",
- "family": "feudal archers",
+ "family": "r1_013_a_better_feudal_archers_that",
  "kind": "improve",
  "parents": [
   "r1_013_a_better_feudal_archers_that"

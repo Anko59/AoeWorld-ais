@@ -2,7 +2,7 @@
  "id": "r3_041_a_better_harvest_ledger",
  "name": "Bastion Ledger",
  "idea": "Harvest Ledger's town also owes itself soldiers by the clock, and trains them before it pays for anything else when it falls far behind. Outnumbered bowmen go inside Town Centers and Castles, which come earlier and shoot far more arrows when manned. Hosts march only when they are big enough to come back and leave a quarter at home, conquered ground gets a new town, and unspent stock becomes more schools and soldiers. It should win because the parent died in the large games with three to twenty-eight soldiers at minute 35.",
- "family": "one deadly ball",
+ "family": "r2_024_a_better_harvest_guard_bad_s",
  "kind": "improve",
  "parents": [
   "r2_024_a_better_harvest_guard_bad_s"

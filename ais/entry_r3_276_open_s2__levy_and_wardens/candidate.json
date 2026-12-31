@@ -2,19 +2,19 @@
  "id": "entry_r3_276_open_s2__levy_and_wardens",
  "name": "Levy and Wardens",
  "idea": "Close Harvest's direct labour with an army owed by worth per Villager (the realms with the thinnest armies at minute 40 fell most often), Stewards who hold frontier towns to the last stone without employing anybody, a scout who counts the neighbours' defenders before any strike, and a defence that finishes the fights it starts.",
- "family": "land grabber",
+ "family": "entry_r3_274__close_harvest",
  "kind": "open",
  "parents": [
   "entry_r3_274__close_harvest",
   "entry_r3_270_open_s3__royal_progress",
   "entry_r3_271_open_s3__working_harvest"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 0.5,
  "author": {
   "model": "claude-opus-5-6",
   "effort": "medium",
   "by": ""
  },
- "large_games": 43
+ "large_games": 65
 }

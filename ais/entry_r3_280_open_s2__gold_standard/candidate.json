@@ -2,7 +2,7 @@
  "id": "entry_r3_280_open_s2__gold_standard",
  "name": "Gold Standard",
  "idea": "Scout in several directions when the forest runs out. Move crews to fresh districts and buy lumber with mine income. Rally the guard between towns, leave a Steward in a forward seat and track fleeing Kings to their next refuge.",
- "family": "land grabber",
+ "family": "entry_r3_280__gold_standard",
  "kind": "open",
  "parents": [
   "entry_r3_274__close_harvest"
@@ -14,5 +14,5 @@
   "effort": "xhigh",
   "by": ""
  },
- "large_games": 2
+ "large_games": 13
 }

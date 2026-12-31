@@ -2,13 +2,13 @@
  "id": "entry_r3_271_open_s3__working_harvest",
  "name": "Working Harvest",
  "idea": "Close Harvest with a cure for idle hands. Wishes for labour are cut to the working places the land still has; the rest goes to mines, quarries and fields, whose gold buys the wood that new fields cost. Trees felled in the fog are recognised as ghosts, far camps wait for their crew, wolves are fought at once and the town fights at its own gate.",
- "family": "land grabber",
+ "family": "entry_r3_274__close_harvest",
  "kind": "open",
  "parents": [
   "entry_r3_274__close_harvest",
   "entry_r3_277__wolfbane_harvest"
  ],
- "state": "replaced",
+ "state": "duplicate",
  "decision_hz": 0.5,
  "author": {
   "model": "claude-opus-5-6",

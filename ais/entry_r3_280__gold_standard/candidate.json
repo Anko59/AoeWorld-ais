@@ -2,17 +2,17 @@
  "id": "entry_r3_280__gold_standard",
  "name": "Gold Standard",
  "idea": "Use permanent gold mines to fund towns and replace scarce timber. Send crews to distant forests, settle by the camps, and fight for damaged seats with local troops and villagers. Switch to heavy cavalry when the sword line ends early.",
- "family": "land grabber",
+ "family": "entry_r3_280__gold_standard",
  "kind": "open",
  "parents": [
   "entry_r3_274__close_harvest"
  ],
- "state": "replaced",
+ "state": "active",
  "decision_hz": 0.5,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "xhigh",
   "by": ""
  },
- "large_games": 20
+ "large_games": 62
 }

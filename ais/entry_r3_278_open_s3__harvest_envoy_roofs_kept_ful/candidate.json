@@ -1,0 +1,20 @@
+{
+ "id": "entry_r3_278_open_s3__harvest_envoy_roofs_kept_ful",
+ "name": "Harvest Envoy, roofs kept full",
+ "idea": "Harvest Envoy's Royal Progress land grab, arsenal and idle-Villager fixes, plus Granary Progress's roof rule: a Steward's come-out order empties only the shelters we filled ourselves, and every shelter once in ninety seconds. Earlier sitting: a host is judged against the largest army of each realm seen in the last three minutes. New in this sitting: when food is under 100, a roof may empty against up to two raiders if our men near it are at least as many, so Villagers locked under roofs by a lingering raid go back to the farms before they starve.",
+ "family": "land grabber",
+ "kind": "open",
+ "parents": [
+  "entry_r3_272_open_s3__harvest_envoy",
+  "entry_r3_267_open_s2__granary_progress",
+  "entry_r3_278_open_s2__harvest_envoy_roofs_kept_ful"
+ ],
+ "state": "active",
+ "decision_hz": 2.0,
+ "author": {
+  "model": "claude-haiku-5-5",
+  "effort": "high",
+  "by": ""
+ },
+ "large_games": 2
+}

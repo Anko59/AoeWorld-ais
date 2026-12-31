@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_276_open_s2__hand_cart_kingdom",
+ "name": "Hand Cart Kingdom",
+ "idea": "Pilgrim Guard with the wood problem treated at its root: trade technologies that repay themselves within five minutes are saved for, idle food moves hands to the trees, and the first Castle gets its stone.",
+ "family": "entry_r3_279__saw_and_bolt",
+ "kind": "open",
+ "parents": [
+  "entry_r3_282__pilgrim_guard"
+ ],
+ "state": "duplicate",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ },
+ "large_games": 0
+}

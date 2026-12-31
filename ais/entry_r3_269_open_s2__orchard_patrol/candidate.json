@@ -2,12 +2,12 @@
  "id": "entry_r3_269_open_s2__orchard_patrol",
  "name": "Orchard Patrol",
  "idea": "Manage the first village directly and nurse a compact farming economy into a multi-town boom. Send the scout to interrupt a rival's harvest while training sword and ram columns to seize their crown.",
- "family": "land grabber",
+ "family": "entry_r3_269_open_s2__orchard_patrol",
  "kind": "open",
  "parents": [
   "entry_r3_269__mill_patrol"
  ],
- "state": "replaced",
+ "state": "dropped",
  "decision_hz": 0.5,
  "author": {
   "model": "gpt-6.3-astra",

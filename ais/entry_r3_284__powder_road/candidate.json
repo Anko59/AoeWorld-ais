@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_284__powder_road",
+ "name": "Powder Road",
+ "idea": "Found a close second town on a protected budget. Mine stone early for a defensive royal Castle and send Petard companies around the fighting to take seats in one attack. Follow up with swords, monks and siege.",
+ "family": "entry_r3_284__powder_road",
+ "kind": "open",
+ "parents": [
+  "entry_r3_282__pilgrim_guard"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ },
+ "large_games": 0
+}

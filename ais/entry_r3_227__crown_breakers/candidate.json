@@ -7,7 +7,7 @@
  "parents": [
   "entry_r3_220__orchard_outriders"
  ],
- "state": "replaced",
+ "state": "active",
  "decision_hz": 0.4,
  "author": {
   "model": "gpt-6.3-astra",

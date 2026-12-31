@@ -2,7 +2,7 @@
  "id": "entry_r3_271_open_s4__royal_keep",
  "name": "Royal Keep",
  "idea": "The King moves into a Castle early. Stone for it is mined from 48 Villagers on, walls are manned before a siege closes, and a King in a sound Castle waits for relief instead of riding through the enemy. Forestry, market, swords and bolts are those of Saw and Bolt.",
- "family": "land grabber",
+ "family": "entry_r3_279__saw_and_bolt",
  "kind": "open",
  "parents": [
   "entry_r3_279__saw_and_bolt",
@@ -15,5 +15,5 @@
   "effort": "medium",
   "by": ""
  },
- "large_games": 2
+ "large_games": 11
 }

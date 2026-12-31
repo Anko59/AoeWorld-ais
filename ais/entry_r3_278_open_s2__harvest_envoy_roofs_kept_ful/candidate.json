@@ -9,7 +9,7 @@
   "entry_r3_267_open_s2__granary_progress",
   "entry_r3_278__harvest_envoy_roofs_kept_ful"
  ],
- "state": "duplicate",
+ "state": "active",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-haiku-5-5",

@@ -8,7 +8,7 @@
   "entry_r3_272_open_s3__harvest_envoy",
   "entry_r3_267_open_s2__granary_progress"
  ],
- "state": "replaced",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-haiku-5-5",

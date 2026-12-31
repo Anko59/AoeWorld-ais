@@ -2,7 +2,7 @@
  "id": "entry_r3_269_open_s3__orchard_watch",
  "name": "Orchard Watch",
  "idea": "Direct the first settlements through Castle Age and fund Imperial swords. Keep a mobile guard at the capital and let nearby troops claim a weakened seat while the main columns campaign elsewhere.",
- "family": "land grabber",
+ "family": "entry_r3_269_open_s2__orchard_patrol",
  "kind": "open",
  "parents": [
   "entry_r3_269_open_s2__orchard_patrol"

@@ -2,17 +2,17 @@
  "id": "entry_r3_279__saw_and_bolt",
  "name": "Saw and Bolt",
  "idea": "Survey timber around each camp. On treeless ground put spare hands on ore and import wood without spending the sword upgrade fund. Rush nearby seats with upgraded infantry, supported by cavalry and scorpions aiming down enemy ranks. Counterattack on sudden changes of ownership.",
- "family": "land grabber",
+ "family": "entry_r3_279__saw_and_bolt",
  "kind": "open",
  "parents": [
   "entry_r3_274__close_harvest"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 0.5,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "xhigh",
   "by": ""
  },
- "large_games": 18
+ "large_games": 71
 }

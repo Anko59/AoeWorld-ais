@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_276_open_s3__third_yard",
+ "name": "Third Yard",
+ "idea": "Powder Road with its growth unblocked: the third Town Center is paid before the schools and the fourth before the Castle, the army follows a floor set by the clock, trade technologies are bought in time, and Loom is studied while the yard waits for the age.",
+ "family": "entry_r3_284__powder_road",
+ "kind": "open",
+ "parents": [
+  "entry_r3_284__powder_road",
+  "entry_r3_276_open_s2__hand_cart_kingdom"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "medium",
+  "by": ""
+ },
+ "large_games": 0
+}

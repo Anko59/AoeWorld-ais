@@ -2,7 +2,7 @@
  "id": "r3_117_wind_over_the_forts_and_war",
  "name": "Wind behind the Swords",
  "idea": "An early Castle Age town that buys its axes and barrows when they pay for themselves, then the Imperial Age, then steel, and only then recruits. Swordsmen and rams break the forts while a wing of bows, sized by the enemies seen and led by the clock of its weapon, stands behind them out of the arrows and shoots whoever comes out. At home the wounded and the bows go under the attacked Town Center or Castle when outnumbered and shoot from there, so raids cost the raider more than us.",
- "family": "horse archer",
+ "family": "r3_117_wind_over_the_forts_and_war",
  "kind": "combine",
  "parents": [
   "r3_057_steppe_wind_and_fort_and_lan",
@@ -15,5 +15,5 @@
   "effort": "high",
   "by": ""
  },
- "large_games": 3
+ "large_games": 4
 }

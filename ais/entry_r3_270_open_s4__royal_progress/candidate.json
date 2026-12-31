@@ -2,7 +2,7 @@
  "id": "entry_r3_270_open_s4__royal_progress",
  "name": "Royal Progress",
  "idea": "The economy of Saw and Bolt with an early first war: one company of swords or knights sets out for the nearest weakly held kingdom before the Imperial Age. On barren land idle hands buy the wood of a town and move to where something grows.",
- "family": "land grabber",
+ "family": "entry_r3_279__saw_and_bolt",
  "kind": "open",
  "parents": [
   "entry_r3_279__saw_and_bolt",

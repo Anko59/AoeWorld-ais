@@ -2,17 +2,17 @@
  "id": "entry_r3_274__close_harvest",
  "name": "Close Harvest",
  "idea": "Price each worker's trip to a job and back to a depot. Scout replacement forests, keep fields staffed, and reserve Imperial gold while building the required schools. Send upgraded infantry and rams in separate columns, with a standing guard at the King's seat.",
- "family": "land grabber",
+ "family": "entry_r3_274__close_harvest",
  "kind": "open",
  "parents": [
   "entry_r3_271_open_s2__open_country"
  ],
- "state": "replaced",
+ "state": "dropped",
  "decision_hz": 0.5,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "xhigh",
   "by": ""
  },
- "large_games": 125
+ "large_games": 146
 }

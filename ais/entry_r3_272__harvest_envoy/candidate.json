@@ -5,7 +5,7 @@
  "family": "entry_r3_272__harvest_envoy",
  "kind": "open",
  "parents": [],
- "state": "replaced",
+ "state": "dropped",
  "decision_hz": 2.0,
  "author": {
   "model": "claude-sonnet-5-6",

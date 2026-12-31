@@ -2,7 +2,7 @@
  "id": "r1_006_a_better_knight_wave",
  "name": "Knight tide, farms and gates",
  "idea": "A seated Steward plus hand-fed sheep, boar and deer carries a straight road to the Castle Age, with manual fallback farms and an early Market so food never stalls. Three Town Centers feed many Stables and growing Knight waves that hunt Villagers, break walls and gates when the way is blocked, retreat from lost fights, and sweep the map for the last building.",
- "family": "knight wave",
+ "family": "r1_006_a_better_knight_wave",
  "kind": "improve",
  "parents": [
   "r0_002_knight_wave"

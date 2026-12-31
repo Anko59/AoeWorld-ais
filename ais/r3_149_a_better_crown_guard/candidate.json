@@ -2,17 +2,17 @@
  "id": "r3_149_a_better_crown_guard",
  "name": "Crown Guard, priced right",
  "idea": "It keeps the Crown Guard army, shelters and pact logic, but prices every tech with the diffusion discount the engine really charges, so Castle and Imperial come sooner and cost less. Stewards only retask Villagers when a share moves by six points or more, and the refuge and prey checks ask a square index instead of scanning every blade and soldier, which cut the thinking time in large fights. It was played once on an 8-realm map and lost; its weak point is the wood economy, not the army.",
- "family": "infantry tide",
+ "family": "r3_127_a_better_iron_castle_tide_mo",
  "kind": "improve",
  "parents": [
   "r3_137_a_better_foreseen_castle_tid"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 1.0,
  "author": {
   "model": "claude-haiku-5-5",
   "effort": "high",
   "by": ""
  },
- "large_games": 178
+ "large_games": 238
 }

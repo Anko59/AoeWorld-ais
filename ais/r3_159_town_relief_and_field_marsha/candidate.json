@@ -2,7 +2,7 @@
  "id": "r3_159_town_relief_and_field_marsha",
  "name": "Relief Field Marshal",
  "idea": "Town Relief keeps its economy and its defended towns. From the Castle Age one General, raised at the Castle nearest home, takes every school within 50 tiles into his squads, so stock is spent at all of them at once instead of one school at a time. The soldiers he commands are kept out of the field hosts, so his army holds the home ground while the hosts raid and attack.",
- "family": "one deadly ball",
+ "family": "r3_127_a_better_iron_castle_tide_mo",
  "kind": "combine",
  "parents": [
   "r3_141_gatehouse_guard_and_foreseen",
