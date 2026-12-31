@@ -7,7 +7,7 @@
  "parents": [
   "entry_r3_270__royal_progress"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 0.5,
  "author": {
   "model": "claude-sonnet-5-6",

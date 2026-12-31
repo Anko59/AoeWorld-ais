@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_285__crossroads",
+ "name": "Crossroads",
+ "idea": "Price new towns and worker assignments by trip savings. Scout allied markets and assemble Petards at a likely capital before declaring war. Reinforce threatened towns from a shared reserve.",
+ "family": "entry_r3_280_open_s3__gold_standard",
+ "kind": "open",
+ "parents": [
+  "entry_r3_280_open_s3__gold_standard"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ },
+ "large_games": 1
+}

@@ -1,0 +1,18 @@
+{
+ "id": "entry_r3_280_open_s3__gold_standard",
+ "name": "Gold Standard",
+ "idea": "Clear building sites on cramped starts. Reserve gold for the main troop line and march during its first Imperial promotion. Assign each Monk a different target, remember Kings seen out in the open and commit more men when a damaged seat holds.",
+ "family": "entry_r3_280_open_s3__gold_standard",
+ "kind": "open",
+ "parents": [
+  "entry_r3_274__close_harvest"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ },
+ "large_games": 1
+}

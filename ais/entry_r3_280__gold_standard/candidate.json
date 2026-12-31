@@ -7,7 +7,7 @@
  "parents": [
   "entry_r3_274__close_harvest"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 0.5,
  "author": {
   "model": "gpt-6.3-astra",

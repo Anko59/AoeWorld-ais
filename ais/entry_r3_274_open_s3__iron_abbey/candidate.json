@@ -1,0 +1,20 @@
+{
+ "id": "entry_r3_274_open_s3__iron_abbey",
+ "name": "Iron Abbey",
+ "idea": "Pair Monks with a screen of locally chosen melee troops and Scorpions. Assign a different conversion to each Monk, raid exposed mines, and protect the King's route to a spare seat. Fund upgrades and remote logging camps without selling the food needed to train.",
+ "family": "entry_r3_274_open_s3__iron_abbey",
+ "kind": "open",
+ "parents": [
+  "entry_r3_274_open_s2__iron_rain",
+  "entry_r3_280__gold_standard",
+  "entry_r3_274__close_harvest"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ },
+ "large_games": 1
+}

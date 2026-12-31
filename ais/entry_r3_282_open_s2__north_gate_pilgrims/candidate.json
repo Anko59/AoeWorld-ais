@@ -1,0 +1,19 @@
+{
+ "id": "entry_r3_282_open_s2__north_gate_pilgrims",
+ "name": "North Gate Pilgrims",
+ "idea": "Scout the northern exits of nearby towns. An exposed King can bring out the first six swords for a flanking attack. Otherwise use natural food and market purchases to fund new Town Centers, hauling upgrades and housing. March early against weak seats with Monks behind the line and aim Scorpions down moving columns.",
+ "family": "entry_r3_282_open_s2__north_gate_pilgrims",
+ "kind": "open",
+ "parents": [
+  "entry_r3_282__pilgrim_guard",
+  "entry_r3_279__saw_and_bolt"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ },
+ "large_games": 1
+}
