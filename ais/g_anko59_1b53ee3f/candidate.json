@@ -7,7 +7,7 @@
  "parents": [
   "entry_r3_267_open_s3__marcher_harvest"
  ],
- "state": "duplicate",
+ "state": "active",
  "decision_hz": 0.5,
  "author": {
   "model": "claude-opus-5-6",

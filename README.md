@@ -19,7 +19,7 @@ All AIs run in a container without network, and there each program is confined: 
 What your assistant can change is this folder, the program `tool` included; `git status` shows whether it did. `submit` makes a fork of this repository under your GitHub account and opens a
 pull request with `mine/src/ai.rs`, the files under `mine/src/ai/` and `mine/card.json`, plus any voluntary reports and their game notes. That is public, and
 cannot be taken back. The tournament takes AIs only from people its owner has put on a list; it reads your pull request within
-minutes, answers there, closes it once the AI plays or is out, and takes at most six a day from you. `./tool update` fetches the newest AIs; your own folder `mine/`
+minutes, answers there, and takes at most six a day from you. `./tool update` fetches the newest AIs; your own folder `mine/`
 stays as it is.
 
 ## Watch a game
@@ -89,5 +89,6 @@ They use the same offline kit and Landlock check as a guest. One step downloads 
 it alone has the key, and no AI is compiled or run there. The file never enters a cache or an artifact.
 Each runner returns its reports and recordings as an artifact. The laptop replays one
 randomly chosen game of the first group of each engine. A mismatch discards the group and reports a bug. After a match, both machines agree on this engine
-and every later wave counts as soon as it has finished. It has no effect on a guest account.
+and every later wave counts as soon as it has finished. A group with an AI that never played a large game here
+is still replayed once, to measure how much the AI thinks. It has no effect on a guest account.
 When runners are unavailable, ranked games wait. Only a due final plays on the laptop.
