@@ -1,8 +1,6 @@
 """The same fitness, starts and posterior as the league. Only the choice of games changes."""
 import collections
-import hashlib
 import random
-from pathlib import Path
 
 if __package__:
     from ... import pick
@@ -12,12 +10,6 @@ else:
 TOP, CONFIDENCE, CLOSE = 10, 0.90, 30
 POINTS = 1000
 BATCH, LANES = 50, 6
-
-
-def code():
-    """What draws the games, this file and the picker. The laptop rebuilds every draw with its own, so a kit is
-    played only by the same."""
-    return hashlib.sha256(Path(__file__).read_bytes() + Path(pick.__file__).read_bytes()).hexdigest()
 
 
 def combine(*groups):

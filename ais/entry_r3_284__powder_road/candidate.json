@@ -7,12 +7,12 @@
  "parents": [
   "entry_r3_282__pilgrim_guard"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 0.5,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "xhigh",
   "by": ""
  },
- "large_games": 5
+ "large_games": 35
 }

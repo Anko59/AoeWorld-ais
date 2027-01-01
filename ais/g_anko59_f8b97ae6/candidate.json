@@ -1,0 +1,19 @@
+{
+ "id": "g_anko59_f8b97ae6",
+ "name": "Iron Ledger",
+ "idea": "Regicide's king hunt and Iron Rain's economy with the purse re-counted for today's prices. Technologies are bought only when the soldiers who carry them repay four and twelve times the old price, and Imperial waits for a realm that can use it. The gold that stood aside for Champion becomes soldiers instead.",
+ "family": "entry_r3_286__regicide",
+ "kind": "improve",
+ "parents": [
+  "entry_r3_286__regicide",
+  "entry_r3_276_open_s3__third_yard"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "",
+  "by": "Anko59"
+ },
+ "large_games": 0
+}

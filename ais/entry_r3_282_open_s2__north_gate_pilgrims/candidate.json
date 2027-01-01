@@ -8,12 +8,12 @@
   "entry_r3_282__pilgrim_guard",
   "entry_r3_279__saw_and_bolt"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 0.5,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "xhigh",
   "by": ""
  },
- "large_games": 12
+ "large_games": 99
 }

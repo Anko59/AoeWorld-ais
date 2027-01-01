@@ -1,0 +1,20 @@
+{
+ "id": "entry_r3_283_open_s2__citadel_lancers",
+ "name": "Citadel Lancers",
+ "idea": "Expand from a compact core toward fresh timber and mines. Match camps and farms to nearby workers. Fund Atonement against massed Monks, send cavalry after them, and protect the approaches to our towns. Garrison sentries and clear rival soldiers from the occupation zone.",
+ "family": "entry_r3_283__border_lancers",
+ "kind": "open",
+ "parents": [
+  "entry_r3_283__border_lancers",
+  "entry_r3_279__saw_and_bolt",
+  "entry_r3_282__pilgrim_guard"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "by": ""
+ },
+ "large_games": 1
+}

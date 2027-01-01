@@ -7,12 +7,12 @@
  "parents": [
   "entry_r3_274_open_s2__iron_rain"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 0.5,
  "author": {
   "model": "claude-opus-5-6",
   "effort": "high",
   "by": ""
  },
- "large_games": 12
+ "large_games": 72
 }

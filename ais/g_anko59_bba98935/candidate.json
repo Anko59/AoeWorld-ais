@@ -1,0 +1,18 @@
+{
+ "id": "g_anko59_bba98935",
+ "name": "False Friend",
+ "idea": "War as an investment: its companies walk in peace to a friend's home town, count the guards, and break the pact only when the town is as good as taken; otherwise they walk on. Technologies and the Imperial Age are bought only when they add more strength than the same food and gold in men, a losing host goes home early, and one soldier inside each town keeps others from occupying it.",
+ "family": "entry_r3_286__regicide",
+ "kind": "improve",
+ "parents": [
+  "entry_r3_286__regicide"
+ ],
+ "state": "active",
+ "decision_hz": 0.5,
+ "author": {
+  "model": "claude-opus-5-6",
+  "effort": "",
+  "by": "Anko59"
+ },
+ "large_games": 0
+}

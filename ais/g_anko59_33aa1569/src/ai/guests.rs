@@ -1,0 +1,1113 @@
+//! The guests. Nearly every realm makes peace with whoever asks, and no tower, soldier or program
+//! minds a friend's men in its streets. Between minutes 40 and 60 most Kings still sit in their
+//! first Town Center, with less than a dozen soldiers near, and it is the only seat that shows
+//! somebody inside. So a whole company walks there in peace and stands on all four sides; the
+//! pact ends with the first blow. Thirty swords and a few rams bring the house to a quarter of its
+//! health in a quarter of a minute: the King runs into their arms, or falls with the house twenty
+//! seconds later, and his realm with him. Parties of less than twenty hardly ever took a seat, so
+//! nobody leaves before the company is complete.
+//!
+//! The King's way out is known beforehand. Whoever leaves a house steps out on the first free tile
+//! of a fixed round, and that is the corner where the round begins; his program needs one decision
+//! to let him out and another to send him on. A third of the company stands about that corner and
+//! strikes at whatever comes within reach.
+use super::{Ai, GOAL, NONE, Out, View, court, gap, key, near, toward};
+use aoe_sdk::{
+	BuildingKind as B, CombatStance, DiplomaticStance as Stance, EntityId, Order, PlayerId,
+	TileCoord, TileRect, Unit, UnitKind as U, Visibility, distance_squared,
+};
+use std::collections::{BTreeMap, BTreeSet};
+
+/// A Town Center or Castle of somebody else, friends included.
+#[derive(Clone, Copy)]
+struct Seat {
+	who: PlayerId,
+	at: TileCoord,
+	castle: bool,
+	/// The town the realm was born in: the King lives there until something drives him out.
+	first: bool,
+	/// Somebody was inside when it was last seen.
+	full: bool,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Step {
+	Walk,
+	Stand,
+	Strike,
+}
+
+struct Visit {
+	party: BTreeSet<EntityId>,
+	/// Soldiers of the house seen round it, and what they are worth.
+	watch: BTreeMap<EntityId, f64>,
+	page: u32,
+	seat: EntityId,
+	house: Seat,
+	step: Step,
+	since: u64,
+	until: u64,
+	/// On the road: when the men arrived. In the fight: when the rams get their next order.
+	told: u64,
+	/// Where the rams and the men wait on the way in.
+	gate: TileCoord,
+	yard: TileCoord,
+	/// He still takes us for friends.
+	quiet: bool,
+	/// Wrong doors so far.
+	turns: u32,
+	/// When the rams and the hunters get their next places.
+	berth: u64,
+	lurk: u64,
+	force: f64,
+	/// Where each of them moved last, since when he stands there, and how often he went round.
+	trail: BTreeMap<EntityId, (TileCoord, u64, u32)>,
+}
+
+#[derive(Default)]
+pub struct Guests {
+	seats: BTreeMap<EntityId, Seat>,
+	/// When each of them was last in sight.
+	looked: BTreeMap<EntityId, u64>,
+	visits: Vec<Visit>,
+	skip: BTreeMap<EntityId, u64>,
+	/// Friends we turned on: no new pact with them for a while.
+	pub betrayed: BTreeMap<PlayerId, u64>,
+	/// Who looks for the homes of our friends, where he rides, and since when.
+	pub rider: Option<(EntityId, TileCoord, u64)>,
+	riders_lost: u32,
+	next: u64,
+	/// How long a complete company still waits for its rams.
+	hurry: u64,
+	/// Soldiers and rams the next visit needs at home; zero while there is nobody to visit.
+	pub quota: usize,
+	pub rams: usize,
+	/// The men who must be at home before the next company can leave: no war takes them away.
+	pub claim: usize,
+	top: u32,
+	pub struck: u32,
+	pub won: u32,
+}
+
+/// Whether companies are sent to friends at all.
+pub const VISITS: bool = true;
+
+impl Guests {
+	pub fn holds(&self, id: &EntityId) -> bool {
+		self.visits.iter().any(|q| q.party.contains(id))
+	}
+
+	/// Whether a friend's house is in reach or being visited: then no pact is broken from afar.
+	pub fn busy(&self) -> bool {
+		self.quota > 0 || !self.visits.is_empty()
+	}
+
+	pub fn describe(&self) -> String {
+		let now: Vec<String> = self
+			.visits
+			.iter()
+			.map(|q| {
+				format!("{:?} {} at {:?} of {:?}", q.step, q.party.len(), q.house.at, q.house.who)
+			})
+			.collect();
+		format!("visits {} won {} seats {} {now:?}", self.struck, self.won, self.seats.len())
+	}
+}
+
+fn touches(u: &Unit, wall: TileRect) -> bool {
+	let p = u.position();
+	let x = i64::from(p.x - p.x.clamp(1024 * wall.min.x, 1024 * wall.max.x));
+	let y = i64::from(p.y - p.y.clamp(1024 * wall.min.y, 1024 * wall.max.y));
+	x * x + y * y <= 1300 * 1300
+}
+
+impl Ai {
+	/// Takes the party out of the hands of the other captains and leads it.
+	pub fn visits(&mut self, v: &mut View<'_>, o: &mut Out<'_>) {
+		let now = v.now;
+		self.guests.betrayed.retain(|_, t| *t > now);
+		self.guests.skip.retain(|_, t| *t > now);
+		if VISITS && self.due("houses", now, 14) {
+			self.houses(v);
+		}
+		if !VISITS || !v.castle() {
+			return;
+		}
+		let mut left = Vec::new();
+		for mut q in std::mem::take(&mut self.guests.visits) {
+			let (party, rest): (Vec<Unit>, Vec<Unit>) =
+				std::mem::take(&mut v.men).into_iter().partition(|u| q.party.contains(&u.id()));
+			v.men = rest;
+			q.party = party.iter().map(Unit::id).collect();
+			if self.attend(v, o, &mut q, &party) {
+				v.away.extend(party.iter().map(|u| u.kind()));
+				left.push(q);
+				continue;
+			}
+			let units: Vec<EntityId> = party
+				.iter()
+				.filter(|u| lurks(u))
+				.map(Unit::id)
+				.collect();
+			if !units.is_empty() {
+				let order = Order::SetStance { units, stance: CombatStance::Aggressive };
+				self.send(o, order, "at ease", NONE, 0);
+			}
+			self.guests.next = now + 6;
+			v.men.extend(party);
+		}
+		self.guests.visits = left;
+	}
+
+	/// The camera belongs to the party while it is at work.
+	pub fn gaze(&mut self, v: &View<'_>, o: &mut Out<'_>) {
+		let pulse = v.now / 2;
+		// The one that strikes is watched before those who walk.
+		let busy = |q: &&Visit| q.step == Step::Strike;
+		let hot = self.guests.visits.iter().filter(busy).count();
+		let turn = pulse as usize / 2;
+		let q = if hot > 0 {
+			self.guests.visits.iter().filter(busy).nth(turn % hot)
+		} else {
+			self.guests.visits.get(turn % self.guests.visits.len().max(1))
+		};
+		let Some(q) = q else { return };
+		let turn = match q.step {
+			Step::Walk => pulse % 5 == 0,
+			Step::Stand => pulse % 3 != 2,
+			Step::Strike => pulse % 5 != 4,
+		};
+		if turn {
+			let at = if q.step == Step::Walk {
+				q.party.iter().find_map(|id| v.w.unit(*id)).map_or(q.house.at, |u| u.tile())
+			} else {
+				q.house.at
+			};
+			o.orders.focus_view(Some(at));
+		}
+	}
+
+	/// Every seat of the others we ever saw. The oldest towns have the lowest numbers.
+	fn houses(&mut self, v: &View<'_>) {
+		let me = v.w.me();
+		let far = v.w.met_realms().iter().map(|p| u32::from(p.0)).max().unwrap_or(0);
+		let old = 1..=(far * 23 + 3).min(3000);
+		let mut seats = BTreeMap::new();
+		for id in old.map(EntityId).chain(self.grab.foreign()) {
+			let Some(b) = v.w.building(id) else { continue };
+			if Some(b.owner()) == me || !court::seat(&b) || self.conquered.contains(&b.owner()) {
+				continue;
+			}
+			if b.visible {
+				self.guests.looked.insert(id, v.now);
+			}
+			seats.insert(
+				id,
+				Seat {
+					who: b.owner(),
+					at: b.center(),
+					castle: b.kind() == B::Castle,
+					first: b.kind() == B::TownCenter && id.0 <= 3 + u32::from(b.owner().0) * 23,
+					full: b.state.flags.occupied(),
+				},
+			);
+		}
+		self.guests.looked.retain(|id, _| seats.contains_key(id));
+		self.guests.seats = seats;
+	}
+
+	/// Where a rider should look for the first town of a friend. Friends share no sight, but their
+	/// Markets are on our trade map from the day of the pact, on dark ground too, and nearly all of
+	/// them stand a dozen tiles from the first Town Center. Nobody stops a friend's rider there.
+	pub fn signpost(
+		&self,
+		v: &View<'_>,
+		from: TileCoord,
+		others: &[TileCoord],
+	) -> Option<(i64, TileCoord)> {
+		if !VISITS || v.now < 780 {
+			return None;
+		}
+		let d = v.w.diplomacy()?;
+		let (w, h) = v.w.map_size();
+		let mut best = None;
+		for m in d.markets.iter().filter(|m| m.kind == B::Market && v.now < 3300) {
+			if d.stance(m.player) != Stance::Ally
+				|| !near(m.tile, v.home, 165)
+				|| self.conquered.contains(&m.player)
+				|| self.guests.seats.values().any(|s| s.first && s.who == m.player)
+			{
+				continue;
+			}
+			// First to the Market itself, then to whatever is still dark about it.
+			for (x, y) in [
+				(0, 0), (11, 0), (0, 11), (-11, 0), (0, -11), (8, 8), (-8, 8), (-8, -8), (8, -8),
+			] {
+				let t = TileCoord::new(m.tile.x + x, m.tile.y + y);
+				if t.x < 2 || t.y < 2 || t.x > w - 3 || t.y > h - 3
+					|| v.w.visibility(t) != Visibility::Unexplored
+					|| v.w.known_water(t)
+					|| self.banned(GOAL, key(t))
+					|| others.iter().any(|q| near(*q, t, 14))
+				{
+					continue;
+				}
+				let score = gap(from, t) as i64 + i64::from(x != 0 || y != 0) * 15;
+				if best.is_none_or(|b: (i64, TileCoord)| (score, t) < b) {
+					best = Some((score, t));
+				}
+			}
+		}
+		if best.is_some() || v.now < 2100 {
+			return best;
+		}
+		// Then the rounds: Kings move, and only a house seen lately is worth a march.
+		for (id, s) in &self.guests.seats {
+			if s.castle
+				|| d.stance(s.who) != Stance::Ally
+				|| !near(s.at, v.home, 165)
+				|| self.conquered.contains(&s.who)
+				|| self.guests.looked.get(id).is_some_and(|t| v.now < t + 480)
+			{
+				continue;
+			}
+			let post = [(0, 7), (7, 0), (0, -7), (-7, 0)]
+				.iter()
+				.map(|(x, y)| TileCoord::new(s.at.x + x, s.at.y + y))
+				.find(|t| {
+					!self.banned(GOAL, key(*t)) && !others.iter().any(|q| near(*q, *t, 14))
+				});
+			let Some(t) = post else { continue };
+			// The first towns before the later ones.
+			let score = gap(from, t) as i64 + if s.first { 0 } else { 20 };
+			if best.is_none_or(|b: (i64, TileCoord)| (score, t) < b) {
+				best = Some((score, t));
+			}
+		}
+		best
+	}
+
+	/// Somebody looks for the homes of our friends: the scout, or a soldier once the scout is dead.
+	pub fn call_on_friends(&mut self, v: &mut View<'_>, o: &mut Out<'_>) {
+		let now = v.now;
+		let w = v.w;
+		let there = |id: EntityId| w.unit(id).filter(|u| u.alive() && u.mine);
+		let old = self.guests.rider;
+		let mut man = old.and_then(|r| there(r.0));
+		if old.is_some() && man.is_none() {
+			self.guests.riders_lost += 1;
+			self.guests.rider = None;
+		}
+		if man.is_none() {
+			man = self.war.spy.and_then(there);
+		}
+		if man.is_none()
+			&& now >= 1080
+			&& v.men.len() >= 10
+			&& u64::from(self.guests.riders_lost) < 5 + now / 1200
+		{
+			man = v
+				.men
+				.iter()
+				.filter(|u| {
+					!self.of(u.kind()).siege && u.health() > 0.7 && !self.war.engaged(u.id())
+				})
+				.min_by_key(|u| {
+					(!self.of(u.kind()).rider, distance_squared(u.tile(), v.home), u.id())
+				})
+				.copied();
+		}
+		let Some(man) = man else { return };
+		let (id, from) = (man.id(), man.tile());
+		let Some((_, t)) = self.signpost(v, from, &[]) else {
+			if self.guests.rider.take().is_some() {
+				let order = Order::SetStance { units: vec![id], stance: CombatStance::Aggressive };
+				self.send(o, order, "at ease", NONE, 0);
+			}
+			return;
+		};
+		v.men.retain(|u| u.id() != id);
+		let old = self.guests.rider;
+		if old.is_none() {
+			let order = Order::SetStance { units: vec![id], stance: CombatStance::NoAttack };
+			self.send(o, order, "in peace", NONE, 0);
+		}
+		if let Some((_, goal, since)) = old {
+			if goal == t && !man.idle() && now < since + 25 {
+				return;
+			}
+			if goal == t && near(from, t, 6) {
+				// Arrived. What stands here is entered at once, and he does not come back for a while.
+				self.houses(v);
+				self.ban(GOAL, key(t), now + 120);
+				return;
+			}
+		}
+		let to = self.standable(v, t);
+		// Dark ground is never "reachable": to its edge, or straight at it from there.
+		let to = if v.walk(from, to) {
+			to
+		} else if v.w.land_known(to) {
+			self.ban(GOAL, key(t), now + 240);
+			return;
+		} else {
+			match v.w.land_frontier(from, to) {
+				Some(edge) if !near(edge, from, 3) => edge,
+				_ => {
+					self.ban(GOAL, key(t), now + 60);
+					to
+				}
+			}
+		};
+		self.guests.rider = Some((id, t, now));
+		self.send(o, Order::Move { unit: id, to }, "call", GOAL, key(to));
+	}
+
+	fn friend(&self, v: &View<'_>, who: PlayerId) -> bool {
+		v.w.diplomacy().is_some_and(|d| d.stance(who) == Stance::Ally)
+	}
+
+	/// Whom to visit next: the nearest Town Center with somebody inside. The more seats of a realm
+	/// look inhabited, the less we know where its King sleeps. A Castle asks for a park of rams,
+	/// and so for a grown realm.
+	fn house(&self, v: &View<'_>, from: TileCoord, reach: f64) -> Option<(EntityId, Seat)> {
+		let d = v.w.diplomacy()?;
+		let grown = v.now >= 3120 && v.count >= 200 && !self.war.ramless;
+		// One war at a time: nobody turns on a second friend before the first has fallen. And later on,
+		// when they all have armies, only who has twice the usual one takes a friend for a victim.
+		let open: BTreeSet<PlayerId> = self
+			.guests
+			.betrayed
+			.iter()
+			.map(|b| *b.0)
+			.filter(|p| !self.conquered.contains(p))
+			.chain(self.guests.visits.iter().filter(|q| q.quiet).map(|q| q.house.who))
+			.collect();
+		let bold = v.now < 3600 || self.worth(&v.men) * 0.5 > super::war::usual(v.now);
+		let mut list: Vec<(f64, EntityId, Seat)> = Vec::new();
+		for (id, s) in &self.guests.seats {
+			if s.castle && !grown
+				|| !s.full
+				|| self.guests.skip.contains_key(id)
+				|| self.conquered.contains(&s.who)
+				|| d.truce_seconds(s.who) > 0
+			{
+				continue;
+			}
+			let foe = self.guests.betrayed.contains_key(&s.who);
+			let way = gap(from, s.at);
+			if way > reach || !foe && d.stance(s.who) != Stance::Ally {
+				continue;
+			}
+			if !foe && (!bold || !open.is_empty() && !open.contains(&s.who)) {
+				continue;
+			}
+			// One party for each house, and one house at a time of each friend.
+			if self.guests.visits.iter().any(|q| q.seat == *id || !foe && q.house.who == s.who) {
+				continue;
+			}
+			let (mut others, mut under) = (0.0, false);
+			for c in self.guests.seats.values().filter(|c| c.who == s.who && c.at != s.at) {
+				if c.full {
+					others += if c.castle { 2.0 } else { 1.0 };
+				}
+				under |= c.castle && near(c.at, s.at, 15);
+			}
+			let score = way + 28.0 * others + if under { 60.0 } else { 0.0 }
+				+ if s.castle { 45.0 } else { 0.0 }
+				- if s.first { 35.0 } else { 0.0 }
+				- if foe { 40.0 } else { 0.0 };
+			list.push((score, *id, *s));
+		}
+		list.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+		list.into_iter().take(8).find(|x| v.reach(from, x.2.at)).map(|x| (x.1, x.2))
+	}
+
+	/// Says what the next visit needs, and sends the company off when it is complete.
+	pub fn invite(&mut self, v: &View<'_>) {
+		let now = v.now;
+		if !VISITS || now < self.guests.next || !self.due("invite", now, 4) {
+			return;
+		}
+		(self.guests.quota, self.guests.rams, self.guests.claim) = (0, 0, 0);
+		// Before that every Villager is worth more than a sword: the land doubles in seven minutes.
+		if !v.castle() || now < 2160 || v.count < 95 || super::town::closing(now, 9) {
+			return;
+		}
+		if self.guests.visits.len() >= (1 + v.count / 110 + v.men.len() / 150).min(6) {
+			return;
+		}
+		let free: Vec<&Unit> = v
+			.men
+			.iter()
+			.filter(|u| {
+				!self.war.engaged(u.id())
+					&& u.health() > 0.4
+					&& !matches!(u.kind(), U::Scorpion | U::HeavyScorpion)
+					&& v.towns.iter().any(|t| near(u.tile(), *t, 42))
+			})
+			.collect();
+		let (mut engines, mut blades): (Vec<&Unit>, Vec<&Unit>) =
+			free.iter().partition(|u| self.of(u.kind()).siege);
+		let n = blades.len().max(1) as i32;
+		let from = if blades.len() < 12 {
+			v.home
+		} else {
+			let (x, y) = blades.iter().fold((0, 0), |s, u| (s.0 + u.tile().x, s.1 + u.tile().y));
+			v.hold(TileCoord::new(x / n, y / n))
+		};
+		let Some((seat, house)) = self.house(v, from, 170.0) else { return };
+		let late = (now.saturating_sub(2400) / 60) as usize;
+		let swords = (36 + late * 2 / 3).min(80);
+		let stay = 6 + v.count / 40;
+		let rams = if self.war.ramless {
+			0
+		} else if house.castle {
+			10
+		} else {
+			(3 + late / 8).min(8)
+		};
+		let gone = v.away.iter().filter(|k| self.of(**k).siege).count();
+		self.guests.quota = swords + stay + rams + v.away.len();
+		self.guests.rams = rams + gone;
+		self.guests.claim = swords + stay;
+		if self.war.danger() > 3.0 || self.court.goal.is_some() || blades.len() < swords + stay {
+			return;
+		}
+		// Rams bear the arrows of the house. They are worth waiting for, but not for long; without
+		// them nobody knocks at a Castle.
+		if engines.len() < least(&house, rams) {
+			if self.guests.hurry == 0 {
+				self.guests.hurry = now + 90;
+			}
+			if house.castle || now < self.guests.hurry {
+				return;
+			}
+		}
+		(self.guests.hurry, self.guests.claim) = (0, 0);
+		let order = |u: &&Unit| (distance_squared(u.tile(), house.at), u.id());
+		engines.sort_by_key(order);
+		blades.sort_by_key(order);
+		engines.truncate(rams + 2);
+		let most = swords.max(blades.len() * 3 / 4).min(120);
+		blades.truncate((blades.len() - stay).min(most));
+		let party: Vec<Unit> = engines.iter().chain(&blades).map(|u| **u).collect();
+		eprintln!(
+			"{now}s {} rams and {} men visit {:?} at {:?}, {:.0} tiles",
+			engines.len(),
+			blades.len(),
+			house.who,
+			house.at,
+			gap(from, house.at)
+		);
+		let mut visit = Visit {
+			party: party.iter().map(Unit::id).collect(),
+			watch: BTreeMap::new(),
+			page: 0,
+			seat,
+			house,
+			step: Step::Walk,
+			since: now,
+			until: now,
+			told: 0,
+			gate: from,
+			yard: from,
+			quiet: self.friend(v, house.who),
+			turns: 0,
+			berth: 0,
+			lurk: 0,
+			force: self.worth(&party),
+			trail: BTreeMap::new(),
+		};
+		self.usher(v, &mut visit, from);
+		self.guests.visits.push(visit);
+	}
+
+	/// Where the King of a realm at war with us most likely sits: a seat with somebody inside, his
+	/// first town before all others. A Castle asks for rams.
+	fn palace(
+		&self,
+		v: &View<'_>,
+		who: PlayerId,
+		from: TileCoord,
+		rams: usize,
+	) -> Option<(EntityId, Seat)> {
+		let mut list: Vec<(f64, EntityId, Seat)> = self
+			.guests
+			.seats
+			.iter()
+			.filter(|(id, s)| {
+				s.who == who
+					&& s.full && (!s.castle || rams >= 6)
+					&& !self.guests.skip.contains_key(*id)
+					&& gap(from, s.at) < 130.0
+			})
+			.map(|(id, s)| {
+				let more = if s.castle { 45.0 } else { 0.0 } - if s.first { 60.0 } else { 0.0 };
+				(gap(from, s.at) + more, *id, *s)
+			})
+			.collect();
+		list.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+		list.into_iter().take(4).find(|x| v.reach(from, x.2.at)).map(|x| (x.1, x.2))
+	}
+
+	/// A host that is clearly stronger than what is left of its victim's army goes straight for the
+	/// King's house. Returns the men who leave the host for it.
+	pub fn royal_march(
+		&mut self,
+		v: &View<'_>,
+		who: PlayerId,
+		at: TileCoord,
+		group: &[&Unit],
+	) -> BTreeSet<EntityId> {
+		let now = v.now;
+		let none = BTreeSet::new();
+		if !VISITS
+			|| !v.castle()
+			|| super::town::closing(now, 9)
+			|| self.guests.visits.len() >= 6
+			|| self.guests.visits.iter().any(|q| q.house.who == who)
+			|| v.w.diplomacy().is_some_and(|d| d.truce_seconds(who) > 0)
+		{
+			return none;
+		}
+		let (mut engines, mut blades): (Vec<&Unit>, Vec<&Unit>) = group
+			.iter()
+			.filter(|u| u.health() > 0.3 && !matches!(u.kind(), U::Scorpion | U::HeavyScorpion))
+			.partition(|u| self.of(u.kind()).siege);
+		let late = (now.saturating_sub(2400) / 60) as usize;
+		if blades.len() < (36 + late * 2 / 3).min(80) {
+			return none;
+		}
+		let Some((seat, house)) = self.palace(v, who, at, engines.len()) else { return none };
+		let order = |u: &&Unit| (distance_squared(u.tile(), house.at), u.id());
+		engines.sort_by_key(order);
+		blades.sort_by_key(order);
+		engines.truncate(if house.castle { 14 } else { 8 });
+		blades.truncate(150);
+		let seen = self.war.strength(Some(who));
+		let need = (1.6 * seen + 20.0).max(super::war::usual(now).min(130.0));
+		if self.worth(blades.iter().copied()) < need {
+			return none;
+		}
+		let party: Vec<Unit> = engines.iter().chain(&blades).map(|u| **u).collect();
+		eprintln!(
+			"{now}s royal march: {} rams and {} men at {who:?} in {:?}, {:.0} tiles, {seen:.0} seen",
+			engines.len(),
+			blades.len(),
+			house.at,
+			gap(at, house.at)
+		);
+		let mut visit = Visit {
+			party: party.iter().map(Unit::id).collect(),
+			watch: BTreeMap::new(),
+			page: 0,
+			seat,
+			house,
+			step: Step::Walk,
+			since: now,
+			until: now,
+			told: 0,
+			gate: at,
+			yard: at,
+			quiet: false,
+			turns: 0,
+			berth: 0,
+			lurk: 0,
+			force: self.worth(&party),
+			trail: BTreeMap::new(),
+		};
+		self.usher(v, &mut visit, at);
+		self.guests.betrayed.insert(who, now + 1200);
+		let gone = visit.party.clone();
+		self.guests.visits.push(visit);
+		gone
+	}
+
+	/// The road to the house the visit names.
+	fn usher(&self, v: &View<'_>, q: &mut Visit, from: TileCoord) {
+		let walk = gap(from, q.house.at);
+		(q.step, q.since, q.page, q.told) = (Step::Walk, v.now, 0, 0);
+		q.until = v.now + 150 + (walk * 2.6) as u64;
+		q.gate = self.standable(v, toward(q.house.at, from, 4));
+		q.yard = self.standable(v, toward(q.house.at, from, if q.quiet { 7 } else { 14 }));
+		q.watch.clear();
+		q.trail.clear();
+	}
+
+	/// Where the King would run to from there: his next town, or a Castle not much farther.
+	fn refuge_of(&self, house: &Seat) -> Option<EntityId> {
+		self.guests
+			.seats
+			.iter()
+			.filter(|(_, s)| s.who == house.who && !near(s.at, house.at, 14))
+			.min_by_key(|(id, s)| {
+				(gap(s.at, house.at) as i64 - if s.castle { 18 } else { 0 }, **id)
+			})
+			.map(|(id, _)| *id)
+	}
+
+	/// The next friend on the road, for a party that stands before the wrong door.
+	fn turn(&mut self, v: &View<'_>, q: &mut Visit, party: &[Unit], why: &str) -> bool {
+		let now = v.now;
+		self.guests.skip.insert(q.seat, now + 240);
+		let from = q.house.at;
+		let men = party.iter().filter(|u| !self.of(u.kind()).siege).count();
+		q.turns += 1;
+		if men < 28 || q.turns > 3 || self.war.danger() > 3.0 {
+			eprintln!("{now}s {why} at {from:?}, {men} men go home");
+			return false;
+		}
+		let Some((seat, house)) = self.house(v, from, 125.0) else {
+			eprintln!("{now}s {why} at {from:?}, no other house");
+			return false;
+		};
+		eprintln!("{now}s {why} at {from:?}, on to {:?} at {:?}", house.who, house.at);
+		(q.seat, q.house, q.quiet) = (seat, house, self.friend(v, house.who));
+		self.usher(v, q, from);
+		true
+	}
+
+	/// Whoever has stood still on the road for a while goes round by another way.
+	fn go_round(
+		&mut self,
+		v: &View<'_>,
+		o: &mut Out<'_>,
+		q: &mut Visit,
+		units: &[&Unit],
+		goal: TileCoord,
+		slack: i32,
+	) {
+		let now = v.now;
+		let mut sent = 0;
+		for u in units {
+			let at = u.tile();
+			let mark = q.trail.entry(u.id()).or_insert((at, now, 0));
+			if !near(mark.0, at, 1) || near(at, goal, slack) {
+				(mark.0, mark.1) = (at, now);
+				continue;
+			}
+			if now < mark.1 + 14 || sent >= 5 {
+				continue;
+			}
+			mark.1 = now;
+			mark.2 += 1;
+			sent += 1;
+			let (dx, dy) = (goal.x - at.x, goal.y - at.y);
+			let side = match (mark.2 + u.id().0) % 3 {
+				0 => (-dy, dx),
+				1 => (dy, -dx),
+				_ => (-dx, -dy),
+			};
+			let far = 7 + 3 * mark.2.min(6) as i32;
+			let to = toward(at, TileCoord::new(at.x + side.0, at.y + side.1), far);
+			let to = self.standable(v, to);
+			self.war.note(u.id(), goal, now);
+			self.send(o, Order::Move { unit: u.id(), to }, "go round", GOAL, key(to));
+		}
+	}
+
+	/// The soldiers of the house round it. The SDK lists no friends, so the numbers are read in
+	/// pages.
+	fn census(&mut self, v: &View<'_>, q: &mut Visit) {
+		let last = v.men.iter().chain(&v.v).map(|u| u.id().0).max().unwrap_or(0);
+		self.guests.top = self.guests.top.max(last);
+		let from = q.page;
+		let to = from + 6000;
+		for i in from..to.min(self.guests.top + 300) {
+			let Some(u) = v.w.unit(EntityId(i)) else { continue };
+			if u.owner() == q.house.who
+				&& u.alive()
+				&& u.is_military()
+				&& !matches!(u.kind(), U::Scout | U::King | U::Monk)
+				&& near(u.tile(), q.house.at, 18)
+			{
+				self.introduce(v.w, &u);
+				let worth = self.worth([&u]);
+				q.watch.insert(u.id(), worth);
+			}
+		}
+		q.page = if to > self.guests.top + 300 { 0 } else { to };
+		let at = q.house.at;
+		q.watch.retain(|id, _| v.w.unit(*id).is_some_and(|u| u.alive() && near(u.tile(), at, 19)));
+	}
+
+	/// Leads the party. False when the visit is over, one way or the other.
+	fn attend(&mut self, v: &View<'_>, o: &mut Out<'_>, q: &mut Visit, party: &[Unit]) -> bool {
+		let now = v.now;
+		let (who, at) = (q.house.who, q.house.at);
+		let (rams, men): (Vec<&Unit>, Vec<&Unit>) =
+			party.iter().partition(|u| self.of(u.kind()).siege);
+		let ours = v.b.iter().any(|b| court::seat(b) && near(b.center(), at, 3));
+		if ours || self.conquered.contains(&who) {
+			self.guests.won += 1;
+			eprintln!("{now}s the house at {at:?} is ours, {} men left", men.len());
+			// His King got away: after him before the realm has gathered itself.
+			let next = self.refuge_of(&q.house);
+			let next = next.filter(|id| v.w.building(*id).is_some_and(|b| b.owner() == who));
+			let Some(seat) = next.and_then(|id| self.guests.seats.get_mut(&id)) else {
+				return false;
+			};
+			seat.full = true;
+			return ours && self.turn(v, q, party, "King gone");
+		}
+		let house = v.w.building(q.seat).filter(|b| b.owner() == who);
+		let gone = house.is_none() && v.w.visibility(at) == Visibility::Visible;
+		if gone {
+			return self.turn(v, q, party, "house gone");
+		}
+		if men.len() < 8 || !q.quiet && self.worth(party) < q.force * 0.25 || now > q.until {
+			eprintln!("{now}s the visit at {at:?} ends in {:?}, {} men left", q.step, men.len());
+			self.guests.skip.insert(q.seat, now + 300);
+			if now <= q.until && let Some(t) = self.guests.betrayed.get_mut(&who) {
+				// Beaten. The sooner there is peace again, the better.
+				*t = (*t).min(now + 120);
+			}
+			return false;
+		}
+		let friend = self.friend(v, who);
+		if q.step != Step::Strike && q.quiet && !friend {
+			// He turned on us first. Close to his door it makes no difference.
+			q.quiet = false;
+			q.force = self.worth(party);
+			self.guests.betrayed.insert(who, now + 1200);
+		}
+		let close = |list: &[&Unit], reach: i32| {
+			list.iter().filter(|u| near(u.tile(), at, reach)).count()
+		};
+		if q.step == Step::Walk {
+			if self.banned(GOAL, key(q.gate)) {
+				q.gate = self.standable(v, q.gate);
+			}
+			if self.banned(GOAL, key(q.yard)) {
+				q.yard = self.standable(v, q.yard);
+			}
+			let (gate, yard) = (q.gate, q.yard);
+			self.march(o, now, &rams, gate, 2, false);
+			self.march(o, now, &men, yard, 4, !q.quiet);
+			self.go_round(v, o, q, &rams, gate, 5);
+			self.go_round(v, o, q, &men, yard, 8);
+			let here = close(&men, if q.quiet { 14 } else { 20 });
+			if q.told == 0 && (here * 10 >= men.len() * 8 || here >= 34 && now > q.since + 200) {
+				q.told = now;
+			}
+			// The rams are half as fast as the men.
+			let drawn = close(&rams, 13) >= least(&q.house, rams.len()).min(rams.len());
+			let patience = if q.quiet { 50 } else { 14 };
+			if q.told > 0 && (drawn || !q.house.castle && now > q.told + patience) {
+				q.step = Step::Stand;
+				q.since = now;
+				q.until = now + 230;
+				q.page = 0;
+			}
+			return true;
+		}
+		let Some(b) = house else { return true };
+		if q.step == Step::Stand {
+			let near_by: Vec<Unit> =
+				men.iter().filter(|u| near(u.tile(), at, 20)).map(|u| **u).collect();
+			let strong = self.worth(&near_by);
+			if !q.quiet {
+				// In open war nothing is gained by standing about.
+				let theirs = self.worth(
+					v.foes.iter().filter(|e| self.armed(v, e) && near(e.tile(), at, 18)),
+				);
+				if strong > theirs * 1.4 + 14.0 {
+					self.strike(v, o, q, &rams, &men);
+				} else if now > q.since + 30 {
+					return self.turn(v, q, party, "too strong");
+				}
+				return true;
+			}
+			self.census(v, q);
+			let (here, late): (Vec<&Unit>, Vec<&Unit>) =
+				rams.iter().partition(|u| near(u.tile(), at, 11));
+			let placed = self.berth(v, o, q, &here, b.footprint());
+			self.march(o, now, &late, q.gate, 3, false);
+			self.surround(v, o, q, b.footprint(), &men);
+			let theirs: f64 = q.watch.values().sum();
+			let waited = now - q.since;
+			// Whoever hides in the house shows; an empty one has no King.
+			if b.visible && !b.state.flags.occupied() && waited > 6 {
+				return self.turn(v, q, party, "nobody in");
+			}
+			let enough = if q.house.castle { 6 } else { rams.len().min(2) };
+			let set = placed >= enough && waited >= 10 || waited > 50 && !q.house.castle;
+			let calm = strong >= 24.0 + 2.2 * theirs || waited > 45 && strong >= 20.0 + 1.7 * theirs;
+			if b.visible && set && calm {
+				eprintln!(
+					"{now}s {placed} of {} rams at the wall of {who:?}, {strong:.0} against {theirs:.0}",
+					rams.len()
+				);
+				self.strike(v, o, q, &rams, &men);
+			} else if waited > 75 || waited > 24 && theirs > strong * 0.7 {
+				return self.turn(v, q, party, "too strong");
+			}
+			return true;
+		}
+		self.storm(v, o, q, &rams, &men);
+		true
+	}
+
+	/// The men on all four sides of the house, so that everybody reaches the wall at once, and the
+	/// hunters round the corner where the King will come out.
+	fn surround(
+		&mut self,
+		v: &View<'_>,
+		o: &mut Out<'_>,
+		q: &mut Visit,
+		wall: TileRect,
+		men: &[&Unit],
+	) {
+		let at = q.house.at;
+		let (hunters, rest) = men.split_at(hunters(men.len()));
+		if v.now >= q.lurk {
+			q.lurk = v.now + 5;
+			let mut posts = self.corner_men(v, wall);
+			posts.truncate(hunters.len());
+			let mut late = Vec::new();
+			for u in hunters {
+				match posts.iter().position(|t| *t == u.tile()) {
+					Some(i) => {
+						posts.remove(i);
+					}
+					None => late.push(*u),
+				}
+			}
+			for to in posts {
+				let next = (0..late.len())
+					.min_by_key(|i| (distance_squared(late[*i].tile(), to), late[*i].id()));
+				let Some(i) = next else { break };
+				let unit = late.swap_remove(i).id();
+				self.war.note(unit, to, v.now);
+				self.send(o, Order::Move { unit, to }, "lurk", GOAL, key(to));
+			}
+		}
+		for (i, side) in [(5, 0), (0, 5), (-5, 0), (0, -5)].into_iter().enumerate() {
+			let group: Vec<&Unit> = rest.iter().skip(i).step_by(4).copied().collect();
+			let post = self.standable(v, TileCoord::new(at.x + side.0, at.y + side.1));
+			self.march(o, v.now, &group, post, 2, false);
+		}
+	}
+
+	/// The tiles about the one where somebody who leaves the house steps out, the nearest first.
+	/// The engine looks for a free one along the upper side from the left, then down both sides,
+	/// then in the next round.
+	fn corner_men(&self, v: &View<'_>, wall: TileRect) -> Vec<TileCoord> {
+		let open = |t: TileCoord| !wall.contains(t) && v.w.passable(t) == Some(true);
+		let mut door = None;
+		for m in 1..=2 {
+			for y in wall.min.y - m..wall.max.y + m {
+				for x in wall.min.x - m..wall.max.x + m {
+					let edge = y == wall.min.y - m || y + 1 == wall.max.y + m;
+					let side = x == wall.min.x - m || x + 1 == wall.max.x + m;
+					let t = TileCoord::new(x, y);
+					if door.is_none() && (edge || side) && open(t) {
+						door = Some(t);
+					}
+				}
+			}
+		}
+		let Some(door) = door else { return Vec::new() };
+		let mut posts = Vec::new();
+		for dy in -2..=2_i32 {
+			for dx in -2..=2_i32 {
+				let t = TileCoord::new(door.x + dx, door.y + dy);
+				let d = dx * dx + dy * dy;
+				if d > 0 && d < 8 && open(t) && !self.banned(GOAL, key(t)) {
+					posts.push((d, t));
+				}
+			}
+		}
+		posts.sort_unstable();
+		posts.into_iter().map(|p| p.1).collect()
+	}
+
+	/// Each ram to a tile of its own beside the wall. Returns how many stand there.
+	fn berth(
+		&mut self,
+		v: &View<'_>,
+		o: &mut Out<'_>,
+		q: &mut Visit,
+		rams: &[&Unit],
+		wall: TileRect,
+	) -> usize {
+		let placed = rams.iter().filter(|u| touches(u, wall)).count();
+		if placed == rams.len() || v.now < q.berth {
+			return placed;
+		}
+		q.berth = v.now + 6;
+		let mut open = Vec::new();
+		for y in wall.min.y - 1..=wall.max.y {
+			for x in wall.min.x - 1..=wall.max.x {
+				let t = TileCoord::new(x, y);
+				let corner = (x < wall.min.x || x == wall.max.x) && (y < wall.min.y || y == wall.max.y);
+				if !wall.contains(t)
+					&& !corner
+					&& v.w.passable(t) == Some(true)
+					&& !self.banned(GOAL, key(t))
+					&& !rams.iter().any(|u| touches(u, wall) && near(u.tile(), t, 1))
+				{
+					open.push(t);
+				}
+			}
+		}
+		for u in rams.iter().filter(|u| !touches(u, wall)) {
+			let Some(i) = (0..open.len()).min_by_key(|i| (distance_squared(open[*i], u.tile()), *i))
+			else {
+				break;
+			};
+			let to = open.swap_remove(i);
+			open.retain(|t| !near(*t, to, 1));
+			self.send(o, Order::Move { unit: u.id(), to }, "berth", GOAL, key(to));
+		}
+		placed
+	}
+
+	/// The pact ends.
+	fn strike(
+		&mut self,
+		v: &View<'_>,
+		o: &mut Out<'_>,
+		q: &mut Visit,
+		rams: &[&Unit],
+		men: &[&Unit],
+	) {
+		let now = v.now;
+		if self.friend(v, q.house.who) {
+			let order = Order::Diplomacy { player: q.house.who, stance: Stance::Enemy };
+			self.send(o, order, "break", NONE, 0);
+		}
+		let (hunters, rest) = men.split_at(hunters(men.len()));
+		let units: Vec<EntityId> = hunters.iter().map(|u| u.id()).collect();
+		if !units.is_empty() {
+			// They wait for one man and must not run after farmers.
+			let order = Order::SetStance { units, stance: CombatStance::StandGround };
+			self.send(o, order, "lie in wait", NONE, 0);
+		}
+		// Those who waited in vain at the last house strike at this one.
+		let units: Vec<EntityId> = rest
+			.iter()
+			.filter(|u| lurks(u))
+			.map(|u| u.id())
+			.collect();
+		if !units.is_empty() {
+			let order = Order::SetStance { units, stance: CombatStance::Aggressive };
+			self.send(o, order, "at ease", NONE, 0);
+		}
+		let units: Vec<EntityId> = rams.iter().chain(rest).map(|u| u.id()).collect();
+		self.send(o, Order::AttackSelection { units, target: q.seat }, "blow", NONE, 0);
+		self.guests.betrayed.insert(q.house.who, now + 1200);
+		self.guests.struck += 1;
+		q.step = Step::Strike;
+		q.quiet = false;
+		q.since = now;
+		q.told = now + 6;
+		q.until = now + 170;
+		q.force = self.worth(men.iter().chain(rams).copied());
+	}
+
+	fn storm(
+		&mut self,
+		v: &View<'_>,
+		o: &mut Out<'_>,
+		q: &mut Visit,
+		rams: &[&Unit],
+		men: &[&Unit],
+	) {
+		let now = v.now;
+		let at = q.house.at;
+		let lazy: Vec<EntityId> = rams
+			.iter()
+			.filter(|u| u.state.attack_target != Some(q.seat))
+			.map(|u| u.id())
+			.collect();
+		if !lazy.is_empty() && now >= q.told {
+			q.told = now + 6;
+			self.send(o, Order::AttackSelection { units: lazy, target: q.seat }, "ram", NONE, 0);
+		}
+		let king = v
+			.foes
+			.iter()
+			.filter(|u| u.kind() == U::King && u.owner() == q.house.who)
+			.min_by_key(|u| distance_squared(u.tile(), at));
+		let mut foes: Vec<&Unit> = v
+			.foes
+			.iter()
+			.filter(|e| self.armed(v, e) && e.kind() != U::King && near(e.tile(), at, 14))
+			.collect();
+		foes.sort_by_key(|e| (distance_squared(e.tile(), at), e.id()));
+		// The trap stays shut until he is seen, or until an army comes.
+		let mut free: Vec<&Unit> = men.to_vec();
+		if king.is_some() || foes.len() >= 10 {
+			let units: Vec<EntityId> = men.iter().filter(|u| lurks(u)).map(|u| u.id()).collect();
+			if !units.is_empty() {
+				let order = Order::SetStance { units, stance: CombatStance::Aggressive };
+				self.send(o, order, "at ease", NONE, 0);
+			}
+		} else {
+			free.retain(|u| !lurks(u));
+		}
+		// The King first: with him falls the whole realm.
+		if let Some(king) = king {
+			// Once he is away nobody on foot catches him, and the house must not stand alone.
+			let away = !near(king.tile(), at, 14);
+			let (most, reach) = if away { (5, 4) } else { ((free.len() * 2).div_ceil(3).min(22), 15) };
+			free.sort_by_key(|u| (distance_squared(u.tile(), king.tile()), u.id()));
+			let n = free.iter().take(most).filter(|u| near(u.tile(), king.tile(), reach)).count();
+			let units: Vec<EntityId> = free
+				.drain(..n)
+				.filter(|u| u.state.attack_target != Some(king.id()))
+				.map(|u| u.id())
+				.collect();
+			if !units.is_empty() {
+				let order = Order::AttackSelection { units, target: king.id() };
+				self.send(o, order, "regicide", NONE, 0);
+			}
+		}
+		// Then whoever carries arms near the house: a single one of them keeps us from it. Three of
+		// us for each of them, everybody else at the wall.
+		let mut load: BTreeMap<EntityId, usize> = foes.iter().map(|e| (e.id(), 0)).collect();
+		let mut idle = Vec::new();
+		for u in free {
+			match u.state.attack_target.and_then(|t| load.get_mut(&t)) {
+				Some(n) => *n += 1,
+				None => idle.push(u),
+			}
+		}
+		for e in foes.iter().take(20) {
+			let lack = 3_usize.saturating_sub(load[&e.id()]);
+			if lack == 0 || idle.is_empty() {
+				continue;
+			}
+			idle.sort_by_key(|u| (distance_squared(u.tile(), e.tile()), u.id()));
+			let units: Vec<EntityId> = idle.drain(..lack.min(idle.len())).map(|u| u.id()).collect();
+			self.send(o, Order::AttackSelection { units, target: e.id() }, "ring", NONE, 0);
+		}
+		// The engine lets them hold their blows at a quarter of its health, and turns them on
+		// defenders by itself; if it cannot be held for half a minute they pull it down.
+		let units: Vec<EntityId> = idle
+			.iter()
+			.filter(|u| u.state.attack_target != Some(q.seat))
+			.map(|u| u.id())
+			.collect();
+		if !units.is_empty() {
+			self.send(o, Order::AttackSelection { units, target: q.seat }, "hew", NONE, 0);
+		}
+	}
+}
+
+/// The rams without which nobody leaves, or strikes.
+fn least(house: &Seat, rams: usize) -> usize {
+	if house.castle { 8 } else { rams.min(2) }
+}
+
+/// How many of a company wait for the King.
+fn hunters(men: usize) -> usize {
+	(men / 3).min(12)
+}
+
+/// Whether he stands in the trap.
+fn lurks(u: &Unit) -> bool {
+	matches!(u.state.stance, CombatStance::StandGround | CombatStance::NoAttack)
+}

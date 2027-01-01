@@ -19,7 +19,7 @@ All AIs run in a container without network, and there each program is confined: 
 What your assistant can change is this folder, the program `tool` included; `git status` shows whether it did. `submit` makes a fork of this repository under your GitHub account and opens a
 pull request with `mine/src/ai.rs`, the files under `mine/src/ai/` and `mine/card.json`, plus any voluntary reports and their game notes. That is public, and
 cannot be taken back. The tournament takes AIs only from people its owner has put on a list; it reads your pull request within
-minutes, answers there, and takes at most six a day from you. `./tool update` fetches the newest AIs; your own folder `mine/`
+minutes, answers there, closes it once the AI plays or is out, and takes at most six a day from you. `./tool update` fetches the newest AIs; your own folder `mine/`
 stays as it is.
 
 ## Watch a game
@@ -72,13 +72,22 @@ the group. A difference blocks the whole account and discards its pending result
 ## League runners
 
 A workflow of the game's own repository, `Anko59/AoeWorld`, plays them on `dev`, by schedule and by hand. It takes this repository's kit at one commit, its image and
-its AIs. Up to six runners play twenty-realm games to settle the top ten. Each pair needs 90% confidence or a gap
+its AIs. Each wave checks out the latest published kit and counts the preceding
+wave's scores, even while the run is open. A new eligible AI prompts publication
+at most once per active wave. Later hand-ins go together in the next update.
+With no room, the draw checks capacity again every five minutes. A run stops
+when the ranking settles or starts no more waves after 19 hours, allowing about
+an hour for the last games. The workflow has room for 48 waves.
+
+Up to six runners play twenty-realm games to settle the top ten. Each pair needs 90% confidence or a gap
 under 30 points. Membership needs 90% even at the boundary. A new engine, and a game without civilisations,
-counts a quarter; each AI needs a fresh start. The last working kit plays while the next image builds. A busy
-queue takes priority. The draw leaves at least ten runners free. Games stop after 85 minutes so reports can upload
+counts a quarter; each AI needs a fresh start. The last working kit plays while the next image builds. The draw counts
+running and queued jobs. When at least two runners are free, ranked games get at least two. The draw adds
+more only when it can leave ten free for CI. Games stop after 85 minutes so reports can upload
 before the job ends.
 They use the same offline kit and Landlock check as a guest. One step downloads the private file of civilisations;
 it alone has the key, and no AI is compiled or run there. The file never enters a cache or an artifact.
-Each runner returns its reports and recordings as an artifact. The laptop checks one randomly chosen game from each
-group before accepting it. A mismatch discards the group and reports a bug. It has no effect on a guest account.
-When runners are unavailable the laptop keeps playing ranked games.
+Each runner returns its reports and recordings as an artifact. The laptop replays one
+randomly chosen game of the first group of each engine. A mismatch discards the group and reports a bug. After a match, both machines agree on this engine
+and every later wave counts as soon as it has finished. It has no effect on a guest account.
+When runners are unavailable, ranked games wait. Only a due final plays on the laptop.

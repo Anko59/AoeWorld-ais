@@ -8,12 +8,12 @@
   "entry_r3_284__powder_road",
   "entry_r3_276_open_s2__hand_cart_kingdom"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 0.5,
  "author": {
   "model": "claude-opus-5-6",
   "effort": "medium",
   "by": ""
  },
- "large_games": 9
+ "large_games": 22
 }
