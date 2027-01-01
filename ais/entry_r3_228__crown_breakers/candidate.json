@@ -7,12 +7,12 @@
  "parents": [
   "entry_r3_223__orchard_marksmen"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 0.5,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "low",
   "by": ""
  },
- "large_games": 37
+ "large_games": 42
 }

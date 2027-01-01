@@ -7,12 +7,12 @@
  "parents": [
   "entry_r3_246__crown_road"
  ],
- "state": "active",
+ "state": "dropped",
  "decision_hz": 0.5,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "xhigh",
   "by": ""
  },
- "large_games": 52
+ "large_games": 60
 }

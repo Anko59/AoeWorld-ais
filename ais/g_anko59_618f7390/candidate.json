@@ -8,12 +8,12 @@
   "entry_r3_286__regicide",
   "r3_159_town_relief_and_field_marsha"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 0.5,
  "author": {
   "model": "claude-opus-5-6",
   "effort": "",
   "by": "Anko59"
  },
- "large_games": 0
+ "large_games": 42
 }
