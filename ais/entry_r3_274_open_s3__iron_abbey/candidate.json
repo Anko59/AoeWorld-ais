@@ -9,12 +9,12 @@
   "entry_r3_280__gold_standard",
   "entry_r3_274__close_harvest"
  ],
- "state": "active",
+ "state": "duplicate",
  "decision_hz": 0.5,
  "author": {
   "model": "gpt-6.3-astra",
   "effort": "xhigh",
   "by": ""
  },
- "large_games": 316
+ "large_games": 397
 }
